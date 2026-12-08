@@ -172,6 +172,7 @@
   /* ---------- Ansichten ---------- */
   function render() {
     clearInterval(tick); tick = null;
+    if (tab === 'tools' && tool && !(history.state && history.state.tool === tool)) history.pushState({ tool }, '');
     document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
     const v = $('#view');
     if (!state.settings.et) { $('#tabs').hidden = true; v.innerHTML = vOnboarding(); return bindOnboarding(); }
@@ -500,10 +501,11 @@
       const mehr = o.res.slice(o.ok ? 1 : 0, o.ok ? 4 : 3).filter((r) => r.s >= 1.2);
       return `<div class="bot-q">${esc(o.frage)}</div>${rot}${abs}${haupt}${mehr.length ? `<div class="small muted bot-l">${o.ok ? 'Passt vielleicht auch:' : 'Meintest du:'}</div><div class="chips bot-chips">${mehr.map((r) => `<button class="chip" data-act="botid" data-v="${esc(r.e.id)}">${esc(r.e.f)}</button>`).join('')}</div>` : ''}`;
     }).join('');
-    const start = chat.length ? '' : `<div class="card tip small">Ich antworte nur mit geprüftem Wissen aus offiziellen Quellen (gesundheit.gv.at, AGES, Sozialministerium, oesterreich.gv.at, Fachgesellschaften). Ersetzt keine Ärztin und keine Hebamme. Deine Fragen bleiben auf dem Handy.</div>
-      <div class="chips bot-chips">${START.map((k) => W.find((e) => e.id.includes(k))).filter(Boolean).slice(0, 6).map((e) => `<button class="chip" data-act="botid" data-v="${esc(e.id)}">${esc(e.f)}</button>`).join('')}</div>`;
+    const chips = `<div class="chips bot-chips">${START.map((k) => W.find((e) => e.id.includes(k))).filter(Boolean).slice(0, 6).map((e) => `<button class="chip" data-act="botid" data-v="${esc(e.id)}">${esc(e.f)}</button>`).join('')}</div>`;
+    const start = chat.length ? '' : `<div class="card tip small">Ich antworte nur mit geprüftem Wissen aus offiziellen Quellen (gesundheit.gv.at, AGES, Sozialministerium, oesterreich.gv.at, Fachgesellschaften). Ersetzt keine Ärztin und keine Hebamme. Deine Fragen bleiben auf dem Handy.</div>${chips}`;
     return kopf('Frag nach') + `<div id="botv">${start}${verlauf}</div>
       <div class="bot-in"><input type="text" id="botf" placeholder="z. B. Darf ich Sushi essen?" autocomplete="off" enterkeyhint="send"><button class="btn" data-act="botask" aria-label="Fragen">${ic('chat')}</button></div>
+      ${chat.length ? `<h3>Andere Fragen</h3>${chips}<button class="btn ghost full" data-act="botneu">Verlauf leeren</button>` : ''}
       <p class="small muted center">${W.length} geprüfte Antworten · Kein Medizinprodukt</p>`;
   }
   function botFrage(frage, eintrag) {
@@ -662,6 +664,7 @@
   }
 
   /* ---------- Ereignisse ---------- */
+  window.addEventListener('popstate', (e) => { const t = e.state && e.state.tool; if (t) { tab = 'tools'; tool = t; } else if (tool) tool = null; else return; render(); });
   $('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.tab; tool = null; wocheSel = null; render(); };
   $('#view').addEventListener('click', async (ev) => {
     const rolle = ev.target.closest('#s-ro .chip');
@@ -678,11 +681,12 @@
     switch (act) {
       case 'goto': tab = b.dataset.v === 'termine' ? 'tools' : b.dataset.v; tool = b.dataset.v === 'termine' ? 'termine' : null; render(); break;
       case 'tool': tab = 'tools'; tool = b.dataset.v; render(); break;
+      case 'botneu': chat = []; render(); break;
       case 'botask': { const f = $('#botf').value.trim(); if (f) botFrage(f); break; }
       case 'botid': { const e = W.find((x) => x.id === b.dataset.v); if (e) botFrage(e.f, e); break; }
       case 'botwoche': tab = 'woche'; tool = null; wocheSel = Math.max(4, Math.min(42, +b.dataset.v)); render(); break;
       case 'botnotiz': state.fragen.push({ id: uid(), t: b.dataset.v, done: false }); save(); toast('Notiert unter „Fragen an die Ärztin“'); break;
-      case 'back': tool = null; render(); break;
+      case 'back': if (history.state && history.state.tool) history.back(); else { tool = null; render(); } break;
       case 'wo': { const cur = Math.max(4, Math.min(42, st().weeks)); if (b.dataset.set) wocheSel = +b.dataset.set; else if (b.dataset.v === '0') wocheSel = null; else wocheSel = Math.max(4, Math.min(42, (wocheSel || cur) + +b.dataset.v)); render(); break; }
       case 'ekpdone': state.ekp[id] = Object.assign({}, state.ekp[id], { done: b.checked }); save(); render(); break;
       case 'ekpdatum': ekpSheet(id); break;
