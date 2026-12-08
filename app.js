@@ -680,7 +680,7 @@
     const now = Date.now();
     switch (act) {
       case 'goto': tab = b.dataset.v === 'termine' ? 'tools' : b.dataset.v; tool = b.dataset.v === 'termine' ? 'termine' : null; render(); break;
-      case 'tool': tab = 'tools'; tool = b.dataset.v; render(); break;
+      case 'tool': tab = 'tools'; tool = b.dataset.v; if (tool === 'frag') chat = []; render(); break; // Frag nach startet immer leer
       case 'botneu': chat = []; render(); break;
       case 'botask': { const f = $('#botf').value.trim(); if (f) botFrage(f); break; }
       case 'botid': { const e = W.find((x) => x.id === b.dataset.v); if (e) botFrage(e.f, e); break; }
