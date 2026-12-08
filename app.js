@@ -9,6 +9,38 @@
   const MONATE = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
   const WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 
+  /* Linien-Icons (24er Raster, Strich 1.6) statt Emoji */
+  const IC = {
+    cal: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    feet: '<path d="M8.5 4c1.9 0 3 1.8 3 4.2 0 2-1 3.6-1.2 5.3H6.2C6 11.8 5 10 5 8c0-2.3 1.6-4 3.5-4z"/><path d="M6.4 16.5h3.8M15.5 7c1.9 0 3.5 1.7 3.5 4 0 2-1 3.8-1.2 5.5h-4.1c-.2-1.7-1.2-3.3-1.2-5.3 0-2.4 1.1-4.2 3-4.2z"/><path d="M14 19.5h3.8"/>',
+    timer: '<circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V10M10 2.5h4M18 6.5l1.2-1.2"/>',
+    scale: '<rect x="3.5" y="4" width="17" height="16" rx="4"/><path d="M8.5 10a5 5 0 0 1 7 0M12 10.5l1.2-2"/>',
+    book: '<path d="M5 4.5h11.5a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2z"/><path d="M5 17.5a2 2 0 0 1 2-2h11.5M9 8.5h6"/>',
+    camera: '<path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>',
+    tag: '<path d="M4 12.5V4.5h8l8 8-8 8z"/><circle cx="8.3" cy="8.8" r="1.3"/>',
+    bag: '<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17"/>',
+    shirt: '<path d="M8.5 4 4 6.5 5.5 10l2-1V20h9V9l2 1L20 6.5 15.5 4a3.5 3.5 0 0 1-7 0z"/>',
+    ask: '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4 3.5v-3.5h-.5a2 2 0 0 1-2-2z"/><path d="M10 9a2 2 0 1 1 2.6 1.9c-.4.1-.6.5-.6.9v.2M12 14h.01"/>',
+    phone: '<path d="M6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.7 6.7l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4 5.7 2 2 0 0 1 6 3.5z"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+    pen: '<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M13.5 7l3 3"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    alert: '<path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5M12 17h.01"/>',
+    heart: '<path d="M12 19.5S4 15 4 9.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.3C20 15 12 19.5 12 19.5z"/>',
+    today: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/>',
+    weeks: '<path d="M4 6.5h16M4 12h16M4 17.5h10"/>',
+    tools: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
+    more: '<circle cx="5.5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18.5" cy="12" r="1.2"/>',
+    play: '<path d="M8 5.5v13l10.5-6.5z"/>',
+    stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>',
+    close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+    export: '<path d="M12 4v11M7.5 8.5 12 4l4.5 4.5M5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-4"/>',
+  };
+  const ic = (k, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+  /* Größenvergleich als wachsender Kreis: Durchmesser folgt der Länge (Wurzel, damit frühe Wochen sichtbar bleiben). */
+  const groesse = (cm, max = 64) => { const d = Math.round(8 + (max - 8) * Math.sqrt(Math.min(cm, 52) / 52)); return `<span class="dot" style="width:${d}px;height:${d}px"></span>`; };
+  const STIMMUNG = { '😄': 'super', '🙂': 'gut', '😐': 'geht so', '😔': 'mies', '😣': 'schlecht' };
+
   const fresh = () => ({
     version: 1,
     settings: { et: null, baby: '', startKg: null, cm: null, zwillinge: false, geboren: null, lang: false },
@@ -144,7 +176,7 @@
   }
 
   function vOnboarding() {
-    return `<div class="hero"><div style="font-size:3.4rem">🤰</div><h1 style="margin-bottom:4px">Babybauch</h1>
+    return `<div class="hero intro"><div class="mark">${groesse(30, 56)}</div><h1 style="margin-bottom:4px">Babybauch</h1>
       <p class="muted">Eure Schwangerschaft Woche für Woche. Ohne Konto, ohne Werbung, alles bleibt auf diesem Handy.</p></div>
       <div class="card"><h2>Wann kommt das Baby?</h2>
       <div class="chips" id="ob-m">
@@ -196,7 +228,7 @@
     const g = state.settings.geboren, alt = L.diff(g, L.todayStr());
     const ms = L.mutterschutz(state.settings.et, g, state.settings.lang);
     const w = Math.floor(alt / 7), d = alt % 7;
-    return `<div class="card hero"><div style="font-size:3rem">👶</div><div class="status">${babyName()} ist da!</div>
+    return `<div class="card hero"><div class="mark">${ic('heart', 'i xl')}</div><div class="status">${babyName()} ist da!</div>
       <div class="sub">geboren am ${fmt(g, 'jahr')} · ${alt === 0 ? 'heute' : `${w ? w + ' Wo. ' : ''}${d} Tag${d === 1 ? '' : 'e'} alt`}</div></div>
       <div class="card"><h2>Schutzfrist</h2><p>Mutterschutz bis <b>${fmt(ms.ende, 'jahr')}</b> ${ms.ende >= L.todayStr() ? `(${rel(L.diff(L.todayStr(), ms.ende))})` : ''}</p>
       <p class="small muted">${state.settings.lang ? '12 Wochen (Früh-, Mehrlings- oder Kaiserschnittgeburt).' : '8 Wochen. Bei Früh-, Mehrlings- oder Kaiserschnittgeburt 12 Wochen: unter Mehr umstellen.'}</p></div>
@@ -206,7 +238,7 @@
   function vNaechste() {
     const n = naechste(4);
     if (!n.length) return '';
-    return `<h3>Als Nächstes</h3><div class="card">${n.map((x) => `<div class="row" data-act="goto" data-v="termine"><div><b>${x.ekp ? '📘 ' : x.frist ? '📋 ' : '📅 '}${esc(x.txt)}</b><div class="small muted">${x.sub}</div></div><span class="muted">›</span></div>`).join('')}</div>`;
+    return `<h3>Als Nächstes</h3><div class="card">${n.map((x) => `<div class="row" data-act="goto" data-v="termine"><div><b>${esc(x.txt)}</b><div class="small muted">${x.sub}</div></div><span class="muted">›</span></div>`).join('')}</div>`;
   }
 
   function vHeute() {
@@ -218,17 +250,17 @@
     const tb = state.tagebuch[t];
     return `<div class="card hero"><div class="ring">${ring(s.pct)}<div class="c"><div class="lbl">SSW</div><div class="big">${s.label}</div><div class="lbl">${s.ssw}. Woche</div></div></div>
       <div class="status">${leftTxt}</div><div class="sub">${tri} Drittel · ${s.monat}. Monat · Termin ${fmt(et, 'jahr')}</div></div>
-      ${w ? `<div class="card size" data-act="goto" data-v="woche"><div class="fruit">${w.emoji}</div><div><div class="kpi-l">${babyName()} ist so groß wie</div><div class="kpi">${esc(w.vgl)}</div>
+      ${w ? `<div class="card size" data-act="goto" data-v="woche"><div class="fruit">${groesse(w.cm)}</div><div><div class="kpi-l">${babyName()} ist so groß wie</div><div class="kpi">${esc(w.vgl)}</div>
         <div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>
         <div class="card"><h2>Diese Woche</h2><p>${esc(w.baby)}</p><p class="small muted" style="margin:0">Mehr unter „Woche“ ›</p></div>` :
         `<div class="card"><h2>Ganz am Anfang</h2><p>${esc(D.fruehe.baby)}</p><p class="small">${esc(D.fruehe.tipp)}</p></div>`}
       <div class="quick">
-        <button class="btn sec" data-act="tool" data-v="tagebuch">${tb ? '✓ Tagebuch heute' : '✎ Wie geht\'s dir heute?'}</button>
-        <button class="btn sec" data-act="tool" data-v="${s.weeks >= 36 ? 'wehen' : 'tritte'}">${s.weeks >= 36 ? '⏱️ Wehen-Timer' : '👣 Tritte zählen'}</button></div>
+        <button class="btn sec" data-act="tool" data-v="tagebuch">${tb ? ic('check') + ' Tagebuch heute' : ic('pen') + ' Wie geht\'s dir heute?'}</button>
+        <button class="btn sec" data-act="tool" data-v="${s.weeks >= 36 ? 'wehen' : 'tritte'}">${s.weeks >= 36 ? ic('timer') + ' Wehen-Timer' : ic('feet') + ' Tritte zählen'}</button></div>
       ${vNaechste()}
       ${t < ms.start ? `<div class="card"><div class="kpi-l">Mutterschutz ab</div><div class="kpi">${fmt(ms.start, 'jahr')}</div><div class="small muted">${rel(L.diff(t, ms.start))}</div></div>` :
         `<div class="card tip"><b>Mutterschutz läuft</b> seit ${fmt(ms.start, 'jahr')}. Jetzt zählt nur noch Ausruhen.</div>`}
-      ${s.left <= 0 ? '' : `<div class="card small muted center" data-act="goto" data-v="mehr">⚠️ Warnzeichen kennen: unter Mehr</div>`}`;
+      ${s.left <= 0 ? '' : `<div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`}`;
   }
 
   function vWoche() {
@@ -237,29 +269,29 @@
     const von = L.dateAt(state.settings.et, k, 0), bis = L.addDays(von, 6);
     return `<h1>Woche für Woche</h1>
       <div class="calnav"><button data-act="wo" data-v="-1" aria-label="Woche zurück">‹</button><div class="m center">Woche ${k}+${k === cur ? ' <span class="badge">jetzt</span>' : ''}<div class="small muted" style="font-weight:400">${k + 1}. SSW · ${k}+0 bis ${k}+6 · ${fmt(von, 'kurz')} – ${fmt(bis, 'kurz')}</div></div><button data-act="wo" data-v="1" aria-label="Woche vor">›</button></div>
-      <div class="card size"><div class="fruit">${w.emoji}</div><div><div class="kpi-l">so groß wie</div><div class="kpi">${esc(w.vgl)}</div><div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>
-      <div class="card"><h2>👶 ${babyName()}</h2><p>${esc(w.baby)}</p></div>
-      <div class="card"><h2>🤰 Mama</h2><p>${esc(w.mama)}</p></div>
-      <div class="card tip"><h2>💡 Tipp der Woche</h2><p>${esc(w.tipp)}</p></div>
-      <div class="card"><h2>🧔 Für den Partner</h2><p>${esc(w.partner)}</p></div>
+      <div class="card size"><div class="fruit">${groesse(w.cm)}</div><div><div class="kpi-l">so groß wie</div><div class="kpi">${esc(w.vgl)}</div><div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>
+      <div class="card"><h2>${babyName()}</h2><p>${esc(w.baby)}</p></div>
+      <div class="card"><h2>Mama</h2><p>${esc(w.mama)}</p></div>
+      <div class="card tip"><h2>Tipp der Woche</h2><p>${esc(w.tipp)}</p></div>
+      <div class="card"><h2>Für den Partner</h2><p>${esc(w.partner)}</p></div>
       ${k !== cur ? `<button class="btn ghost full" data-act="wo" data-v="0">Zur aktuellen Woche</button>` : ''}
-      <h3>Alle Wochen</h3><div class="weeks">${Object.keys(D.wochen).map((n) => `<button class="wk${+n === k ? ' on' : ''}${+n === cur ? ' cur' : ''}" data-act="wo" data-set="${n}">${n}<span>${D.wochen[n].emoji}</span></button>`).join('')}</div>`;
+      <h3>Alle Wochen</h3><div class="weeks">${Object.keys(D.wochen).map((n) => `<button class="wk${+n === k ? ' on' : ''}${+n === cur ? ' cur' : ''}" data-act="wo" data-set="${n}">${n}${groesse(D.wochen[n].cm, 22)}</button>`).join('')}</div>`;
   }
 
   const TOOLS = [
-    ['termine', '📅', 'Termine & Fristen', 'Eltern-Kind-Pass, Behördenwege'],
-    ['tritte', '👣', 'Tritte zählen', 'Bis 10 Bewegungen'],
-    ['wehen', '⏱️', 'Wehen-Timer', 'Dauer und Abstand'],
-    ['gewicht', '⚖️', 'Gewicht', 'Kurve mit Empfehlung'],
-    ['tagebuch', '📓', 'Tagebuch', 'Beschwerden, Stimmung'],
-    ['fotos', '📸', 'Bauchfotos', 'Woche für Woche'],
-    ['namen', '✨', 'Namensliste', 'Gemeinsam bewerten'],
-    ['tasche', '🧳', 'Kliniktasche', 'Checkliste'],
-    ['erst', '🧸', 'Erstausstattung', 'Checkliste'],
-    ['fragen', '❓', 'Fragen an die Ärztin', 'Für den nächsten Termin'],
+    ['termine', 'cal', 'Termine & Fristen', 'Eltern-Kind-Pass, Behördenwege'],
+    ['tritte', 'feet', 'Tritte zählen', 'Bis 10 Bewegungen'],
+    ['wehen', 'timer', 'Wehen-Timer', 'Dauer und Abstand'],
+    ['gewicht', 'scale', 'Gewicht', 'Kurve mit Empfehlung'],
+    ['tagebuch', 'book', 'Tagebuch', 'Beschwerden, Stimmung'],
+    ['fotos', 'camera', 'Bauchfotos', 'Woche für Woche'],
+    ['namen', 'tag', 'Namensliste', 'Gemeinsam bewerten'],
+    ['tasche', 'bag', 'Kliniktasche', 'Checkliste'],
+    ['erst', 'shirt', 'Erstausstattung', 'Checkliste'],
+    ['fragen', 'ask', 'Fragen an die Ärztin', 'Für den nächsten Termin'],
   ];
   function vTools() {
-    return `<h1>Werkzeuge</h1><div class="tiles">${TOOLS.map(([id, ic, t, sub]) => `<button class="tile" data-act="tool" data-v="${id}"><span class="ic">${ic}</span><b>${t}</b><span class="small muted">${sub}</span></button>`).join('')}</div>`;
+    return `<h1>Werkzeuge</h1><div class="tiles">${TOOLS.map(([id, icn, t, sub]) => `<button class="tile" data-act="tool" data-v="${id}"><span class="ic">${ic(icn)}</span><b>${t}</b><span class="small muted">${sub}</span></button>`).join('')}</div>`;
   }
   function kopf(t) { return `<div class="back"><button data-act="back" aria-label="Zurück">‹</button><h1>${t}</h1></div>`; }
 
@@ -269,7 +301,7 @@
     if (id === 'wehen') return vWehen();
     if (id === 'gewicht') return vGewicht();
     if (id === 'tagebuch') return vTagebuch();
-    if (id === 'fotos') return kopf('Bauchfotos') + `<label class="btn full"><input type="file" accept="image/*" id="fotoin" hidden>📸 Foto hinzufügen</label>
+    if (id === 'fotos') return kopf('Bauchfotos') + `<label class="btn full"><input type="file" accept="image/*" id="fotoin" hidden>${ic('camera')} Foto hinzufügen</label>
       <p class="small muted center" style="margin-top:8px">Tipp: jede Woche gleiche Pose, gleicher Ort, gleiches Licht. Fotos bleiben nur auf diesem Handy (nicht PIN-verschlüsselt).</p><div id="fotos" class="fotos"></div>`;
     if (id === 'namen') return vNamen();
     if (id === 'fragen') return vFragen();
@@ -293,7 +325,7 @@
       ${own ? `<h3>Eure Termine</h3><div class="card">${own}</div>` : ''}
       <h3>Eltern-Kind-Pass</h3><div class="card">${e}<p class="small muted" style="margin-top:10px">Zeitfenster nach dem neuen Programm ab 1.10.2026. Genaue Termine legt eure Ärztin fest. Offizieller Rechner: sozialministerium.gv.at/ekp</p></div>
       <h3>Fristen & Behördenwege (Österreich)</h3><div class="card">${fr}<p class="small muted" style="margin-top:10px">Angaben laut oesterreich.gv.at, Stand Dezember 2026. Fristen im Einzelfall bei Krankenkasse oder Arbeiterkammer prüfen.</p></div>
-      <button class="btn sec full" data-act="ics">📆 Alle Termine in den Kalender (auch für den Partner)</button>`;
+      <button class="btn sec full" data-act="ics">${ic('export')} Alle Termine in den Kalender (auch für den Partner)</button>`;
   }
 
   function vTritte() {
@@ -301,8 +333,8 @@
     const hist = state.tritte.slice(-10).reverse().map((x) => `<tr><td>${fmt(new Date(x.s).toISOString().slice(0, 10), 'kurz')} ${uhr(x.s)}</td><td>${x.n}</td><td>${L.fmtDauer((x.e - x.s) / 1000)}</td></tr>`).join('');
     return kopf('Tritte zählen') + `<div class="card center">
       ${a ? `<div class="kpi-l">Bewegungen</div><div class="huge">${a.n}<span class="muted" style="font-size:1.4rem"> / 10</span></div><div class="muted">seit <span id="tlive">${L.fmtDauer((Date.now() - a.s) / 1000)}</span></div>
-        <button class="bigbtn" data-act="tritt">👣<br>Bewegung</button><div class="quick" style="margin-top:12px"><button class="btn ghost" data-act="trittminus">− 1</button><button class="btn ghost" data-act="trittstop">Beenden</button></div>`
-      : `<p>Leg dich auf die Seite, wenn das Baby meist aktiv ist, und tippe bei jeder Bewegung (Tritt, Drehen, Stupsen). Schluckauf zählt nicht.</p><button class="bigbtn" data-act="trittstart">▶<br>Start</button>`}
+        <button class="bigbtn" data-act="tritt">${ic('feet', 'i lg')}<br>Bewegung</button><div class="quick" style="margin-top:12px"><button class="btn ghost" data-act="trittminus">− 1</button><button class="btn ghost" data-act="trittstop">Beenden</button></div>`
+      : `<p>Leg dich auf die Seite, wenn das Baby meist aktiv ist, und tippe bei jeder Bewegung (Tritt, Drehen, Stupsen). Schluckauf zählt nicht.</p><button class="bigbtn" data-act="trittstart">${ic('play', 'i lg')}<br>Start</button>`}
       </div>
       <div class="card hint small"><b>Wichtig:</b> Es gibt keine feste Zahl, die für jedes Baby passt. Entscheidend ist <b>dein</b> Baby: Bewegt es sich weniger als gewohnt oder hat sich das Muster verändert, ruf noch am selben Tag im Kreißsaal an. Nicht bis zum nächsten Tag warten.</div>
       ${hist ? `<h3>Letzte Zählungen</h3><div class="card"><table><tr><th>Start</th><th>Anzahl</th><th>Dauer</th></tr>${hist}</table></div>` : ''}`;
@@ -312,8 +344,8 @@
     const a = state.wehen.find((w) => !w.e), r = L.wehenAuswertung(state.wehen);
     const rows = r.liste.slice(-12).reverse().map((x) => `<tr><td>${uhr(x.s)}</td><td>${L.fmtDauer(x.dauer)}</td><td>${x.abstand == null ? '–' : L.fmtDauer(x.abstand)}</td></tr>`).join('');
     return kopf('Wehen-Timer') + `<div class="card center">
-      ${a ? `<div class="kpi-l">Wehe läuft</div><div class="huge" id="wlive">${L.fmtDauer((Date.now() - a.s) / 1000)}</div><button class="bigbtn stop" data-act="wehe">■<br>Wehe vorbei</button>`
-        : `<div class="kpi-l">${r.liste.length ? 'seit der letzten Wehe' : 'Tippe, wenn eine Wehe beginnt'}</div><div class="huge" style="font-size:1.6rem">${r.liste.length ? rel0(r.liste[r.liste.length - 1].s) : '&nbsp;'}</div><button class="bigbtn" data-act="wehe">▶<br>Wehe beginnt</button>`}
+      ${a ? `<div class="kpi-l">Wehe läuft</div><div class="huge" id="wlive">${L.fmtDauer((Date.now() - a.s) / 1000)}</div><button class="bigbtn stop" data-act="wehe">${ic('stop', 'i lg')}<br>Wehe vorbei</button>`
+        : `<div class="kpi-l">${r.liste.length ? 'seit der letzten Wehe' : 'Tippe, wenn eine Wehe beginnt'}</div><div class="huge" style="font-size:1.6rem">${r.liste.length ? rel0(r.liste[r.liste.length - 1].s) : '&nbsp;'}</div><button class="bigbtn" data-act="wehe">${ic('play', 'i lg')}<br>Wehe beginnt</button>`}
       </div>
       <div class="grid2"><div class="card"><div class="kpi-l">Ø Abstand (1 h)</div><div class="kpi">${L.fmtDauer(r.abstandAvg)}</div></div><div class="card"><div class="kpi-l">Ø Dauer (1 h)</div><div class="kpi">${L.fmtDauer(r.dauerAvg)}</div></div></div>
       ${r.regel511 ? `<div class="card hint" style="margin-top:12px"><b>5-1-1 erreicht:</b> seit etwa einer Stunde Wehen alle 5 Minuten, je rund 1 Minute. Jetzt im Kreißsaal anrufen.</div>` : ''}
@@ -336,7 +368,7 @@
       <button class="btn full" data-act="gadd" style="margin-top:12px">Eintragen</button></div>
       ${zu != null ? `<div class="grid2"><div class="card"><div class="kpi-l">Zunahme bisher</div><div class="kpi">${zu >= 0 ? '+' : ''}${zahl(zu)} kg</div></div><div class="card"><div class="kpi-l">Empfohlen jetzt</div><div class="kpi">${band ? `${zahl(band.lo)}–${zahl(band.hi)} kg` : '–'}</div></div></div>` : ''}
       ${r ? `<p class="small muted">BMI vorher ${zahl(L.bmi(s.startKg, s.cm))} (${r.kat}): empfohlene Gesamtzunahme ${zahl(r.min)}–${zahl(r.max)} kg (Institute of Medicine). Richtwert, kein Grund zur Sorge bei Abweichung: mit der Ärztin besprechen.</p>` : ''}
-      ${pts.length ? `<div class="card">${gewichtChart(pts, r)}</div><h3>Einträge</h3><div class="card">${pts.slice().reverse().map((p) => `<div class="row"><span>${fmt(p.d)} <span class="small muted">SSW ${L.status(s.et, p.d).label}</span></span><span><b>${zahl(p.kg)} kg</b> <button class="x-sm" data-act="gdel" data-d="${p.d}" aria-label="löschen">✕</button></span></div>`).join('')}</div>` : ''}`;
+      ${pts.length ? `<div class="card">${gewichtChart(pts, r)}</div><h3>Einträge</h3><div class="card">${pts.slice().reverse().map((p) => `<div class="row"><span>${fmt(p.d)} <span class="small muted">SSW ${L.status(s.et, p.d).label}</span></span><span><b>${zahl(p.kg)} kg</b> <button class="x-sm" data-act="gdel" data-d="${p.d}" aria-label="löschen">${ic('close', 'i sm')}</button></span></div>`).join('')}</div>` : ''}`;
   }
   function gewichtChart(pts, r) {
     const s = state.settings, W = 320, H = 180, P = 30;
@@ -361,34 +393,34 @@
     const t = L.todayStr(), e = state.tagebuch[t] || {};
     const alt = Object.keys(state.tagebuch).filter((d) => d !== t).sort().reverse().slice(0, 30);
     return kopf('Tagebuch') + `<div class="card"><h2>Heute, ${fmt(t)}</h2>
-      <div class="field"><span class="fl">Stimmung</span><div class="chips" id="tb-m">${D.stimmung.map((m) => `<button class="chip emo${e.mood === m ? ' on' : ''}" data-v="${m}">${m}</button>`).join('')}</div></div>
+      <div class="field"><span class="fl">Stimmung</span><div class="chips" id="tb-m">${D.stimmung.map((m) => `<button class="chip${e.mood === m ? ' on' : ''}" data-v="${m}">${STIMMUNG[m]}</button>`).join('')}</div></div>
       <div class="field"><span class="fl">Beschwerden</span><div class="chips" id="tb-s">${D.symptome.map((m) => `<button class="chip${(e.sym || []).includes(m) ? ' on' : ''}" data-v="${m}">${m}</button>`).join('')}</div></div>
       <div class="field"><span class="fl">Notiz (Gedanken, erste Tritte, Heißhunger …)</span><textarea id="tb-n">${esc(e.notiz || '')}</textarea></div>
       <button class="btn full" data-act="tbsave">Speichern</button></div>
-      ${alt.length ? `<h3>Frühere Einträge</h3>${alt.map((d) => { const x = state.tagebuch[d]; return `<div class="card"><div class="small muted">${fmt(d)} · SSW ${L.status(state.settings.et, d).label}</div><div>${x.mood || ''} ${(x.sym || []).map((s) => `<span class="badge">${esc(s)}</span>`).join(' ')}</div>${x.notiz ? `<p style="margin:6px 0 0">${esc(x.notiz)}</p>` : ''}</div>`; }).join('')}` : ''}`;
+      ${alt.length ? `<h3>Frühere Einträge</h3>${alt.map((d) => { const x = state.tagebuch[d]; return `<div class="card"><div class="small muted">${fmt(d)} · SSW ${L.status(state.settings.et, d).label}</div><div>${x.mood ? `<span class="badge ok">${STIMMUNG[x.mood] || x.mood}</span>` : ''} ${(x.sym || []).map((s) => `<span class="badge">${esc(s)}</span>`).join(' ')}</div>${x.notiz ? `<p style="margin:6px 0 0">${esc(x.notiz)}</p>` : ''}</div>`; }).join('')}` : ''}`;
   }
 
   function vNamen() {
     const herz = (v) => '♥'.repeat(v || 0) + '♡'.repeat(3 - (v || 0));
     const list = state.namen.slice().sort((a, b) => (b.a || 0) + (b.b || 0) - (a.a || 0) - (a.b || 0));
     return kopf('Namensliste') + `<div class="card"><div class="grid2" style="grid-template-columns:1fr auto;align-items:end"><div class="field" style="margin:0"><span class="fl">Name</span><input type="text" id="nm" maxlength="40"></div>
-      <div class="chips" id="nm-g"><button class="chip on" data-v="?">⚪</button><button class="chip" data-v="w">♀</button><button class="chip" data-v="m">♂</button></div></div>
+      <div class="chips" id="nm-g"><button class="chip on" data-v="?">offen</button><button class="chip" data-v="w">Mädchen</button><button class="chip" data-v="m">Bub</button></div></div>
       <button class="btn full" data-act="nmadd" style="margin-top:12px">Hinzufügen</button></div>
       <p class="small muted">Jeder vergibt 0–3 Herzen (antippen). Oben stehen eure gemeinsamen Favoriten.</p>
-      ${list.map((n) => `<div class="card name"><div><b>${esc(n.n)}</b> <span class="muted">${n.g === 'w' ? '♀' : n.g === 'm' ? '♂' : ''}</span></div>
-        <div class="votes"><button data-act="vote" data-id="${n.id}" data-k="a">Mama <span>${herz(n.a)}</span></button><button data-act="vote" data-id="${n.id}" data-k="b">Papa <span>${herz(n.b)}</span></button><button class="x-sm" data-act="nmdel" data-id="${n.id}" aria-label="löschen">✕</button></div></div>`).join('')}`;
+      ${list.map((n) => `<div class="card name"><div><b>${esc(n.n)}</b> <span class="muted">${n.g === 'w' ? 'Mädchen' : n.g === 'm' ? 'Bub' : ''}</span></div>
+        <div class="votes"><button data-act="vote" data-id="${n.id}" data-k="a">Mama <span>${herz(n.a)}</span></button><button data-act="vote" data-id="${n.id}" data-k="b">Papa <span>${herz(n.b)}</span></button><button class="x-sm" data-act="nmdel" data-id="${n.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div></div>`).join('')}`;
   }
 
   function vFragen() {
     return kopf('Fragen an die Ärztin') + `<div class="card"><div class="field" style="margin-top:0"><input type="text" id="fq" placeholder="Was willst du beim nächsten Termin fragen?"></div><button class="btn full" data-act="fqadd">Notieren</button></div>
-      <div class="card">${state.fragen.length ? state.fragen.map((f) => `<div class="row check"><input type="checkbox" data-act="fqdone" data-id="${f.id}" ${f.done ? 'checked' : ''}><span class="${f.done ? 'done' : ''}">${esc(f.t)}</span><button class="x-sm" data-act="fqdel" data-id="${f.id}" aria-label="löschen">✕</button></div>`).join('') : '<p class="muted small">Noch keine Fragen.</p>'}</div>`;
+      <div class="card">${state.fragen.length ? state.fragen.map((f) => `<div class="row check"><input type="checkbox" data-act="fqdone" data-id="${f.id}" ${f.done ? 'checked' : ''}><span class="${f.done ? 'done' : ''}">${esc(f.t)}</span><button class="x-sm" data-act="fqdel" data-id="${f.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div>`).join('') : '<p class="muted small">Noch keine Fragen.</p>'}</div>`;
   }
 
   function vListe(id) {
     const L2 = D.listen[id], h = state.haken[id] || {}, eig = state.eigeneItems[id] || [];
     const alle = Object.values(L2.gruppen).flat().concat(eig);
     const n = alle.filter((x) => h[x]).length;
-    const item = (x, own) => `<div class="row check"><input type="checkbox" data-act="haken" data-l="${id}" data-v="${esc(x)}" ${h[x] ? 'checked' : ''}><span class="${h[x] ? 'done' : ''}">${esc(x)}</span>${own ? `<button class="x-sm" data-act="itemdel" data-l="${id}" data-v="${esc(x)}">✕</button>` : ''}</div>`;
+    const item = (x, own) => `<div class="row check"><input type="checkbox" data-act="haken" data-l="${id}" data-v="${esc(x)}" ${h[x] ? 'checked' : ''}><span class="${h[x] ? 'done' : ''}">${esc(x)}</span>${own ? `<button class="x-sm" data-act="itemdel" data-l="${id}" data-v="${esc(x)}">${ic('close', 'i sm')}</button>` : ''}</div>`;
     return kopf(L2.t) + `<div class="card"><div class="kpi-l">Erledigt</div><div class="kpi">${n} / ${alle.length}</div><div class="bar"><i style="width:${(n / alle.length) * 100}%"></i></div></div>
       ${Object.entries(L2.gruppen).map(([g, xs]) => `<h3>${g}</h3><div class="card">${xs.map((x) => item(x)).join('')}</div>`).join('')}
       <h3>Eigene</h3><div class="card">${eig.map((x) => item(x, true)).join('')}<div class="grid2" style="grid-template-columns:1fr auto;margin-top:8px"><input type="text" id="itemneu" placeholder="Eigener Punkt"><button class="btn" data-act="itemadd" data-l="${id}">+</button></div></div>`;
@@ -397,8 +429,8 @@
   function vMehr() {
     const s = state.settings;
     return `<h1>Mehr</h1>
-      <h3>Warnzeichen: sofort Ärztin oder Kreißsaal anrufen</h3><div class="card">${D.warnzeichen.map(([i, t, sub]) => `<div class="row" style="justify-content:flex-start"><span style="font-size:1.3rem">${i}</span><div><b>${t}</b>${sub ? `<div class="small muted">${sub}</div>` : ''}</div></div>`).join('')}
-        <div class="quick" style="margin:12px 0 0"><a class="btn p" href="tel:144">📞 Notruf 144</a><a class="btn sec" href="tel:1450">📞 Gesundheitsnummer 1450</a></div></div>
+      <h3>Warnzeichen: sofort Ärztin oder Kreißsaal anrufen</h3><div class="card">${D.warnzeichen.map(([, t, sub]) => `<div class="row warn"><span class="wdot"></span><div><b>${t}</b>${sub ? `<div class="small muted">${sub}</div>` : ''}</div></div>`).join('')}
+        <div class="quick" style="margin:12px 0 0"><a class="btn p" href="tel:144">${ic('phone')} Notruf 144</a><a class="btn sec" href="tel:1450">${ic('phone')} Gesundheitsnummer 1450</a></div></div>
       <h3>Schwangerschaft</h3><div class="card">
         <div class="field" style="margin-top:0"><span class="fl">Geburtstermin (laut Eltern-Kind-Pass)</span><input type="date" id="s-et" value="${s.et}"></div>
         <div class="field"><span class="fl">Spitzname fürs Baby</span><input type="text" id="s-n" value="${esc(s.baby)}" maxlength="24"></div>
@@ -409,10 +441,10 @@
         <div class="row"><label for="s-l">Früh-, Mehrlings- oder Kaiserschnittgeburt (12 Wochen Schutzfrist)</label><input type="checkbox" class="switch" id="s-l" ${s.lang ? 'checked' : ''}></div>
         <button class="btn sec full" data-act="gsave">${s.geboren ? 'Ändern' : 'Geburt eintragen'}</button></div>
       <h3>Für den Partner</h3><div class="card"><p class="small">Kalenderdatei mit allen Eltern-Kind-Pass-Fenstern, eigenen Terminen, Fristen und dem Geburtstermin. Einfach am zweiten Handy öffnen.</p>
-        <button class="btn sec full" data-act="ics">📆 Kalender exportieren (.ics)</button></div>
+        <button class="btn sec full" data-act="ics">${ic('export')} Kalender exportieren (.ics)</button></div>
       <h3>Daten & Datenschutz</h3><div class="card">
-        ${hasCrypto ? (cryptoKey ? `<p class="small">🔒 PIN aktiv, Daten sind verschlüsselt (AES-256). Fotos sind davon ausgenommen.</p><div class="quick" style="margin:0"><button class="btn sec" data-act="lockNow">Jetzt sperren</button><button class="btn ghost" data-act="pinOff">PIN entfernen</button></div>`
-          : `<button class="btn sec full" data-act="pinOn">🔒 PIN festlegen</button>`) : ''}
+        ${hasCrypto ? (cryptoKey ? `<p class="small">${ic('lock')} PIN aktiv, Daten sind verschlüsselt (AES-256). Fotos sind davon ausgenommen.</p><div class="quick" style="margin:0"><button class="btn sec" data-act="lockNow">Jetzt sperren</button><button class="btn ghost" data-act="pinOff">PIN entfernen</button></div>`
+          : `<button class="btn sec full" data-act="pinOn">${ic('lock')} PIN festlegen</button>`) : ''}
         <div class="quick" style="margin:12px 0 0"><button class="btn ghost" data-act="backup">Backup speichern</button><label class="btn ghost"><input type="file" accept=".json,application/json" id="restore" hidden>Backup laden</label></div>
         <button class="btn danger full" data-act="wipe" style="margin-top:12px">Alles löschen</button>
         <p class="small muted" style="margin-top:12px">Kein Konto, kein Server, keine Werbung. Alles liegt nur in diesem Browser. Beim Handywechsel: Backup speichern und am neuen Handy laden.</p></div>
@@ -424,7 +456,7 @@
     const el = $('#fotos'); if (!el) return;
     try {
       const f = (await fotosAlle()).sort((a, b) => (a.d < b.d ? 1 : -1));
-      el.innerHTML = f.length ? f.map((x) => `<figure><img src="${x.src}" alt="Bauchfoto SSW ${x.ssw}"><figcaption>SSW ${esc(x.ssw)} · ${fmt(x.d, 'kurz')}<button class="x-sm" data-act="fotodel" data-id="${x.id}" aria-label="löschen">✕</button></figcaption></figure>`).join('') : '<p class="muted center small">Noch keine Fotos.</p>';
+      el.innerHTML = f.length ? f.map((x) => `<figure><img src="${x.src}" alt="Bauchfoto SSW ${x.ssw}"><figcaption>SSW ${esc(x.ssw)} · ${fmt(x.d, 'kurz')}<button class="x-sm" data-act="fotodel" data-id="${x.id}" aria-label="löschen">${ic('close', 'i sm')}</button></figcaption></figure>`).join('') : '<p class="muted center small">Noch keine Fotos.</p>';
     } catch (e) { el.innerHTML = '<p class="small muted">Fotos sind in diesem Browser nicht verfügbar.</p>'; }
   }
 
@@ -440,7 +472,7 @@
       lines.push(`SUMMARY:${tx(t)}`); if (desc) lines.push(`DESCRIPTION:${tx(desc)}`); lines.push('END:VEVENT'); ev.push(lines.join('\r\n'));
     };
     const et = state.settings.et;
-    add('et', et, null, `👶 Geburtstermin ${state.settings.baby || ''}`.trim());
+    add('et', et, null, `Geburtstermin ${state.settings.baby || ''}`.trim());
     const ms = L.mutterschutz(et); add('ms', ms.start, null, 'Mutterschutz beginnt');
     ekpListe().filter((e) => !e.done).forEach((e) => (e.datum ? add('ekp-' + e.id, e.datum, null, e.t, e.txt) : add('ekp-' + e.id, e.from, e.to, `Zeitraum: ${e.t}`, e.txt)));
     state.termine.forEach((x) => add('t-' + x.id, x.datum, null, x.t, x.notiz, x.zeit));
@@ -451,7 +483,7 @@
 
   /* ---------- Sheets ---------- */
   function sheet(title, html) {
-    const s = $('#sheet'); s.innerHTML = `<div class="in"><div class="hd"><h2>${title}</h2><button class="x" data-close aria-label="Schließen">✕</button></div>${html}</div>`; s.hidden = false;
+    const s = $('#sheet'); s.innerHTML = `<div class="in"><div class="hd"><h2>${title}</h2><button class="x" data-close aria-label="Schließen">${ic('close')}</button></div>${html}</div>`; s.hidden = false;
     s.onclick = (e) => { if (e.target === s || e.target.closest('[data-close]')) closeSheet(); };
   }
   function closeSheet() { const s = $('#sheet'); s.hidden = true; s.innerHTML = ''; }
@@ -489,7 +521,7 @@
   }
   function showLock() {
     const lk = $('#lock');
-    lk.innerHTML = `<div class="box"><div style="font-size:2.4rem">🔒</div><h2>Babybauch ist gesperrt</h2>
+    lk.innerHTML = `<div class="box"><div class="mark">${ic('lock', 'i xl')}</div><h2>Babybauch ist gesperrt</h2>
       <input type="password" inputmode="numeric" id="unpin" autocomplete="current-password" aria-label="PIN">
       <div class="err" id="unerr"></div><button class="btn full" id="unok">Entsperren</button>
       <button class="btn ghost full" id="unreset" style="margin-top:28px">PIN vergessen? Alles zurücksetzen</button></div>`;
@@ -528,7 +560,7 @@
       case 'ics': ics(); break;
       case 'trittstart': state.trittAktiv = { s: now, n: 0 }; save(); render(); break;
       case 'tritt': state.trittAktiv.n++; if (navigator.vibrate) navigator.vibrate(30);
-        if (state.trittAktiv.n >= 10) { state.tritte.push(Object.assign({ e: now }, state.trittAktiv)); const d = (now - state.trittAktiv.s) / 1000; state.trittAktiv = null; toast(`10 Bewegungen in ${L.fmtDauer(d)} 💛`); }
+        if (state.trittAktiv.n >= 10) { state.tritte.push(Object.assign({ e: now }, state.trittAktiv)); const d = (now - state.trittAktiv.s) / 1000; state.trittAktiv = null; toast(`10 Bewegungen in ${L.fmtDauer(d)} geschafft.`); }
         save(); render(); break;
       case 'trittminus': state.trittAktiv.n = Math.max(0, state.trittAktiv.n - 1); save(); render(); break;
       case 'trittstop': if (state.trittAktiv.n > 0) state.tritte.push(Object.assign({ e: now }, state.trittAktiv)); state.trittAktiv = null; save(); render(); break;
@@ -553,7 +585,7 @@
       case 'itemdel': { const l = b.dataset.l; state.eigeneItems[l] = (state.eigeneItems[l] || []).filter((x) => x !== b.dataset.v); save(); render(); break; }
       case 'fotodel': if (confirm('Foto löschen?')) { await fotoDel(id); ladeFotos(); } break;
       case 'ssave': { const et = $('#s-et').value; if (!et || !L.status(et).valid) { toast('Ungültiger Termin.'); break; } Object.assign(state.settings, { et, baby: $('#s-n').value.trim(), zwillinge: $('#s-z').checked }); save(); toast('Gespeichert'); render(); break; }
-      case 'gsave': state.settings.geboren = $('#s-g').value || null; state.settings.lang = $('#s-l').checked; save(); toast(state.settings.geboren ? 'Herzlichen Glückwunsch! 💛' : 'Gespeichert'); tab = 'heute'; render(); break;
+      case 'gsave': state.settings.geboren = $('#s-g').value || null; state.settings.lang = $('#s-l').checked; save(); toast(state.settings.geboren ? 'Herzlichen Glückwunsch!' : 'Gespeichert'); tab = 'heute'; render(); break;
       case 'pinOn': pinSheet(async (pin) => { cryptoSalt = crypto.getRandomValues(new Uint8Array(16)); cryptoKey = await deriveKey(pin, cryptoSalt); await save(); toast('PIN aktiv'); render(); }); break;
       case 'pinOff': if (confirm('PIN entfernen? Die Daten liegen dann unverschlüsselt im Browser.')) { cryptoKey = null; cryptoSalt = null; await save(); render(); } break;
       case 'lockNow': cryptoKey = null; state = fresh(); showLock(); break;
