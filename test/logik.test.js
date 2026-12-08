@@ -9,6 +9,7 @@ t('SSW am ET = 40+0', () => { const s = L.status('2026-12-06', '2026-12-06'); as
 t('SSW 12+3 ist 13. Woche, 1. Drittel', () => { const et = '2027-06-01'; const s = L.status(et, L.dateAt(et, 12, 3)); assert.strictEqual(s.label, '12+3'); assert.strictEqual(s.ssw, 13); assert.strictEqual(s.tri, 1); });
 t('14+0 ist 2. Drittel, 28+0 ist 3.', () => { const et = '2027-06-01'; assert.strictEqual(L.status(et, L.dateAt(et, 14, 0)).tri, 2); assert.strictEqual(L.status(et, L.dateAt(et, 27, 6)).tri, 2); assert.strictEqual(L.status(et, L.dateAt(et, 28, 0)).tri, 3); });
 t('SSW-Fenster 17.–20. SSW = 16+0 bis 19+6', () => { const et = '2027-06-01'; const f = L.sswFenster(et, 17, 20); assert.strictEqual(L.status(et, f.from).label, '16+0'); assert.strictEqual(L.status(et, f.to).label, '19+6'); });
+t('ET aus aktueller SSW 4+4', () => { const et = L.etFromSsw(4, 4, '2026-12-08'); assert.strictEqual(L.status(et, '2026-12-08').label, '4+4'); assert.strictEqual(et, '2027-08-13'); });
 t('Mutterschutz 8 Wochen', () => { const m = L.mutterschutz('2027-06-01'); assert.strictEqual(m.start, '2027-04-06'); assert.strictEqual(L.diff('2027-06-01', m.ende), 55); });
 t('Mutterschutz 12 Wochen nach Kaiserschnitt', () => assert.strictEqual(L.diff('2027-06-03', L.mutterschutz('2027-06-01', '2027-06-03', true).ende), 83));
 t('IOM Normalgewicht', () => { const r = L.gewichtsRahmen(L.bmi(60, 165)); assert.deepStrictEqual([r.min, r.max], [11.5, 16]); });

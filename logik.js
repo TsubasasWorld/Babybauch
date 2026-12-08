@@ -17,6 +17,8 @@
   // IVF: Transfer eines Tag-3- oder Tag-5-Embryos
   const etFromTransfer = (transfer, embryoDay) => addDays(transfer, 266 - (embryoDay || 5));
   const lmpFromEt = (et) => addDays(et, -280);
+  // Aktuelle SSW bekannt (z. B. 4+4 laut Ärztin): ET = heute + 280 - Tage seit Periode
+  const etFromSsw = (weeks, days, today) => addDays(today || todayStr(), 280 - (weeks * 7 + (days || 0)));
 
   /* Gynäkologen-Zählung: "12+3" = 12 volle Wochen + 3 Tage, das ist die 13. SSW. */
   function status(et, today) {
@@ -217,6 +219,6 @@
     return { state: out, neu };
   }
 
-  const api = { toNum, toStr, addDays, diff, todayStr, etFromLmp, etFromConception, etFromTransfer, lmpFromEt, status, dateAt, sswFenster, mutterschutz, bmi, gewichtsRahmen, gewichtsBand, wehenAuswertung, fmtDauer, flach, stempeln, paket, paketLesen, zusammen, abgleichen };
+  const api = { toNum, toStr, addDays, diff, todayStr, etFromLmp, etFromConception, etFromTransfer, etFromSsw, lmpFromEt, status, dateAt, sswFenster, mutterschutz, bmi, gewichtsRahmen, gewichtsBand, wehenAuswertung, fmtDauer, flach, stempeln, paket, paketLesen, zusammen, abgleichen };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Logik = api;
 })(this);

@@ -181,6 +181,7 @@
     if (tab === 'tools' && tool === 'wehen' && state.wehen.some((w) => !w.e)) tick = setInterval(() => { const el = $('#wlive'); if (el) { const a = state.wehen.find((w) => !w.e); el.textContent = a ? L.fmtDauer((Date.now() - a.s) / 1000) : ''; } }, 500);
     if (tab === 'tools' && tool === 'tritte' && state.trittAktiv) tick = setInterval(() => { const el = $('#tlive'); if (el) el.textContent = L.fmtDauer((Date.now() - state.trittAktiv.s) / 1000); }, 1000);
     if (tab === 'tools' && tool === 'fotos') ladeFotos();
+    if (tab === 'tools' && tool === 'rechner') bindRechner();
     window.scrollTo(0, 0);
   }
 
@@ -195,6 +196,7 @@
       <div class="chips" id="ob-m">
         <button class="chip on" data-v="et">Ich kenne den Geburtstermin</button>
         <button class="chip" data-v="lmp">Erster Tag der letzten Periode</button>
+        <button class="chip" data-v="ssw">Aktuelle SSW</button>
         <button class="chip" data-v="ivf">Kinderwunschbehandlung (Transfer)</button></div>
       <div id="ob-f"></div>
       <div class="field"><span class="fl">Spitzname fürs Baby (optional)</span><input type="text" id="ob-n" placeholder="z. B. Krümel" maxlength="24"></div>
@@ -210,6 +212,7 @@
       et: `<div class="field"><span class="fl">Errechneter Geburtstermin</span><input type="date" id="ob-et"></div>`,
       lmp: `<div class="field"><span class="fl">Erster Tag der letzten Periode</span><input type="date" id="ob-lmp" max="${L.todayStr()}"></div>
         <div class="field"><span class="fl">Übliche Zykluslänge (Tage)</span><input type="number" id="ob-cl" value="28" min="20" max="45"></div>`,
+      ssw: `<div class="grid2"><div class="field"><span class="fl">Wochen (z. B. 4)</span><input type="number" id="ob-sw" min="0" max="42" inputmode="numeric"></div><div class="field"><span class="fl">+ Tage (0–6)</span><input type="number" id="ob-sd" min="0" max="6" value="0" inputmode="numeric"></div></div><p class="small muted">Steht im Eltern-Kind-Pass oder hat die Ärztin gesagt, z. B. „4+4“.</p>`,
       ivf: `<div class="field"><span class="fl">Tag des Embryotransfers</span><input type="date" id="ob-tr" max="${L.todayStr()}"></div>
         <div class="field"><span class="fl">Embryo-Alter beim Transfer</span><div class="chips" id="ob-ed"><button class="chip" data-v="3">Tag 3</button><button class="chip on" data-v="5">Tag 5 (Blastozyste)</button></div></div>`,
     };
@@ -217,6 +220,7 @@
       let et = null;
       if (m === 'et') et = $('#ob-et').value || null;
       if (m === 'lmp' && $('#ob-lmp').value) et = L.etFromLmp($('#ob-lmp').value, Number($('#ob-cl').value) || 28);
+      if (m === 'ssw' && $('#ob-sw').value !== '') { const w = Number($('#ob-sw').value), d = Number($('#ob-sd').value) || 0; if (w >= 0 && w <= 42 && d >= 0 && d <= 6) et = L.etFromSsw(w, d); }
       if (m === 'ivf' && $('#ob-tr').value) et = L.etFromTransfer($('#ob-tr').value, Number($('#ob-ed .on').dataset.v));
       const r = $('#ob-r');
       if (et) { const s = L.status(et); r.hidden = false; r.innerHTML = s.valid ? `Geburtstermin <b>${fmt(et, 'jahr')}</b><br>Heute: <b>SSW ${s.label}</b> (${s.ssw}. Woche)` : `<b>Bitte Datum prüfen</b>: daraus ergibt sich keine laufende Schwangerschaft.`; }
@@ -335,6 +339,7 @@
     ['tasche', 'bag', 'Kliniktasche', 'Checkliste'],
     ['erst', 'shirt', 'Erstausstattung', 'Checkliste'],
     ['fragen', 'ask', 'Fragen an die Ärztin', 'Für den nächsten Termin'],
+    ['rechner', 'cal', 'Datumsrechner', 'SSW an einem Tag'],
   ];
   function vTools() {
     return `<h1>Werkzeuge</h1><div class="tiles">${TOOLS.filter(([id]) => !papa() || !['tritte', 'gewicht', 'tagebuch'].includes(id)).map(([id, icn, t, sub]) => `<button class="tile" data-act="tool" data-v="${id}"><span class="ic">${ic(icn)}</span><b>${t}</b><span class="small muted">${sub}</span></button>`).join('')}</div>`;
@@ -351,6 +356,7 @@
       <p class="small muted center" style="margin-top:8px">Tipp: jede Woche gleiche Pose, gleicher Ort, gleiches Licht. Fotos bleiben nur auf diesem Handy (nicht PIN-verschlüsselt).</p><div id="fotos" class="fotos"></div>`;
     if (id === 'namen') return vNamen();
     if (id === 'fragen') return vFragen();
+    if (id === 'rechner') return vRechner();
     if (D.listen[id]) return vListe(id);
     return '';
   }
@@ -461,6 +467,24 @@
         <div class="votes"><button data-act="vote" data-id="${n.id}" data-k="a"${fremd('a')}>Mama <span>${herz(n.a)}</span></button><button data-act="vote" data-id="${n.id}" data-k="b"${fremd('b')}>Papa <span>${herz(n.b)}</span></button><button class="x-sm" data-act="nmdel" data-id="${n.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div></div>`).join('')}`;
   }
 
+  function vRechner() {
+    const ws = Array.from({ length: 43 }, (_, i) => `<option value="${i}"${i === 20 ? ' selected' : ''}>${i}+0</option>`).join('');
+    return kopf('Datumsrechner') + `<div class="card"><h2>Welche SSW an einem Tag?</h2><p class="small muted">Für Urlaub, Hochzeit, Firmenfeier oder Dienstreise.</p>
+      <div class="field"><span class="fl">Datum</span><input type="date" id="rc-d" value="${L.addDays(L.todayStr(), 30)}"></div><div id="rc-r" class="tip card"></div></div>
+      <div class="card"><h2>Wann ist welche Woche?</h2><div class="field"><span class="fl">SSW</span><select id="rc-w">${ws}</select></div><div id="rc-w-r" class="tip card"></div></div>`;
+  }
+  function bindRechner() {
+    const et = state.settings.et, TRI = ['', '1. Drittel', '2. Drittel', '3. Drittel'];
+    const a = () => {
+      const d = $('#rc-d').value, r = $('#rc-r'); if (!d) { r.innerHTML = 'Bitte ein Datum wählen.'; return; }
+      const s = L.status(et, d);
+      if (s.day < 0) r.innerHTML = `Am ${fmt(d, 'jahr')} hatte die Schwangerschaft noch nicht begonnen.`;
+      else if (s.left < -14) r.innerHTML = `Am ${fmt(d, 'jahr')} ist ${babyName()} längst da: rechnerisch ${Math.floor(-s.left / 7)} Wochen nach dem Termin.`;
+      else r.innerHTML = `Am <b>${fmt(d, 'jahr')}</b>: <b>SSW ${s.label}</b> (${s.ssw}. Woche, ${TRI[s.tri]})<br>${s.left > 0 ? `noch ${s.left} Tage bis zum Termin` : s.left === 0 ? 'Das ist der Geburtstermin.' : `${-s.left} Tage nach dem Termin`}${s.weeks >= 36 && s.left > -14 ? '<br><span class="small">Ab 36+0 lieber nicht weit weg von der Klinik.</span>' : ''}`;
+    };
+    const b = () => { const w = Number($('#rc-w').value), von = L.dateAt(et, w, 0); $('#rc-w-r').innerHTML = `<b>${w}+0</b> ist am <b>${fmt(von, 'jahr')}</b><br>${w}+0 bis ${w}+6: ${fmt(von, 'kurz')} – ${fmt(L.addDays(von, 6), 'kurz')} (${rel(L.diff(L.todayStr(), von))})`; };
+    $('#rc-d').oninput = a; $('#rc-w').onchange = b; a(); b();
+  }
   function vFragen() {
     return kopf('Fragen an die Ärztin') + `<div class="card"><div class="field" style="margin-top:0"><input type="text" id="fq" placeholder="Was willst du beim nächsten Termin fragen?"></div><button class="btn full" data-act="fqadd">Notieren</button></div>
       <div class="card">${state.fragen.length ? state.fragen.map((f) => `<div class="row check"><input type="checkbox" data-act="fqdone" data-id="${f.id}" ${f.done ? 'checked' : ''}><span class="${f.done ? 'done' : ''}">${esc(f.t)}</span><button class="x-sm" data-act="fqdel" data-id="${f.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div>`).join('') : '<p class="muted small">Noch keine Fragen.</p>'}</div>`;
