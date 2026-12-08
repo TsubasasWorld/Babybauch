@@ -8,7 +8,9 @@ Private Web-App (PWA) für die Schwangerschaft. Läuft im Handy-Browser, lässt 
 - **Woche für Woche (4–42):** Baby, Mama, Tipp der Woche, eigener Teil für den Partner.
 - **Termine & Fristen:** Eltern-Kind-Pass-Zeitfenster (Programm ab 1.10.2026) zum Abhaken, eigene Termine, Behördenwege Österreich (Arbeitgeber, Spitalsanmeldung, Papamonat, Wochengeld, Vaterschaft, Karenz, Kinderbetreuungsgeld).
 - **Werkzeuge:** Tritte zählen, Wehen-Timer mit 5-1-1-Hinweis, Gewichtskurve mit IOM-Empfehlung, Tagebuch (Stimmung, Beschwerden), Bauchfotos, Namensliste mit Herzen für Mama und Papa, Kliniktasche, Erstausstattung, Fragen an die Ärztin.
-- **Partner:** Kalenderdatei (.ics) mit allen Terminen und Fristen.
+- **Papa-Modus:** Rolle beim Einrichten oder unter Mehr. „Heute“ und „Woche“ aus Papa-Sicht, eigene Fristen (Papamonat, Familienzeitbonus, Karenz, Vaterschaft, Kinderbetreuungsgeld).
+- **Abgleich ohne Server:** unter Mehr „Senden“ (Datei übers Teilen-Menü) und am anderen Handy „Laden“. Zusammengeführt wird je Angabe nach Zeitstempel (`state.zeit`, Logik in `logik.js`). Tagebuch, Gewicht, Fotos, Tritte, Wehen und PIN gehen nicht mit. Kein QR-Code: Scannen ohne fremde Bibliothek geht am iPhone nicht.
+- **Kalender:** Datei (.ics) mit allen Terminen und Fristen.
 - **Mehr:** Warnzeichen mit Notruf 144 und 1450, Geburt eintragen (Schutzfrist 8 bzw. 12 Wochen), PIN mit AES-256-Verschlüsselung, Backup (inkl. Fotos), alles löschen.
 
 Marktvergleich: `MARKTANALYSE.md`.

@@ -84,6 +84,139 @@
     return m ? `${m}:${String(s).padStart(2, '0')} min` : `${s} s`;
   }
 
-  const api = { toNum, toStr, addDays, diff, todayStr, etFromLmp, etFromConception, etFromTransfer, lmpFromEt, status, dateAt, sswFenster, mutterschutz, bmi, gewichtsRahmen, gewichtsBand, wehenAuswertung, fmtDauer };
+  /* ---------- Abgleich zwischen zwei Handys ----------
+     Geteilte Daten werden als flache Liste "Schlüssel → Wert" betrachtet; state.zeit merkt je Schlüssel die letzte Änderung.
+     Fehlt ein Wert, hat aber einen Zeitstempel, wurde er gelöscht bzw. abgehakt zurückgenommen.
+     Privat (nie dabei): Tagebuch, Gewicht, Größe, Fotos, Tritte, Wehen, Rolle, PIN. */
+  const ECK = ['et', 'baby', 'geboren', 'zwillinge', 'lang'];
+  function flach(state) {
+    const w = {}, set = (k, v) => { if (v) w[k] = v; };
+    ECK.forEach((k) => set('s|' + k, state.settings[k]));
+    state.termine.forEach((x) => set('t|' + x.id, { t: x.t, datum: x.datum, zeit: x.zeit || '', notiz: x.notiz || '' }));
+    Object.entries(state.ekp).forEach(([id, e]) => { set('ed|' + id, e.datum); set('ex|' + id, !!e.done); });
+    Object.entries(state.fristen).forEach(([id, v]) => set('f|' + id, !!v));
+    state.namen.forEach((x) => { set('n|' + x.id, { n: x.n, g: x.g }); set('na|' + x.id, x.a); set('nb|' + x.id, x.b); });
+    Object.entries(state.haken).forEach(([l, h]) => Object.entries(h).forEach(([item, v]) => set(`h|${l}|${item}`, !!v)));
+    Object.entries(state.eigeneItems).forEach(([l, xs]) => xs.forEach((item) => set(`i|${l}|${item}`, true)));
+    state.fragen.forEach((x) => { set('q|' + x.id, x.t); set('qd|' + x.id, !!x.done); });
+    return w;
+  }
+  const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  /* Geänderte Schlüssel stempeln. Immer neuer als der alte Stempel, auch wenn die Uhr des anderen Handys vorgeht. */
+  function stempeln(zeit, vorher, nachher, jetzt) {
+    new Set(Object.keys(vorher).concat(Object.keys(nachher))).forEach((k) => {
+      if (!gleich(vorher[k], nachher[k])) zeit[k] = Math.max(jetzt, (zeit[k] || 0) + 1);
+    });
+    return zeit;
+  }
+
+  /* Eine fremde Datei darf nur bekannte Formen enthalten. */
+  const ID = /^[a-z0-9]{1,20}$/i, DATUM = /^\d{4}-\d{2}-\d{2}$/, ZEIT = /^(\d{2}:\d{2})?$/;
+  const text = (v) => typeof v === 'string' && v.length > 0 && v.length <= 500;
+  function gueltig(k, v) {
+    const [p, a, ...rest] = k.split('|');
+    if (p === 's') return a === 'et' || a === 'geboren' ? DATUM.test(v) : a === 'baby' ? text(v) : (a === 'zwillinge' || a === 'lang') && v === true;
+    if (p === 'h' || p === 'i') return (a === 'tasche' || a === 'erst') && text(rest.join('|')) && v === true;
+    if (!ID.test(a || '') || rest.length) return false;
+    if (p === 't') return !!v && text(v.t) && DATUM.test(v.datum) && typeof v.zeit === 'string' && ZEIT.test(v.zeit) && typeof v.notiz === 'string';
+    if (p === 'n') return !!v && text(v.n) && ['w', 'm', '?'].includes(v.g);
+    if (p === 'na' || p === 'nb') return v === 1 || v === 2 || v === 3;
+    if (p === 'q') return text(v);
+    if (p === 'ed') return DATUM.test(v);
+    return (p === 'ex' || p === 'qd' || p === 'f') && v === true;
+  }
+  function paket(state, jetzt) {
+    return { app: 'babybauch', art: 'abgleich', v: 1, von: state.settings.rolle || 'mama', erstellt: jetzt, werte: flach(state), zeit: state.zeit || {} };
+  }
+  function paketLesen(o) {
+    if (!o || o.app !== 'babybauch' || o.art !== 'abgleich' || o.v !== 1 || !o.werte || typeof o.werte !== 'object') throw new Error('Keine Abgleich-Datei von Babybauch');
+    const werte = {}, zeit = {};
+    Object.keys(o.werte).forEach((k) => { if (gueltig(k, o.werte[k])) werte[k] = o.werte[k]; });
+    Object.entries(o.zeit || {}).forEach(([k, v]) => { if (k !== '__proto__' && Number.isFinite(v) && v > 0) zeit[k] = v; });
+    return { von: o.von === 'papa' ? 'papa' : 'mama', erstellt: o.erstellt || null, werte, zeit };
+  }
+
+  /* Auf beiden Handys getrennt angelegt (gleicher Name, Termin oder Frage): zu einem Eintrag machen, die kleinere ID bleibt. */
+  const DOPPELT = [
+    ['n', ['n', 'na', 'nb'], (v) => v.n.trim().toLowerCase()],
+    ['t', ['t'], (v) => `${v.t.trim().toLowerCase()}|${v.datum}|${v.zeit}`],
+    ['q', ['q', 'qd'], (v) => v.trim().toLowerCase()],
+  ];
+  function doppelte(a, b) {
+    const x = { von: a.von, werte: Object.assign({}, a.werte), zeit: Object.assign({}, a.zeit) };
+    const y = { von: b.von, werte: Object.assign({}, b.werte), zeit: Object.assign({}, b.zeit) };
+    const um = (s, felder, alt, neu) => felder.forEach((p) => [s.werte, s.zeit].forEach((m) => {
+      if (`${p}|${alt}` in m) { m[`${p}|${neu}`] = m[`${p}|${alt}`]; delete m[`${p}|${alt}`]; }
+    }));
+    DOPPELT.forEach(([p, felder, inhalt]) => {
+      const ids = (s) => Object.keys(s.werte).filter((k) => k.startsWith(p + '|')).map((k) => k.slice(p.length + 1));
+      const kennt = (s, id) => `${p}|${id}` in s.werte || `${p}|${id}` in s.zeit;
+      ids(y).forEach((idB) => {
+        if (kennt(x, idB)) return;
+        const c = inhalt(y.werte[`${p}|${idB}`]);
+        const idA = ids(x).find((id) => !kennt(y, id) && inhalt(x.werte[`${p}|${id}`]) === c);
+        if (!idA) return;
+        if (idA < idB) um(y, felder, idB, idA); else um(x, felder, idA, idB);
+      });
+    });
+    return [x, y];
+  }
+  /* Neuerer Stempel gewinnt. Gleichstand (alte Daten ohne Stempel): vorhanden vor leer, sonst Mama, bei Papa-Herzen Papa. */
+  function zusammen(a, b) {
+    const [x, y] = doppelte(a, b);
+    const werte = {}, zeit = {};
+    new Set([].concat(...[x.werte, y.werte, x.zeit, y.zeit].map(Object.keys))).forEach((k) => {
+      const va = x.werte[k], vb = y.werte[k], ta = x.zeit[k] || 0, tb = y.zeit[k] || 0;
+      let v;
+      if (ta !== tb) v = ta > tb ? va : vb;
+      else if (va === undefined || vb === undefined) v = va === undefined ? vb : va;
+      else if (x.von !== y.von) v = x.von === (k.startsWith('nb|') ? 'papa' : 'mama') ? va : vb;
+      else v = JSON.stringify(va) > JSON.stringify(vb) ? va : vb;
+      if (v !== undefined) werte[k] = v;
+      if (ta || tb) zeit[k] = Math.max(ta, tb);
+    });
+    return { werte, zeit };
+  }
+  /* Zusammengeführte Werte in den State zurückschreiben. Private Felder bleiben unberührt, die Reihenfolge der Listen auch. */
+  function anwenden(state, m) {
+    const w = m.werte;
+    const ids = (p, liste) => {
+      const alle = Object.keys(w).filter((k) => k.startsWith(p + '|')).map((k) => k.slice(p.length + 1));
+      const alt = liste.map((x) => x.id).filter((id) => alle.includes(id));
+      return alt.concat(alle.filter((id) => !alt.includes(id)));
+    };
+    const settings = Object.assign({}, state.settings, {
+      et: w['s|et'] || state.settings.et, baby: w['s|baby'] || '', geboren: w['s|geboren'] || null,
+      zwillinge: !!w['s|zwillinge'], lang: !!w['s|lang'],
+    });
+    const ekp = {}, fristen = {}, haken = {}, eigeneItems = {};
+    Object.keys(w).forEach((k) => {
+      const [p, a, ...rest] = k.split('|'), item = rest.join('|');
+      if (p === 'ed' || p === 'ex') { ekp[a] = ekp[a] || {}; ekp[a][p === 'ed' ? 'datum' : 'done'] = w[k]; }
+      if (p === 'f') fristen[a] = true;
+      if (p === 'h') { haken[a] = haken[a] || {}; haken[a][item] = true; }
+    });
+    Object.entries(state.eigeneItems).forEach(([l, xs]) => { eigeneItems[l] = xs.filter((i) => w[`i|${l}|${i}`]); });
+    Object.keys(w).filter((k) => k.startsWith('i|')).forEach((k) => {
+      const [, l, ...rest] = k.split('|'), item = rest.join('|');
+      eigeneItems[l] = eigeneItems[l] || []; if (!eigeneItems[l].includes(item)) eigeneItems[l].push(item);
+    });
+    return Object.assign({}, state, {
+      settings, ekp, fristen, haken, eigeneItems, zeit: m.zeit,
+      termine: ids('t', state.termine).map((id) => Object.assign({ id }, w['t|' + id])),
+      namen: ids('n', state.namen).map((id) => Object.assign({ id }, w['n|' + id], { a: w['na|' + id] || 0, b: w['nb|' + id] || 0 })),
+      fragen: ids('q', state.fragen).map((id) => ({ id, t: w['q|' + id], done: !!w['qd|' + id] })),
+    });
+  }
+  /* Import: Datei (schon geprüft) mit den eigenen Daten verschmelzen. neu = Anzahl geänderter Angaben auf diesem Handy. */
+  function abgleichen(state, fremd) {
+    const vorher = flach(state);
+    const out = anwenden(state, zusammen({ von: state.settings.rolle || 'mama', werte: vorher, zeit: state.zeit || {} }, fremd));
+    const nachher = flach(out);
+    const neu = Array.from(new Set(Object.keys(vorher).concat(Object.keys(nachher)))).filter((k) => !gleich(vorher[k], nachher[k])).length;
+    return { state: out, neu };
+  }
+
+  const api = { toNum, toStr, addDays, diff, todayStr, etFromLmp, etFromConception, etFromTransfer, lmpFromEt, status, dateAt, sswFenster, mutterschutz, bmi, gewichtsRahmen, gewichtsBand, wehenAuswertung, fmtDauer, flach, stempeln, paket, paketLesen, zusammen, abgleichen };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Logik = api;
 })(this);

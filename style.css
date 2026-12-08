@@ -195,3 +195,9 @@ svg.i path[d^="M8 5.5v13"], .i rect[x="6.5"][y="6.5"] { fill: currentColor; stro
 .card.tip { border-left: 3px solid var(--accent); border-radius: 6px var(--r) var(--r) 6px; }
 .hint { border-left: 3px solid var(--warn); border-radius: 6px var(--r) var(--r) 6px; }
 .calnav button, .back button { color: var(--text); }
+
+/* Papa-Modus und Abgleich */
+.kopfzeile .status { margin-top: 2px; }
+.papa-haupt p { font: 500 1.12rem/1.5 var(--serif); margin: 0; }
+.fristen-papa { border-left: 3px solid var(--accent); border-radius: 6px var(--r) var(--r) 6px; }
+.votes button:disabled { opacity: .55; cursor: default; }

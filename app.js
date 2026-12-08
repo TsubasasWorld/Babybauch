@@ -34,6 +34,7 @@
     play: '<path d="M8 5.5v13l10.5-6.5z"/>',
     stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>',
     close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+    import: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-4"/>',
     export: '<path d="M12 4v11M7.5 8.5 12 4l4.5 4.5M5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-4"/>',
   };
   const ic = (k, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
@@ -43,9 +44,9 @@
 
   const fresh = () => ({
     version: 1,
-    settings: { et: null, baby: '', startKg: null, cm: null, zwillinge: false, geboren: null, lang: false },
+    settings: { rolle: 'mama', et: null, baby: '', startKg: null, cm: null, zwillinge: false, geboren: null, lang: false },
     termine: [], ekp: {}, fristen: {}, haken: {}, eigeneItems: {}, gewicht: [], tagebuch: {},
-    tritte: [], trittAktiv: null, wehen: [], namen: [], fragen: [],
+    tritte: [], trittAktiv: null, wehen: [], namen: [], fragen: [], zeit: {}, abgleich: null,
   });
   let state = fresh();
   let cryptoKey = null, cryptoSalt = null;
@@ -71,7 +72,12 @@
     return JSON.parse(new TextDecoder().decode(pt));
   }
   let saveChain = Promise.resolve();
+  /* Merkt den Stand der geteilten Daten, damit save() nur wirklich Geändertes stempelt. */
+  let stand = {};
+  const merken = () => { stand = L.flach(state); };
+  const papa = () => state.settings.rolle === 'papa';
   function save() {
+    const jetzt = L.flach(state); L.stempeln(state.zeit, stand, jetzt, Date.now()); stand = jetzt;
     saveChain = saveChain.then(async () => {
       try {
         if (cryptoKey) { localStorage.setItem(ENC, await encrypt(state)); localStorage.removeItem(PLAIN); }
@@ -131,7 +137,10 @@
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 2600); }
   function download(name, text, mime) {
     const blob = new Blob([text], { type: mime }), file = new File([blob], name, { type: mime });
-    if (navigator.canShare && navigator.canShare({ files: [file] }) && /iPhone|iPad|Android/i.test(navigator.userAgent)) { navigator.share({ files: [file], title: name }).catch(() => {}); return; }
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && /iPhone|iPad|Android/i.test(navigator.userAgent)) { navigator.share({ files: [file], title: name }).catch((e) => { if (e.name !== 'AbortError') speichern(blob, name); }); return; }
+    speichern(blob, name);
+  }
+  function speichern(blob, name) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
   const babyName = () => esc(state.settings.baby || 'Baby');
@@ -154,7 +163,7 @@
     const t = L.todayStr(), out = [];
     ekpListe().filter((e) => !e.done && e.to >= t).forEach((e) => out.push({ d: e.datum || e.from, txt: e.t, sub: e.datum ? fmt(e.datum) : `SSW ${e.von}–${e.bis} · ${fmt(e.from, 'kurz')} – ${fmt(e.to, 'kurz')}`, ekp: true }));
     state.termine.filter((x) => x.datum >= t && !x.done).forEach((x) => out.push({ d: x.datum, txt: x.t, sub: fmt(x.datum) + (x.zeit ? ', ' + x.zeit : '') }));
-    D.fristen.filter((f) => !state.fristen[f.id]).forEach((f) => { const d = fristDatum(f); if (d >= L.addDays(t, -14) && d <= L.addDays(t, 60)) out.push({ d, txt: f.t, sub: (d < t ? 'fällig seit ' : '') + fmt(d), frist: true }); });
+    D.fristen.filter((f) => !state.fristen[f.id] && !(papa() && f.papa)).forEach((f) => { const d = fristDatum(f); if (d >= L.addDays(t, -14) && d <= L.addDays(t, 60)) out.push({ d, txt: f.t, sub: (d < t ? 'fällig seit ' : '') + fmt(d), frist: true }); });
     return out.sort((a, b) => (a.d < b.d ? -1 : 1)).slice(0, n);
   }
 
@@ -175,9 +184,13 @@
     window.scrollTo(0, 0);
   }
 
+  const rolleChips = (id) => `<div class="chips" id="${id}"><button class="chip${papa() ? '' : ' on'}" data-v="mama">Ich bin die Mama</button><button class="chip${papa() ? ' on' : ''}" data-v="papa">Ich bin der Papa</button></div>`;
+  const DATEIFELD = '<input type="file" accept=".txt,.json,text/plain,application/json" class="abgleich-in" hidden>';
+
   function vOnboarding() {
     return `<div class="hero intro"><div class="mark">${groesse(30, 56)}</div><h1 style="margin-bottom:4px">Babybauch</h1>
       <p class="muted">Eure Schwangerschaft Woche für Woche. Ohne Konto, ohne Werbung, alles bleibt auf diesem Handy.</p></div>
+      <div class="card"><h2>Wer bist du?</h2>${rolleChips('ob-ro')}</div>
       <div class="card"><h2>Wann kommt das Baby?</h2>
       <div class="chips" id="ob-m">
         <button class="chip on" data-v="et">Ich kenne den Geburtstermin</button>
@@ -187,6 +200,8 @@
       <div class="field"><span class="fl">Spitzname fürs Baby (optional)</span><input type="text" id="ob-n" placeholder="z. B. Krümel" maxlength="24"></div>
       <div id="ob-r" class="tip card" hidden></div>
       <button class="btn full" id="ob-go">Los geht's</button></div>
+      <div class="card"><h2>Das andere Handy hat schon alles?</h2><p class="small">Dann lade die Abgleich-Datei. Termin und gemeinsame Listen kommen mit.</p>
+        <label class="btn sec full">${DATEIFELD}${ic('import')} Abgleich-Datei laden</label></div>
       <p class="small muted center">Kein Medizinprodukt. Den Termin aus dem Eltern-Kind-Pass kannst du später jederzeit eintragen.</p>`;
   }
   function bindOnboarding() {
@@ -210,10 +225,11 @@
     };
     const showF = () => { $('#ob-f').innerHTML = felder[m]; $('#ob-f').oninput = calc; $('#ob-f').onclick = (e) => { const c = e.target.closest('#ob-ed .chip'); if (c) { document.querySelectorAll('#ob-ed .chip').forEach((x) => x.classList.toggle('on', x === c)); calc(); } }; calc(); };
     $('#ob-m').onclick = (e) => { const c = e.target.closest('.chip'); if (!c) return; m = c.dataset.v; document.querySelectorAll('#ob-m .chip').forEach((x) => x.classList.toggle('on', x === c)); showF(); };
+    $('#ob-ro').onclick = (e) => { const c = e.target.closest('.chip'); if (!c) return; state.settings.rolle = c.dataset.v; document.querySelectorAll('#ob-ro .chip').forEach((x) => x.classList.toggle('on', x === c)); };
     $('#ob-go').onclick = () => {
       const et = calc();
       if (!et || !L.status(et).valid) { toast('Bitte ein gültiges Datum eingeben.'); return; }
-      state.settings.et = et; state.settings.baby = $('#ob-n').value.trim(); save(); tab = 'heute'; render();
+      state.settings.et = et; state.settings.baby = $('#ob-n').value.trim(); merken(); save(); tab = 'heute'; render();
     };
     showF();
   }
@@ -230,7 +246,8 @@
     const w = Math.floor(alt / 7), d = alt % 7;
     return `<div class="card hero"><div class="mark">${ic('heart', 'i xl')}</div><div class="status">${babyName()} ist da!</div>
       <div class="sub">geboren am ${fmt(g, 'jahr')} · ${alt === 0 ? 'heute' : `${w ? w + ' Wo. ' : ''}${d} Tag${d === 1 ? '' : 'e'} alt`}</div></div>
-      <div class="card"><h2>Schutzfrist</h2><p>Mutterschutz bis <b>${fmt(ms.ende, 'jahr')}</b> ${ms.ende >= L.todayStr() ? `(${rel(L.diff(L.todayStr(), ms.ende))})` : ''}</p>
+      ${papa() ? vPapaFristen() : ''}
+      <div class="card"><h2>${papa() ? 'Ihre Schutzfrist' : 'Schutzfrist'}</h2><p>Mutterschutz bis <b>${fmt(ms.ende, 'jahr')}</b> ${ms.ende >= L.todayStr() ? `(${rel(L.diff(L.todayStr(), ms.ende))})` : ''}</p>
       <p class="small muted">${state.settings.lang ? '12 Wochen (Früh-, Mehrlings- oder Kaiserschnittgeburt).' : '8 Wochen. Bei Früh-, Mehrlings- oder Kaiserschnittgeburt 12 Wochen: unter Mehr umstellen.'}</p></div>
       ${vNaechste()}`;
   }
@@ -241,8 +258,34 @@
     return `<h3>Als Nächstes</h3><div class="card">${n.map((x) => `<div class="row" data-act="goto" data-v="termine"><div><b>${esc(x.txt)}</b><div class="small muted">${x.sub}</div></div><span class="muted">›</span></div>`).join('')}</div>`;
   }
 
+  function vPapaFristen() {
+    const t = L.todayStr();
+    const offen = D.fristen.filter((f) => f.papa && !state.fristen[f.id]).map((f) => ({ f, d: fristDatum(f) })).sort((a, b) => (a.d < b.d ? -1 : 1)).slice(0, 3);
+    if (!offen.length) return '';
+    return `<h3>Deine Fristen als Papa</h3><div class="card fristen-papa">${offen.map(({ f, d }) => `<div class="row" data-act="goto" data-v="termine"><div><b>${esc(f.t)}</b><div class="small muted">${fristWann(f, d)} · ${d < t ? '<span class="badge w">fällig</span>' : rel(L.diff(t, d))}</div></div><span class="muted">›</span></div>`).join('')}</div>`;
+  }
+  const fristWann = (f, d) => `${f.nach != null && !state.settings.geboren ? 'nach der Geburt, ' : ''}${f.richtwert ? 'am besten bis' : f.nach != null && !state.settings.geboren ? 'ca.' : 'bis'} ${fmt(d, 'kurz')}`;
+
+  function vHeutePapa() {
+    const s = st(), w = s.weeks >= 4 ? D.woche(s.weeks) : null, t = L.todayStr(), ms = L.mutterschutz(state.settings.et);
+    const leftTxt = s.left > 0 ? `noch ${s.left} Tage` : s.left === 0 ? 'Geburtstermin ist heute!' : `${-s.left} Tage über dem Termin`;
+    const x = w || D.fruehe;
+    return `<div class="card kopfzeile"><div><div class="kpi-l">SSW ${s.label} · ${s.ssw}. Woche</div><div class="status">${leftTxt}</div><div class="sub">Termin ${fmt(state.settings.et, 'jahr')}</div></div><div class="bar"><i style="width:${s.pct * 100}%"></i></div></div>
+      <div class="card tip papa-haupt"><h2>Für dich diese Woche</h2><p>${esc(x.partner)}</p></div>
+      <div class="card" data-act="goto" data-v="woche"><h2>Bei ihr gerade</h2><p>${esc(x.mama)}</p></div>
+      ${w ? `<div class="card size" data-act="goto" data-v="woche"><div class="fruit">${groesse(w.cm)}</div><div><div class="kpi-l">${babyName()} ist so groß wie</div><div class="kpi">${esc(w.vgl)}</div><div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>` : ''}
+      ${vPapaFristen()}
+      <div class="quick">
+        <button class="btn sec" data-act="tool" data-v="termine">${ic('cal')} Termine</button>
+        <button class="btn sec" data-act="tool" data-v="${s.weeks >= 36 ? 'wehen' : 'tasche'}">${s.weeks >= 36 ? ic('timer') + ' Wehen-Timer' : ic('bag') + ' Kliniktasche'}</button></div>
+      ${vNaechste()}
+      ${t < ms.start ? `<div class="card"><div class="kpi-l">Ihr Mutterschutz ab</div><div class="kpi">${fmt(ms.start, 'jahr')}</div><div class="small muted">${rel(L.diff(t, ms.start))}</div></div>` : ''}
+      <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`;
+  }
+
   function vHeute() {
     if (state.settings.geboren) return vGeboren();
+    if (papa()) return vHeutePapa();
     const s = st(), w = s.weeks >= 4 ? D.woche(s.weeks) : null, et = state.settings.et;
     const ms = L.mutterschutz(et), t = L.todayStr();
     const tri = ['erstes', 'zweites', 'drittes'][s.tri - 1];
@@ -270,10 +313,13 @@
     return `<h1>Woche für Woche</h1>
       <div class="calnav"><button data-act="wo" data-v="-1" aria-label="Woche zurück">‹</button><div class="m center">Woche ${k}+${k === cur ? ' <span class="badge">jetzt</span>' : ''}<div class="small muted" style="font-weight:400">${k + 1}. SSW · ${k}+0 bis ${k}+6 · ${fmt(von, 'kurz')} – ${fmt(bis, 'kurz')}</div></div><button data-act="wo" data-v="1" aria-label="Woche vor">›</button></div>
       <div class="card size"><div class="fruit">${groesse(w.cm)}</div><div><div class="kpi-l">so groß wie</div><div class="kpi">${esc(w.vgl)}</div><div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>
+      ${papa() ? `<div class="card tip papa-haupt"><h2>Für dich</h2><p>${esc(w.partner)}</p></div>
+      <div class="card"><h2>Bei ihr</h2><p>${esc(w.mama)}</p></div>
       <div class="card"><h2>${babyName()}</h2><p>${esc(w.baby)}</p></div>
+      <div class="card"><h2>Tipp für sie</h2><p>${esc(w.tipp)}</p></div>` : `<div class="card"><h2>${babyName()}</h2><p>${esc(w.baby)}</p></div>
       <div class="card"><h2>Mama</h2><p>${esc(w.mama)}</p></div>
       <div class="card tip"><h2>Tipp der Woche</h2><p>${esc(w.tipp)}</p></div>
-      <div class="card"><h2>Für den Partner</h2><p>${esc(w.partner)}</p></div>
+      <div class="card"><h2>Für den Partner</h2><p>${esc(w.partner)}</p></div>`}
       ${k !== cur ? `<button class="btn ghost full" data-act="wo" data-v="0">Zur aktuellen Woche</button>` : ''}
       <h3>Alle Wochen</h3><div class="weeks">${Object.keys(D.wochen).map((n) => `<button class="wk${+n === k ? ' on' : ''}${+n === cur ? ' cur' : ''}" data-act="wo" data-set="${n}">${n}${groesse(D.wochen[n].cm, 22)}</button>`).join('')}</div>`;
   }
@@ -291,7 +337,7 @@
     ['fragen', 'ask', 'Fragen an die Ärztin', 'Für den nächsten Termin'],
   ];
   function vTools() {
-    return `<h1>Werkzeuge</h1><div class="tiles">${TOOLS.map(([id, icn, t, sub]) => `<button class="tile" data-act="tool" data-v="${id}"><span class="ic">${ic(icn)}</span><b>${t}</b><span class="small muted">${sub}</span></button>`).join('')}</div>`;
+    return `<h1>Werkzeuge</h1><div class="tiles">${TOOLS.filter(([id]) => !papa() || !['tritte', 'gewicht', 'tagebuch'].includes(id)).map(([id, icn, t, sub]) => `<button class="tile" data-act="tool" data-v="${id}"><span class="ic">${ic(icn)}</span><b>${t}</b><span class="small muted">${sub}</span></button>`).join('')}</div>`;
   }
   function kopf(t) { return `<div class="back"><button data-act="back" aria-label="Zurück">‹</button><h1>${t}</h1></div>`; }
 
@@ -318,14 +364,17 @@
         <div class="small muted">SSW ${x.von}–${x.bis} · ${fmt(x.from, 'kurz')} – ${fmt(x.to, 'kurz')}${x.datum ? ` · <b>Termin ${fmt(x.datum)}</b>` : ' · Datum antippen'}</div></span></div>`;
     }).join('');
     const own = state.termine.slice().sort((a, b) => (a.datum < b.datum ? -1 : 1)).map((x) => `<div class="row"><div data-act="termin" data-id="${x.id}" style="flex:1"><b>${esc(x.t)}</b><div class="small muted">${fmt(x.datum)}${x.zeit ? ', ' + x.zeit : ''}${x.notiz ? ' · ' + esc(x.notiz) : ''}</div></div>${x.datum < t ? '<span class="badge">vorbei</span>' : `<span class="small muted">${rel(L.diff(t, x.datum))}</span>`}</div>`).join('');
-    const fr = D.fristen.map((f) => { const d = fristDatum(f); const done = !!state.fristen[f.id];
-      return `<div class="row check"><input type="checkbox" data-act="fristdone" data-id="${f.id}" ${done ? 'checked' : ''} aria-label="erledigt"><span><b>${esc(f.t)}</b> ${!done && d < t ? '<span class="badge w">fällig</span>' : ''}<div class="small muted">${f.nach != null ? 'nach der Geburt, ca. ' : 'bis '}${fmt(d, 'kurz')}: ${esc(f.txt)}</div></span></div>`; }).join('');
+    const zeile = (f) => { const d = fristDatum(f); const done = !!state.fristen[f.id];
+      return `<div class="row check"><input type="checkbox" data-act="fristdone" data-id="${f.id}" ${done ? 'checked' : ''} aria-label="erledigt"><span><b>${esc(f.t)}</b> ${f.papa && !papa() ? '<span class="badge ok">Papa</span>' : ''} ${!done && d < t ? '<span class="badge w">fällig</span>' : ''}<div class="small muted">${fristWann(f, d)}: ${esc(f.txt)}</div></span></div>`; };
+    const deine = papa() ? D.fristen.filter((f) => f.papa).map(zeile).join('') : '';
+    const fr = D.fristen.filter((f) => !papa() || !f.papa).map(zeile).join('');
     return kopf('Termine & Fristen') + `
       <button class="btn full" data-act="termin">+ Eigener Termin</button>
       ${own ? `<h3>Eure Termine</h3><div class="card">${own}</div>` : ''}
+      ${deine ? `<h3>Deine Fristen als Papa</h3><div class="card fristen-papa">${deine}</div>` : ''}
       <h3>Eltern-Kind-Pass</h3><div class="card">${e}<p class="small muted" style="margin-top:10px">Zeitfenster nach dem neuen Programm ab 1.10.2026. Genaue Termine legt eure Ärztin fest. Offizieller Rechner: sozialministerium.gv.at/ekp</p></div>
-      <h3>Fristen & Behördenwege (Österreich)</h3><div class="card">${fr}<p class="small muted" style="margin-top:10px">Angaben laut oesterreich.gv.at, Stand Dezember 2026. Fristen im Einzelfall bei Krankenkasse oder Arbeiterkammer prüfen.</p></div>
-      <button class="btn sec full" data-act="ics">${ic('export')} Alle Termine in den Kalender (auch für den Partner)</button>`;
+      <h3>${deine ? 'Weitere Behördenwege' : 'Fristen & Behördenwege (Österreich)'}</h3><div class="card">${fr}<p class="small muted" style="margin-top:10px">Angaben laut oesterreich.gv.at, Stand Dezember 2026. Fristen im Einzelfall bei Krankenkasse oder Arbeiterkammer prüfen.</p></div>
+      <button class="btn sec full" data-act="ics">${ic('export')} Alle Termine in den Kalender</button>`;
   }
 
   function vTritte() {
@@ -403,12 +452,13 @@
   function vNamen() {
     const herz = (v) => '♥'.repeat(v || 0) + '♡'.repeat(3 - (v || 0));
     const list = state.namen.slice().sort((a, b) => (b.a || 0) + (b.b || 0) - (a.a || 0) - (a.b || 0));
+    const fremd = (k) => (state.abgleich && k !== (papa() ? 'b' : 'a') ? ' disabled' : '');
     return kopf('Namensliste') + `<div class="card"><div class="grid2" style="grid-template-columns:1fr auto;align-items:end"><div class="field" style="margin:0"><span class="fl">Name</span><input type="text" id="nm" maxlength="40"></div>
       <div class="chips" id="nm-g"><button class="chip on" data-v="?">offen</button><button class="chip" data-v="w">Mädchen</button><button class="chip" data-v="m">Bub</button></div></div>
       <button class="btn full" data-act="nmadd" style="margin-top:12px">Hinzufügen</button></div>
-      <p class="small muted">Jeder vergibt 0–3 Herzen (antippen). Oben stehen eure gemeinsamen Favoriten.</p>
+      <p class="small muted">${state.abgleich ? 'Tippe auf deine Herzen (0–3). Die anderen kommen mit dem Abgleich.' : 'Jeder vergibt 0–3 Herzen (antippen).'} Oben stehen eure gemeinsamen Favoriten.</p>
       ${list.map((n) => `<div class="card name"><div><b>${esc(n.n)}</b> <span class="muted">${n.g === 'w' ? 'Mädchen' : n.g === 'm' ? 'Bub' : ''}</span></div>
-        <div class="votes"><button data-act="vote" data-id="${n.id}" data-k="a">Mama <span>${herz(n.a)}</span></button><button data-act="vote" data-id="${n.id}" data-k="b">Papa <span>${herz(n.b)}</span></button><button class="x-sm" data-act="nmdel" data-id="${n.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div></div>`).join('')}`;
+        <div class="votes"><button data-act="vote" data-id="${n.id}" data-k="a"${fremd('a')}>Mama <span>${herz(n.a)}</span></button><button data-act="vote" data-id="${n.id}" data-k="b"${fremd('b')}>Papa <span>${herz(n.b)}</span></button><button class="x-sm" data-act="nmdel" data-id="${n.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div></div>`).join('')}`;
   }
 
   function vFragen() {
@@ -429,6 +479,11 @@
   function vMehr() {
     const s = state.settings;
     return `<h1>Mehr</h1>
+      <h3>Wer nutzt dieses Handy?</h3><div class="card">${rolleChips('s-ro')}</div>
+      <h3>Abgleich mit dem zweiten Handy</h3><div class="card">
+        <p class="small"><b>1.</b> Hier „Senden“ und die Datei dem anderen schicken. <b>2.</b> Dort „Laden“. <b>3.</b> Dann umgekehrt.</p>
+        <div class="quick" style="margin:0"><button class="btn sec" data-act="senden">${ic('export')} Senden</button><label class="btn sec">${DATEIFELD}${ic('import')} Laden</label></div>
+        <p class="small muted" style="margin:12px 0 0">Gemeinsam: Geburtstermin und Spitzname, Termine, Eltern-Kind-Pass, Fristen, Namen, Checklisten, Fragen. <b>Privat bleiben</b> Tagebuch, Gewicht, Fotos, Tritte und Wehen. Die Datei ist nicht verschlüsselt.${state.abgleich ? `<br>Zuletzt geladen: ${fmt(state.abgleich, 'jahr')}` : ''}</p></div>
       <h3>Warnzeichen: sofort Ärztin oder Kreißsaal anrufen</h3><div class="card">${D.warnzeichen.map(([, t, sub]) => `<div class="row warn"><span class="wdot"></span><div><b>${t}</b>${sub ? `<div class="small muted">${sub}</div>` : ''}</div></div>`).join('')}
         <div class="quick" style="margin:12px 0 0"><a class="btn p" href="tel:144">${ic('phone')} Notruf 144</a><a class="btn sec" href="tel:1450">${ic('phone')} Gesundheitsnummer 1450</a></div></div>
       <h3>Schwangerschaft</h3><div class="card">
@@ -440,7 +495,7 @@
         <div class="field" style="margin-top:0"><span class="fl">Geburtsdatum</span><input type="date" id="s-g" value="${s.geboren || ''}" max="${L.todayStr()}"></div>
         <div class="row"><label for="s-l">Früh-, Mehrlings- oder Kaiserschnittgeburt (12 Wochen Schutzfrist)</label><input type="checkbox" class="switch" id="s-l" ${s.lang ? 'checked' : ''}></div>
         <button class="btn sec full" data-act="gsave">${s.geboren ? 'Ändern' : 'Geburt eintragen'}</button></div>
-      <h3>Für den Partner</h3><div class="card"><p class="small">Kalenderdatei mit allen Eltern-Kind-Pass-Fenstern, eigenen Terminen, Fristen und dem Geburtstermin. Einfach am zweiten Handy öffnen.</p>
+      <h3>Kalender</h3><div class="card"><p class="small">Kalenderdatei mit allen Eltern-Kind-Pass-Fenstern, eigenen Terminen, Fristen und dem Geburtstermin. Im Handy-Kalender öffnen.</p>
         <button class="btn sec full" data-act="ics">${ic('export')} Kalender exportieren (.ics)</button></div>
       <h3>Daten & Datenschutz</h3><div class="card">
         ${hasCrypto ? (cryptoKey ? `<p class="small">${ic('lock')} PIN aktiv, Daten sind verschlüsselt (AES-256). Fotos sind davon ausgenommen.</p><div class="quick" style="margin:0"><button class="btn sec" data-act="lockNow">Jetzt sperren</button><button class="btn ghost" data-act="pinOff">PIN entfernen</button></div>`
@@ -528,7 +583,7 @@
     lk.hidden = false; $('#view').innerHTML = ''; $('#tabs').hidden = true;
     const go = async () => {
       $('#unok').disabled = true;
-      try { state = normalize(await decrypt(localStorage.getItem(ENC), $('#unpin').value)); lk.hidden = true; lk.innerHTML = ''; render(); }
+      try { state = normalize(await decrypt(localStorage.getItem(ENC), $('#unpin').value)); merken(); lk.hidden = true; lk.innerHTML = ''; render(); }
       catch (e) { $('#unerr').textContent = 'Falsche PIN.'; $('#unok').disabled = false; $('#unpin').select(); }
     };
     $('#unok').onclick = go; $('#unpin').onkeydown = (e) => { if (e.key === 'Enter') go(); };
@@ -539,6 +594,8 @@
   /* ---------- Ereignisse ---------- */
   $('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.tab; tool = null; wocheSel = null; render(); };
   $('#view').addEventListener('click', async (ev) => {
+    const rolle = ev.target.closest('#s-ro .chip');
+    if (rolle) { state.settings.rolle = rolle.dataset.v; save(); render(); return; }
     const chip = ev.target.closest('#tb-m .chip, #tb-s .chip, #nm-g .chip');
     if (chip) {
       if (chip.closest('#tb-s')) chip.classList.toggle('on');
@@ -558,6 +615,7 @@
       case 'fristdone': state.fristen[id] = b.checked; save(); render(); break;
       case 'termin': terminSheet(id); break;
       case 'ics': ics(); break;
+      case 'senden': download(`babybauch-abgleich-${papa() ? 'papa' : 'mama'}-${L.todayStr()}.txt`, JSON.stringify(L.paket(state, L.todayStr())), 'text/plain'); break;
       case 'trittstart': state.trittAktiv = { s: now, n: 0 }; save(); render(); break;
       case 'tritt': state.trittAktiv.n++; if (navigator.vibrate) navigator.vibrate(30);
         if (state.trittAktiv.n >= 10) { state.tritte.push(Object.assign({ e: now }, state.trittAktiv)); const d = (now - state.trittAktiv.s) / 1000; state.trittAktiv = null; toast(`10 Bewegungen in ${L.fmtDauer(d)} geschafft.`); }
@@ -608,12 +666,27 @@
         await fotoPut({ id: uid(), d: t, ssw: L.status(state.settings.et, t).label, src }); toast('Foto gespeichert'); ladeFotos();
       } catch (err) { toast('Foto konnte nicht gespeichert werden.'); }
     }
+    if (e.target.classList.contains('abgleich-in') && e.target.files[0]) {
+      const input = e.target;
+      try {
+        let o; try { o = JSON.parse(await input.files[0].text()); } catch (err) { throw new Error('Keine Abgleich-Datei von Babybauch'); }
+        const fremd = L.paketLesen(o), erst = !state.settings.et;
+        if (erst && !fremd.werte['s|et']) throw new Error('In der Datei fehlt der Geburtstermin');
+        const gleicheRolle = fremd.von === state.settings.rolle;
+        if (gleicheRolle && !confirm(`Die Datei kommt auch von „${papa() ? 'Papa' : 'Mama'}“. Rolle unter Mehr prüfen. Trotzdem laden?`)) { input.value = ''; return; }
+        const r = L.abgleichen(state, fremd);
+        state = r.state; state.abgleich = L.todayStr(); merken(); await save();
+        input.value = '';
+        toast(r.neu ? `Abgeglichen: ${r.neu} Änderung${r.neu === 1 ? '' : 'en'} übernommen.` : 'Alles war schon aktuell.');
+        render();
+      } catch (err) { input.value = ''; toast('Nicht geladen: ' + err.message); }
+    }
     if (e.target.id === 'restore' && e.target.files[0]) {
       try {
         const o = JSON.parse(await e.target.files[0].text());
         if (o.app !== 'babybauch' || !o.state) throw new Error('Kein Babybauch-Backup');
         if (!confirm('Backup laden? Die aktuellen Daten werden ersetzt.')) return;
-        state = normalize(o.state); await save();
+        state = normalize(o.state); merken(); await save();
         for (const f of o.fotos || []) await fotoPut(f);
         toast('Backup geladen'); render();
       } catch (err) { toast('Backup ungültig: ' + err.message); }
@@ -625,5 +698,5 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && L.todayStr() !== lastDay && $('#lock').hidden) { lastDay = L.todayStr(); render(); } });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
   if (localStorage.getItem(ENC)) showLock();
-  else { try { state = normalize(JSON.parse(localStorage.getItem(PLAIN))); } catch (e) { state = fresh(); } render(); }
+  else { try { state = normalize(JSON.parse(localStorage.getItem(PLAIN))); } catch (e) { state = fresh(); } merken(); render(); }
 })();
