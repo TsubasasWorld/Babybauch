@@ -1,7 +1,8 @@
 /* Babybauch – Oberfläche. Alle Daten bleiben auf diesem Gerät (localStorage, Fotos in IndexedDB). */
 (function () {
   'use strict';
-  const L = window.Logik, D = window.Daten;
+  const L = window.Logik, D = window.Daten, B = window.Bot, W = window.Wissen || [];
+  let botIdx = null, chat = []; // Verlauf nur im Speicher, wird nicht gesichert
   const PLAIN = 'babybauch_v1', ENC = 'babybauch_enc_v1';
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -35,6 +36,7 @@
     stop: '<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>',
     close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
     import: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-4"/>',
+    chat: '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.5v-3.5h0a2 2 0 0 1-1.5-2z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/>',
     export: '<path d="M12 4v11M7.5 8.5 12 4l4.5 4.5M5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-4"/>',
   };
   const ic = (k, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
@@ -284,6 +286,7 @@
         <button class="btn sec" data-act="tool" data-v="${s.weeks >= 36 ? 'wehen' : 'tasche'}">${s.weeks >= 36 ? ic('timer') + ' Wehen-Timer' : ic('bag') + ' Kliniktasche'}</button></div>
       ${vNaechste()}
       ${t < ms.start ? `<div class="card"><div class="kpi-l">Ihr Mutterschutz ab</div><div class="kpi">${fmt(ms.start, 'jahr')}</div><div class="small muted">${rel(L.diff(t, ms.start))}</div></div>` : ''}
+      <div class="card row" data-act="tool" data-v="frag"><div>${ic('chat')} <b>Frag nach</b><div class="small muted">z. B. „Darf ich Sushi essen?“ oder „Wann Papamonat anmelden?“</div></div><span class="muted">›</span></div>
       <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`;
   }
 
@@ -307,7 +310,8 @@
       ${vNaechste()}
       ${t < ms.start ? `<div class="card"><div class="kpi-l">Mutterschutz ab</div><div class="kpi">${fmt(ms.start, 'jahr')}</div><div class="small muted">${rel(L.diff(t, ms.start))}</div></div>` :
         `<div class="card tip"><b>Mutterschutz läuft</b> seit ${fmt(ms.start, 'jahr')}. Jetzt zählt nur noch Ausruhen.</div>`}
-      ${s.left <= 0 ? '' : `<div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`}`;
+      ${s.left <= 0 ? '' : `<div class="card row" data-act="tool" data-v="frag"><div>${ic('chat')} <b>Frag nach</b><div class="small muted">z. B. „Darf ich Sushi essen?“ oder „Wann Papamonat anmelden?“</div></div><span class="muted">›</span></div>
+      <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`}`;
   }
 
   function vWoche() {
@@ -329,6 +333,7 @@
   }
 
   const TOOLS = [
+    ['frag', 'chat', 'Frag nach', 'Antworten mit Quellen'],
     ['termine', 'cal', 'Termine & Fristen', 'Eltern-Kind-Pass, Behördenwege'],
     ['tritte', 'feet', 'Tritte zählen', 'Bis 10 Bewegungen'],
     ['wehen', 'timer', 'Wehen-Timer', 'Dauer und Abstand'],
@@ -357,6 +362,7 @@
     if (id === 'namen') return vNamen();
     if (id === 'fragen') return vFragen();
     if (id === 'rechner') return vRechner();
+    if (id === 'frag') return vFrag();
     if (D.listen[id]) return vListe(id);
     return '';
   }
@@ -465,6 +471,46 @@
       <p class="small muted">${state.abgleich ? 'Tippe auf deine Herzen (0–3). Die anderen kommen mit dem Abgleich.' : 'Jeder vergibt 0–3 Herzen (antippen).'} Oben stehen eure gemeinsamen Favoriten.</p>
       ${list.map((n) => `<div class="card name"><div><b>${esc(n.n)}</b> <span class="muted">${n.g === 'w' ? 'Mädchen' : n.g === 'm' ? 'Bub' : ''}</span></div>
         <div class="votes"><button data-act="vote" data-id="${n.id}" data-k="a"${fremd('a')}>Mama <span>${herz(n.a)}</span></button><button data-act="vote" data-id="${n.id}" data-k="b"${fremd('b')}>Papa <span>${herz(n.b)}</span></button><button class="x-sm" data-act="nmdel" data-id="${n.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div></div>`).join('')}`;
+  }
+
+  /* ---------- Fragebot ---------- */
+  const START = ['sushi', 'koffein', 'rohmilch', 'sport', 'fliegen', 'klinik', 'mutterschutz', 'papamonat'];
+  function botAntwort(frage) {
+    if (!botIdx) botIdx = B.index(W);
+    const out = { frage, notfall: B.notfall(frage), abs: B.absicht(frage), res: B.suche(botIdx, frage, 4) };
+    out.ok = out.res.length && out.res[0].s >= 2.4;
+    return out;
+  }
+  function eintragHtml(e) {
+    return `<div class="bot-a"><b>${esc(e.f)}</b><p>${esc(e.a)}</p>${(e.q || []).length ? `<div class="small muted">Quelle: ${e.q.map((q) => `<a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.t)}</a>`).join(' · ')}</div>` : ''}</div>`;
+  }
+  function absichtHtml(a) {
+    const s = st();
+    if (a.typ === 'stand') return `<div class="bot-a"><p>Heute ist <b>SSW ${s.label}</b> (${s.ssw}. Woche). Bis zum Termin am ${fmt(state.settings.et, 'jahr')} sind es noch <b>${Math.max(0, s.left)} Tage</b>.</p></div>`;
+    const w = a.typ === 'woche' ? a.w : s.weeks, x = D.woche(w);
+    if (!x) return '';
+    return `<div class="bot-a"><b>Woche ${Math.max(4, Math.min(42, w))}+0 bis +6${a.typ === 'woche' ? '' : ' (jetzt)'}</b><p>${babyName()} ist ca. ${laengeStr(x.cm)} groß${x.g ? ` und wiegt ${gewichtStr(x.g)}` : ''}, so groß wie ${esc(x.vgl)}. ${esc(x.baby)}</p><button class="btn ghost sm" data-act="botwoche" data-v="${w}">Ganze Woche ansehen ›</button></div>`;
+  }
+  function vFrag() {
+    const verlauf = chat.map((c) => {
+      const o = c.o;
+      const rot = o.notfall ? `<div class="bot-not">${ic('alert')} <div><b>Bei Blutung, Fruchtwasser, weniger Kindsbewegungen, starken Schmerzen oder Fieber: sofort Kreißsaal anrufen oder hinfahren. Notruf 144.</b><div class="small">Lieber einmal zu viel als zu spät, dafür ist der Kreißsaal da.</div></div></div>` : '';
+      const abs = o.abs ? absichtHtml(o.abs) : '';
+      const haupt = o.ok ? eintragHtml(o.res[0].e) : (abs ? '' : `<div class="bot-a"><p>Dazu habe ich keine geprüfte Antwort. Frag am besten deine Ärztin oder Hebamme. Soll ich die Frage für den nächsten Termin notieren?</p><button class="btn ghost sm" data-act="botnotiz" data-v="${esc(o.frage)}">${ic('ask')} Zu „Fragen an die Ärztin“</button></div>`);
+      const mehr = o.res.slice(o.ok ? 1 : 0, o.ok ? 4 : 3).filter((r) => r.s >= 1.2);
+      return `<div class="bot-q">${esc(o.frage)}</div>${rot}${abs}${haupt}${mehr.length ? `<div class="small muted bot-l">${o.ok ? 'Passt vielleicht auch:' : 'Meintest du:'}</div><div class="chips bot-chips">${mehr.map((r) => `<button class="chip" data-act="botid" data-v="${esc(r.e.id)}">${esc(r.e.f)}</button>`).join('')}</div>` : ''}`;
+    }).join('');
+    const start = chat.length ? '' : `<div class="card tip small">Ich antworte nur mit geprüftem Wissen aus offiziellen Quellen (gesundheit.gv.at, AGES, Sozialministerium, oesterreich.gv.at, Fachgesellschaften). Ersetzt keine Ärztin und keine Hebamme. Deine Fragen bleiben auf dem Handy.</div>
+      <div class="chips bot-chips">${START.map((k) => W.find((e) => e.id.includes(k))).filter(Boolean).slice(0, 6).map((e) => `<button class="chip" data-act="botid" data-v="${esc(e.id)}">${esc(e.f)}</button>`).join('')}</div>`;
+    return kopf('Frag nach') + `<div id="botv">${start}${verlauf}</div>
+      <div class="bot-in"><input type="text" id="botf" placeholder="z. B. Darf ich Sushi essen?" autocomplete="off" enterkeyhint="send"><button class="btn" data-act="botask" aria-label="Fragen">${ic('chat')}</button></div>
+      <p class="small muted center">${W.length} geprüfte Antworten · Kein Medizinprodukt</p>`;
+  }
+  function botFrage(frage, eintrag) {
+    const o = eintrag ? { frage, notfall: B.notfall(eintrag.f), abs: null, ok: true, res: [{ e: eintrag, s: 99 }] } : botAntwort(frage);
+    chat.push({ o }); if (chat.length > 30) chat.shift();
+    render();
+    const v = document.querySelectorAll('#botv .bot-q'); if (v.length) v[v.length - 1].scrollIntoView({ block: 'start' });
   }
 
   function vRechner() {
@@ -632,6 +678,10 @@
     switch (act) {
       case 'goto': tab = b.dataset.v === 'termine' ? 'tools' : b.dataset.v; tool = b.dataset.v === 'termine' ? 'termine' : null; render(); break;
       case 'tool': tab = 'tools'; tool = b.dataset.v; render(); break;
+      case 'botask': { const f = $('#botf').value.trim(); if (f) botFrage(f); break; }
+      case 'botid': { const e = W.find((x) => x.id === b.dataset.v); if (e) botFrage(e.f, e); break; }
+      case 'botwoche': tab = 'woche'; tool = null; wocheSel = Math.max(4, Math.min(42, +b.dataset.v)); render(); break;
+      case 'botnotiz': state.fragen.push({ id: uid(), t: b.dataset.v, done: false }); save(); toast('Notiert unter „Fragen an die Ärztin“'); break;
       case 'back': tool = null; render(); break;
       case 'wo': { const cur = Math.max(4, Math.min(42, st().weeks)); if (b.dataset.set) wocheSel = +b.dataset.set; else if (b.dataset.v === '0') wocheSel = null; else wocheSel = Math.max(4, Math.min(42, (wocheSel || cur) + +b.dataset.v)); render(); break; }
       case 'ekpdone': state.ekp[id] = Object.assign({}, state.ekp[id], { done: b.checked }); save(); render(); break;
@@ -680,7 +730,7 @@
   });
   $('#view').addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;
-    const map = { nm: 'nmadd', fq: 'fqadd', itemneu: 'itemadd', 'g-k': 'gadd' };
+    const map = { botf: 'botask', nm: 'nmadd', fq: 'fqadd', itemneu: 'itemadd', 'g-k': 'gadd' };
     const act = map[e.target.id]; if (act) { const b = $(`[data-act="${act}"]`); if (b) b.click(); }
   });
   $('#view').addEventListener('change', async (e) => {

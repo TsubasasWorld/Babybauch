@@ -1,0 +1,2240 @@
+[
+ {
+  "id": "rohmilchkaese",
+  "kat": "Essen",
+  "f": "Darf ich Rohmilchkäse oder Weichkäse essen?",
+  "k": [
+   "Rohmilchkäse",
+   "Käse",
+   "Weichkäse",
+   "Camembert",
+   "Brie",
+   "Gorgonzola",
+   "Blauschimmelkäse",
+   "Rohmilch",
+   "Käserinde",
+   "Listerien",
+   "Schimmelkäse",
+   "Kaese"
+  ],
+  "a": "Rohmilchprodukte solltest du in der Schwangerschaft meiden. Weichkäse wie Brie, Camembert oder Blauschimmelkäse ist nur okay, wenn die Rinde entfernt ist (gesundheit.gv.at) beziehungsweise wenn er durchgegart ist (NHS). Pasteurisierter Hartkäse wie Parmesan und Schnittkäse gelten laut NHS als unbedenklich.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   },
+   {
+    "t": "NHS: Foods to avoid in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Rohe tierische Lebensmittel",
+    "u": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/gesundheit-und-ernaehrung/ernaehrung/rohmilch-rohwurst-und-co-rohe-tierische-lebensmittel-in-der-schwangerschaft/"
+   }
+  ]
+ },
+ {
+  "id": "sushi",
+  "kat": "Essen",
+  "f": "Darf ich Sushi oder rohen Fisch essen?",
+  "k": [
+   "Sushi",
+   "roher Fisch",
+   "Räucherlachs",
+   "Lachs",
+   "Austern",
+   "Meeresfrüchte",
+   "Carpaccio",
+   "Matjes",
+   "Rohfisch",
+   "Sashimi",
+   "Susi"
+  ],
+  "a": "Roher oder geräucherter Fisch und rohe Meeresfrüchte (Sushi, Austern, Räucherlachs) sind in der Schwangerschaft tabu. Sushi mit gegartem Fisch ist laut NHS in Ordnung. Räucherlachs nur durcherhitzt, zum Beispiel im Ofengericht.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   },
+   {
+    "t": "NHS: Foods to avoid in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Rohe tierische Lebensmittel",
+    "u": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/gesundheit-und-ernaehrung/ernaehrung/rohmilch-rohwurst-und-co-rohe-tierische-lebensmittel-in-der-schwangerschaft/"
+   }
+  ]
+ },
+ {
+  "id": "rohes-fleisch",
+  "kat": "Essen",
+  "f": "Darf ich rohes Fleisch, Tatar oder Salami essen?",
+  "k": [
+   "rohes Fleisch",
+   "Tatar",
+   "Hackfleisch",
+   "Salami",
+   "Rohwurst",
+   "Mettwurst",
+   "Rohschinken",
+   "Beef Tatar",
+   "medium",
+   "blutig",
+   "Steak",
+   "Faschiertes",
+   "Carpaccio",
+   "Prosciutto",
+   "Parmaschinken",
+   "Speck",
+   "Landjäger",
+   "Kantwurst"
+  ],
+  "a": "Rohes oder halbgares Fleisch und Rohwurst wie Mettwurst oder Salami solltest du meiden. Fleisch und Faschiertes müssen durchgegart sein, ohne rosa Stellen. Erhitzen heißt laut familienplanung.de: mindestens 2 Minuten über 70 °C, auch im Inneren.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   },
+   {
+    "t": "NHS: Foods to avoid in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Rohe tierische Lebensmittel",
+    "u": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/gesundheit-und-ernaehrung/ernaehrung/rohmilch-rohwurst-und-co-rohe-tierische-lebensmittel-in-der-schwangerschaft/"
+   }
+  ]
+ },
+ {
+  "id": "rohes-ei",
+  "kat": "Essen",
+  "f": "Darf ich rohe Eier essen, zum Beispiel Tiramisu oder Mayonnaise?",
+  "k": [
+   "rohes Ei",
+   "Tiramisu",
+   "Mayonnaise",
+   "Mayo",
+   "Spiegelei",
+   "weiches Ei",
+   "Frühstücksei",
+   "Eierspeise",
+   "Salmonellen",
+   "Eischnee",
+   "Mousse au Chocolat",
+   "Teig naschen"
+  ],
+  "a": "Rohe oder nicht durchgegarte Eier und Speisen mit rohem Ei (Tiramisu, selbstgemachte Mayonnaise) solltest du meiden, wegen Salmonellen (familienplanung.de). Koch Eier also hart oder brate sie gut durch.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Rohe tierische Lebensmittel",
+    "u": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/gesundheit-und-ernaehrung/ernaehrung/rohmilch-rohwurst-und-co-rohe-tierische-lebensmittel-in-der-schwangerschaft/"
+   }
+  ]
+ },
+ {
+  "id": "leber",
+  "kat": "Essen",
+  "f": "Darf ich Leber oder Leberwurst essen?",
+  "k": [
+   "Leber",
+   "Leberwurst",
+   "Leberaufstrich",
+   "Leberknödel",
+   "Innereien",
+   "Vitamin A",
+   "Pastete"
+  ],
+  "a": "Leber wird im ersten Schwangerschaftsdrittel wegen des hohen Vitamin-A-Gehalts nicht empfohlen. Der NHS rät, Leber und Leberprodukte in der Schwangerschaft ganz zu meiden. Auch Innereien lässt du besser weg, wegen möglicher Schwermetalle.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   },
+   {
+    "t": "NHS: Foods to avoid in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+   }
+  ]
+ },
+ {
+  "id": "thunfisch-quecksilber",
+  "kat": "Essen",
+  "f": "Darf ich Thunfisch essen? Was ist mit Quecksilber im Fisch?",
+  "k": [
+   "Thunfisch",
+   "Thunfischdose",
+   "Quecksilber",
+   "Schwertfisch",
+   "Hai",
+   "Heilbutt",
+   "Hecht",
+   "Raubfisch",
+   "Fisch",
+   "Thunfisch Dose",
+   "Fisch Schwermetall"
+  ],
+  "a": "Die österreichische AGES rät Schwangeren, auf große Raubfische wie Thunfisch, Schwertfisch, Heilbutt, Hecht oder Hai ganz zu verzichten, weil Quecksilber die Nervenentwicklung des Kindes schädigen kann. Wenig belastet sind Forelle, Saibling, Lachs, Hering und Karpfen. Der NHS erlaubt Thunfisch begrenzt (bis zu 4 Dosen pro Woche), die österreichische Empfehlung ist aber strenger.",
+  "q": [
+   {
+    "t": "AGES: Quecksilber",
+    "u": "https://www.ages.at/mensch/ernaehrung-lebensmittel/rueckstaende-kontaminanten-von-a-bis-z/quecksilber"
+   },
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   },
+   {
+    "t": "NHS: Foods to avoid in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+   }
+  ]
+ },
+ {
+  "id": "fisch-menge",
+  "kat": "Essen",
+  "f": "Wie viel Fisch darf ich in der Schwangerschaft essen?",
+  "k": [
+   "Fisch",
+   "Fischportion",
+   "Lachs",
+   "Hering",
+   "Forelle",
+   "Meeresfisch",
+   "Omega 3",
+   "wie oft Fisch",
+   "Fischstäbchen",
+   "Seefisch"
+  ],
+  "a": "Empfohlen sind 1 bis 2 Fischportionen (je etwa 150 g) pro Woche, am besten gering belastete Sorten wie Lachs, Hering oder Forelle, gut durchgegart. Große Raubfische meidest du. Fisch liefert Jod und Omega-3-Fettsäuren.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   },
+   {
+    "t": "AGES: Quecksilber",
+    "u": "https://www.ages.at/mensch/ernaehrung-lebensmittel/rueckstaende-kontaminanten-von-a-bis-z/quecksilber"
+   }
+  ]
+ },
+ {
+  "id": "koffein",
+  "kat": "Essen",
+  "f": "Wie viel Kaffee darf ich in der Schwangerschaft trinken?",
+  "k": [
+   "Kaffee",
+   "Koffein",
+   "Espresso",
+   "Cola",
+   "Energydrink",
+   "Red Bull",
+   "Tee",
+   "Schwarztee",
+   "Grüntee",
+   "Kaffe",
+   "wie viel Kaffee",
+   "Eistee",
+   "Mate"
+  ],
+  "a": "Als Obergrenze gelten 200 mg Koffein pro Tag aus allen Quellen, das sind etwa 2 Tassen Filterkaffee oder 2 Espresso (Gesund ins Leben, NHS). Gesundheit.gv.at nennt höchstens 2 bis 3 Tassen Kaffee. Auch Tee, Cola, Eistee und Energydrinks enthalten Koffein und zählen mit.",
+  "q": [
+   {
+    "t": "Netzwerk Gesund ins Leben: Koffein in der Schwangerschaft",
+    "u": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/nachgefragt/kaffee-und-koffein-in-der-schwangerschaft-wie-viel-darf-es-sein/"
+   },
+   {
+    "t": "NHS: Foods to avoid in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+   },
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   }
+  ]
+ },
+ {
+  "id": "energydrink-cola",
+  "kat": "Essen",
+  "f": "Wie viel Cola oder Energydrink darf ich trinken?",
+  "k": [
+   "Cola",
+   "Energydrink",
+   "Red Bull",
+   "Monster",
+   "Eistee",
+   "Guarana",
+   "Cola Koffein",
+   "Mate",
+   "Limonade"
+  ],
+  "a": "Cola, Eistee, Energydrinks und Guarana-Getränke enthalten Koffein und zählen zur Tagesgrenze von 200 mg (Gesund ins Leben). Das BfR rät Schwangeren, auf Energydrinks zu verzichten. Trink vor allem Wasser.",
+  "q": [
+   {
+    "t": "Netzwerk Gesund ins Leben: Koffein in der Schwangerschaft",
+    "u": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/nachgefragt/kaffee-und-koffein-in-der-schwangerschaft-wie-viel-darf-es-sein/"
+   },
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   }
+  ]
+ },
+ {
+  "id": "alkohol",
+  "kat": "Essen",
+  "f": "Darf ich in der Schwangerschaft Alkohol trinken?",
+  "k": [
+   "Alkohol",
+   "Wein",
+   "Bier",
+   "Sekt",
+   "Glas Wein",
+   "ein Glas",
+   "Radler",
+   "Schnaps",
+   "alkoholfreies Bier",
+   "Prosecco",
+   "Spritzer"
+  ],
+  "a": "Nein. Schwangere sollten ganz auf Alkohol verzichten, denn er gelangt über die Nabelschnur zum Kind (familienplanung.de). Auch Mehlspeisen und Saucen mit Alkohol können Restalkohol enthalten (gesundheit.gv.at). Der NHS rät ebenfalls, Alkohol komplett zu meiden.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Das Baby vor Gefahren schützen",
+    "u": "https://www.familienplanung.de/schwangerschaft/das-baby-vor-gefahren-schuetzen/"
+   },
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   },
+   {
+    "t": "NHS: Foods to avoid in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+   }
+  ]
+ },
+ {
+  "id": "kraeutertee",
+  "kat": "Essen",
+  "f": "Welche Tees darf ich in der Schwangerschaft trinken?",
+  "k": [
+   "Tee",
+   "Kräutertee",
+   "Früchtetee",
+   "Pfefferminztee",
+   "Kamillentee",
+   "Ingwertee",
+   "Salbei",
+   "Lakritztee",
+   "Himbeerblättertee",
+   "Tee trinken",
+   "Teesorten"
+  ],
+  "a": "Gut sind Wasser, Mineralwasser und ungesüßte Früchtetees. Kräutertees trinkst du abwechselnd mit Wasser (Gesund ins Leben), der NHS nennt höchstens 4 Tassen pro Tag. Lakritzwurzel-Tee meidest du. Bei Spezialmischungen frag vorher Hebamme oder Apotheke.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   },
+   {
+    "t": "NHS: Foods to avoid in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+   },
+   {
+    "t": "Netzwerk Gesund ins Leben: Folsäure, Jod und Co.",
+    "u": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/folsaeure-jod-und-co/"
+   }
+  ]
+ },
+ {
+  "id": "suessstoff",
+  "kat": "Essen",
+  "f": "Darf ich Süßstoff oder Light-Getränke zu mir nehmen?",
+  "k": [
+   "Süßstoff",
+   "Süssstoff",
+   "Zero",
+   "Cola Zero",
+   "Light",
+   "Aspartam",
+   "Stevia",
+   "Zuckerersatz",
+   "Diätcola",
+   "Light Getränk"
+  ],
+  "a": "Süßstoffe in üblichen Mengen gelten laut familienplanung.de als vertretbar. Die Studienlage ist aber dünn, und große Mengen könnten das Frühgeburtsrisiko leicht erhöhen. Am besten trinkst du hauptsächlich Wasser und ungesüßten Tee.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Zucker und Süßstoffe",
+    "u": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/gesundheit-und-ernaehrung/ernaehrung/zucker/"
+   }
+  ]
+ },
+ {
+  "id": "vorgeschnitten-salat",
+  "kat": "Essen",
+  "f": "Darf ich Salat aus dem Sackerl, Sprossen oder Tiefkühlbeeren essen?",
+  "k": [
+   "Salat",
+   "Sprossen",
+   "Tiefkühlbeeren",
+   "Beeren",
+   "vorgeschnitten",
+   "Salatsackerl",
+   "Fertigsalat",
+   "frischgepresster Saft",
+   "Smoothie",
+   "Salatbar"
+  ],
+  "a": "Laut gesundheit.gv.at solltest du vorgeschnittene Salate, rohe Sprossen, unerhitzte Tiefkühlbeeren, offen eingelegte Lebensmittel und frisch gepresste Säfte aus Geschäft oder Lokal meiden. Obst und Gemüse wäschst du zu Hause gründlich (familienplanung.de).",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Toxoplasmose",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/toxoplasmose/"
+   }
+  ]
+ },
+ {
+  "id": "tonic-chinin",
+  "kat": "Essen",
+  "f": "Darf ich Tonic Water oder Bitter Lemon trinken?",
+  "k": [
+   "Tonic",
+   "Tonic Water",
+   "Bitter Lemon",
+   "Chinin",
+   "Schweppes",
+   "Mineralwasser",
+   "Limo",
+   "Getränke",
+   "Wasser trinken",
+   "wie viel trinken"
+  ],
+  "a": "Chininhaltige Getränke wie Tonic Water und Bitter Lemon sollst du laut gesundheit.gv.at meiden, ebenso stark gezuckerte Getränke. Trink mindestens 1,5 Liter am Tag, am besten Wasser, Mineralwasser, ungesüßte Früchtetees oder stark verdünnte Säfte (1:3).",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   }
+  ]
+ },
+ {
+  "id": "essen-fuer-zwei",
+  "kat": "Essen",
+  "f": "Muss ich für zwei essen?",
+  "k": [
+   "für zwei essen",
+   "Kalorien",
+   "Heißhunger",
+   "Mehrbedarf",
+   "Kalorienbedarf",
+   "wie viel essen",
+   "essen für zwei",
+   "Hunger"
+  ],
+  "a": "Nein. Vor der 13. Woche gibt es keinen Mehrbedarf, ab der 13. Woche brauchst du etwa 250 kcal mehr pro Tag, ab der 28. Woche insgesamt rund 500 kcal mehr (gesundheit.gv.at).",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   }
+  ]
+ },
+ {
+  "id": "gewichtszunahme",
+  "kat": "Essen",
+  "f": "Wie viel darf ich in der Schwangerschaft zunehmen?",
+  "k": [
+   "Gewichtszunahme",
+   "zunehmen",
+   "Kilo",
+   "Gewicht",
+   "wie viel zunehmen",
+   "Gewichtszunahme Schwangerschaft",
+   "BMI",
+   "zu dick",
+   "zu dünn"
+  ],
+  "a": "Das hängt vom Gewicht vor der Schwangerschaft ab. Als Orientierung nennt familienplanung.de bei Normalgewicht etwa 11,5 bis 16 kg, bei Untergewicht mehr, bei Übergewicht weniger (7 bis 11,5 kg). Das sind Empfehlungen, keine Pflichtwerte. Bei Sorgen besprich dein Gewicht mit Ärztin oder Hebamme.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Gewichtszunahme",
+    "u": "https://www.familienplanung.de/schwangerschaft/gesundheit-und-ernaehrung/gewichtszunahme/"
+   },
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   }
+  ]
+ },
+ {
+  "id": "folsaeure",
+  "kat": "Nährstoffe",
+  "f": "Wie viel Folsäure brauche ich und wie lange?",
+  "k": [
+   "Folsäure",
+   "Folat",
+   "Folsaeure",
+   "Neuralrohrdefekt",
+   "Offenes Rückgrat",
+   "Folsäure Tabletten",
+   "wann Folsäure",
+   "Kinderwunsch Vitamin"
+  ],
+  "a": "Empfohlen werden 400 µg Folsäure täglich als Präparat, ab Kinderwunsch bis zum Ende der 12. Schwangerschaftswoche. Wer nicht mindestens 4 Wochen vorher begonnen hat, nimmt bis zur 12. Woche 800 µg (Gesund ins Leben). Bei Vorerkrankungen klär die Dosis mit deiner Ärztin.",
+  "q": [
+   {
+    "t": "Netzwerk Gesund ins Leben: Folsäure, Jod und Co.",
+    "u": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/folsaeure-jod-und-co/"
+   },
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   }
+  ]
+ },
+ {
+  "id": "jod",
+  "kat": "Nährstoffe",
+  "f": "Brauche ich Jod in der Schwangerschaft?",
+  "k": [
+   "Jod",
+   "Jodtabletten",
+   "Schilddrüse",
+   "Jodsalz",
+   "Jodmangel",
+   "Jod Tabletten",
+   "Algen",
+   "Seetang"
+  ],
+  "a": "Gesund ins Leben empfiehlt 100 bis 150 µg Jod täglich als Tablette während der ganzen Schwangerschaft, zusätzlich zu jodiertem Salz, Milchprodukten und Meeresfisch. Gesundheit.gv.at rät, Jodpräparate nur nach ärztlicher Rücksprache zu nehmen. Bei Schilddrüsenerkrankungen unbedingt vorher abklären.",
+  "q": [
+   {
+    "t": "Netzwerk Gesund ins Leben: Folsäure, Jod und Co.",
+    "u": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/folsaeure-jod-und-co/"
+   },
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   }
+  ]
+ },
+ {
+  "id": "eisen",
+  "kat": "Nährstoffe",
+  "f": "Brauche ich Eisentabletten in der Schwangerschaft?",
+  "k": [
+   "Eisen",
+   "Eisenmangel",
+   "Ferritin",
+   "Blutarmut",
+   "Anämie",
+   "Eisentabletten",
+   "Eisenpräparate",
+   "müde",
+   "Hämoglobin",
+   "Eisenwert"
+  ],
+  "a": "Der Eisenbedarf ist erhöht. Eisentabletten nimmst du laut Gesund ins Leben nur bei einem im Labor festgestellten Mangel. Hilfreich sind eisenreiche Kost (Hülsenfrüchte, Vollkorn, Fleisch) zusammen mit Vitamin-C-haltigen Lebensmitteln. Lass deine Werte von deiner Ärztin prüfen, sie entscheidet über ein Präparat.",
+  "q": [
+   {
+    "t": "Netzwerk Gesund ins Leben: Folsäure, Jod und Co.",
+    "u": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/folsaeure-jod-und-co/"
+   },
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   }
+  ]
+ },
+ {
+  "id": "vitamin-d",
+  "kat": "Nährstoffe",
+  "f": "Soll ich Vitamin D nehmen?",
+  "k": [
+   "Vitamin D",
+   "Vitamin D3",
+   "Sonne",
+   "Sonnenlicht",
+   "D3",
+   "Vitamin D Tropfen",
+   "Vitamin D Mangel",
+   "Winter"
+  ],
+  "a": "Gesundheit.gv.at schreibt, dass die WHO keine generelle Einnahme empfiehlt, sondern nur bei nachgewiesenem Mangel. Gesund ins Leben nennt 20 µg (800 IE) täglich für Frauen, die selten draußen sind, viel Haut bedecken oder eine dunklere Haut haben. Lass dich von deiner Ärztin beraten.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   },
+   {
+    "t": "Netzwerk Gesund ins Leben: Folsäure, Jod und Co.",
+    "u": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/folsaeure-jod-und-co/"
+   }
+  ]
+ },
+ {
+  "id": "omega3-dha",
+  "kat": "Nährstoffe",
+  "f": "Brauche ich Omega-3 oder DHA?",
+  "k": [
+   "Omega 3",
+   "Omega-3",
+   "DHA",
+   "Fischöl",
+   "Algenöl",
+   "Leinöl",
+   "Walnussöl",
+   "Rapsöl",
+   "Fischkapseln"
+  ],
+  "a": "Mit 1 bis 2 Fischportionen pro Woche deckst du den Bedarf in der Regel. Wer keinen Fisch isst, kann Raps-, Walnuss- oder Leinöl nehmen. Gesund ins Leben nennt etwa 200 mg DHA täglich, bei selten Fisch auch als Kapsel (Algenöl bei veganer Ernährung). Kläre ein Präparat vorher mit deiner Ärztin.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   },
+   {
+    "t": "Netzwerk Gesund ins Leben: Folsäure, Jod und Co.",
+    "u": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/folsaeure-jod-und-co/"
+   },
+   {
+    "t": "Netzwerk Gesund ins Leben: Vegane Ernährung in der Schwangerschaft",
+    "u": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/ernaehrung/vegetarische-und-vegane-ernaehrung-in-der-schwangerschaft/"
+   }
+  ]
+ },
+ {
+  "id": "vegan",
+  "kat": "Nährstoffe",
+  "f": "Kann ich mich in der Schwangerschaft vegan ernähren?",
+  "k": [
+   "vegan",
+   "Veganerin",
+   "vegetarisch",
+   "B12",
+   "Vitamin B12",
+   "pflanzlich",
+   "ohne Fleisch",
+   "Veganer Schwangerschaft",
+   "Vegetarierin"
+  ],
+  "a": "Eine vegane Ernährung braucht in der Schwangerschaft Ergänzungen: Vitamin B12 ist unverzichtbar, dazu Jod, Folsäure und DHA (zum Beispiel aus Algenöl). Auch Eisen, Calcium, Zink und Vitamin D sollten kontrolliert werden. Lass dich ärztlich und von einer Ernährungsberatung begleiten.",
+  "q": [
+   {
+    "t": "Netzwerk Gesund ins Leben: Vegane Ernährung in der Schwangerschaft",
+    "u": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/ernaehrung/vegetarische-und-vegane-ernaehrung-in-der-schwangerschaft/"
+   }
+  ]
+ },
+ {
+  "id": "vitamin-a",
+  "kat": "Nährstoffe",
+  "f": "Ist zu viel Vitamin A schlecht für das Baby?",
+  "k": [
+   "Vitamin A",
+   "Retinol",
+   "Multivitamin",
+   "Nahrungsergänzung",
+   "Leber",
+   "Vitaminpräparate",
+   "Vitamin A Überdosis",
+   "Lebertran",
+   "Nahrungsergänzungsmittel"
+  ],
+  "a": "Gesundheit.gv.at nennt als Obergrenze für Vitamin A 3 mg pro Tag und rät im ersten Drittel von Leber ab. Der NHS rät ebenfalls, Leber zu meiden. Frag vor Multivitamin- oder anderen Nahrungsergänzungsmitteln deine Ärztin oder Apotheke.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   },
+   {
+    "t": "NHS: Foods to avoid in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/"
+   }
+  ]
+ },
+ {
+  "id": "toxoplasmose",
+  "kat": "Infektion",
+  "f": "Was ist Toxoplasmose und wie schütze ich mich?",
+  "k": [
+   "Toxoplasmose",
+   "Toxo",
+   "Katze",
+   "Katzenkot",
+   "Erde",
+   "Gartenarbeit",
+   "Toxoplasmose Test",
+   "Immunität",
+   "Sandkiste"
+  ],
+  "a": "Toxoplasmose wird vor allem über Katzenkot, rohes Fleisch und verunreinigte Erde oder Sand übertragen. Gefährlich ist nur eine Erstinfektion in der Schwangerschaft, wer schon immun ist, ist geschützt. Schutz: Fleisch durchgaren, Obst und Gemüse waschen, Hände waschen, vor allem nach Gartenarbeit und Katzenkontakt. Ein Bluttest zeigt die Immunität, er gehört nicht zur Standardvorsorge und muss meist selbst bezahlt werden.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Toxoplasmose",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/toxoplasmose/"
+   }
+  ]
+ },
+ {
+  "id": "katzenklo",
+  "kat": "Infektion",
+  "f": "Darf ich das Katzenklo putzen? Darf ich meine Katze behalten?",
+  "k": [
+   "Katzenklo",
+   "Katze",
+   "Katzenstreu",
+   "Katzenkot",
+   "Haustier",
+   "Katzen",
+   "Katzerl",
+   "Katzenklo reinigen",
+   "Streicheln"
+  ],
+  "a": "Lass das Katzenklo möglichst jemand anderen reinigen, füttere die Katze nur mit Trocken- oder Dosenfutter und wasche dir nach Katzenkontakt die Hände (familienplanung.de). Frag deine Ärztin nach dem Toxoplasmose-Bluttest, er zeigt, ob du schon immun bist.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Toxoplasmose",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/toxoplasmose/"
+   }
+  ]
+ },
+ {
+  "id": "listeriose",
+  "kat": "Infektion",
+  "f": "Was ist Listeriose und wie vermeide ich sie?",
+  "k": [
+   "Listeriose",
+   "Listerien",
+   "Listeria",
+   "Rohmilchkäse",
+   "Räucherfisch",
+   "Listerien Symptome",
+   "Fieber Listerien",
+   "Listerien Schwangerschaft",
+   "Rohmilch",
+   "Räucherlachs"
+  ],
+  "a": "Listeriose ist sehr selten, kann aber für das Kind gefährlich sein, vor allem im letzten Drittel (Früh- oder Totgeburt). Quellen sind rohe tierische Lebensmittel wie Rohmilchkäse oder Räucherprodukte. Beuge vor, indem du diese meidest. Bei Fieber oder Grippe-Symptomen ruf bald deine Ärztin an.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Listeriose",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/listeriose/"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Rohe tierische Lebensmittel",
+    "u": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/gesundheit-und-ernaehrung/ernaehrung/rohmilch-rohwurst-und-co-rohe-tierische-lebensmittel-in-der-schwangerschaft/"
+   },
+   {
+    "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   }
+  ]
+ },
+ {
+  "id": "ringelroeteln",
+  "kat": "Infektion",
+  "f": "Was tun bei Ringelröteln im Kindergarten oder in der Familie?",
+  "k": [
+   "Ringelröteln",
+   "Parvovirus",
+   "Parvovirus B19",
+   "Kindergarten",
+   "Ausschlag",
+   "Kind krank",
+   "Röteln",
+   "Kindergartenkind"
+  ],
+  "a": "Kritisch ist eine Erstinfektion vor der 20. Woche, sie kann dem Baby schaden (z. B. Blutarmut). Wer die Infektion schon hatte, ist immun, ein Bluttest zeigt das. Es gibt keine Impfung. Ein Test gehört nicht zur Standardvorsorge, frag deine Ärztin. Hände waschen und Kontakt zu Erkrankten meiden.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Ringelröteln",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/ringelroeteln/"
+   }
+  ]
+ },
+ {
+  "id": "zytomegalie",
+  "kat": "Infektion",
+  "f": "Was ist Zytomegalie (CMV) und wie vermeide ich sie?",
+  "k": [
+   "Zytomegalie",
+   "CMV",
+   "Cytomegalie",
+   "Herpesvirus",
+   "Kleinkind",
+   "Windeln",
+   "Speichel",
+   "Küssen",
+   "Kinderspeichel",
+   "Zahnbürste"
+  ],
+  "a": "Für gesunde Schwangere ist CMV meist harmlos, kann aber auf das Baby übergehen (etwa bei jeder fünften Infektion). Vorbeugen: nach Windelwechsel und Kontakt mit Körperflüssigkeiten von Kindern gründlich Hände waschen, Kinder nicht auf den Mund küssen, Besteck, Zahnbürste und Handtücher nicht teilen. Eine zugelassene Behandlung für Schwangere gibt es bisher nicht.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Zytomegalie",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/akute-erkrankungen-und-infektionen/zytomegalie/"
+   }
+  ]
+ },
+ {
+  "id": "grippeimpfung",
+  "kat": "Infektion",
+  "f": "Soll ich mich in der Schwangerschaft gegen Grippe impfen lassen?",
+  "k": [
+   "Grippe",
+   "Grippeimpfung",
+   "Influenza",
+   "Impfung",
+   "Grippe Impfung",
+   "Influenzaimpfung",
+   "Impfen Grippe",
+   "Impfung Schwangerschaft"
+  ],
+  "a": "Ja, gesundheit.gv.at zählt Schwangere zu den Personen, für die die Grippeimpfung besonders wichtig ist. Sie schützt dich und das Neugeborene. Der beste Zeitpunkt ist Mitte Oktober bis November, sie ist aber auch später in der Saison möglich. Sprich mit deiner Ärztin darüber.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Grippeimpfung",
+    "u": "https://www.gesundheit.gv.at/leben/gesundheitsvorsorge/impfungen/grippe"
+   },
+   {
+    "t": "gesundheit.gv.at: Impfungen für Zielgruppen",
+    "u": "https://www.gesundheit.gv.at/leben/gesundheitsvorsorge/impfungen/impfungen-zielgruppen.html"
+   }
+  ]
+ },
+ {
+  "id": "keuchhustenimpfung",
+  "kat": "Infektion",
+  "f": "Wann soll ich mich gegen Keuchhusten impfen lassen?",
+  "k": [
+   "Keuchhusten",
+   "Pertussis",
+   "Keuchhustenimpfung",
+   "Boostrix",
+   "Tdap",
+   "Nestschutz",
+   "Impfung Keuchhusten",
+   "Impfen"
+  ],
+  "a": "Schwangere sollten gegen Keuchhusten geimpft werden, damit das Neugeborene in den ersten Lebensmonaten Schutz hat. Ideal ist die 27. bis 36. Schwangerschaftswoche, unabhängig von der letzten Impfung (gesundheit.gv.at). Wurde sie versäumt, wird sie im Wochenbett nachgeholt.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Keuchhustenimpfung",
+    "u": "https://www.gesundheit.gv.at/leben/gesundheitsvorsorge/impfungen/keuchhusten"
+   },
+   {
+    "t": "gesundheit.gv.at: Impfungen für Zielgruppen",
+    "u": "https://www.gesundheit.gv.at/leben/gesundheitsvorsorge/impfungen/impfungen-zielgruppen.html"
+   }
+  ]
+ },
+ {
+  "id": "covid-rsv-impfung",
+  "kat": "Infektion",
+  "f": "Sind Covid- und RSV-Impfung in der Schwangerschaft empfohlen?",
+  "k": [
+   "Covid",
+   "Corona",
+   "Covid Impfung",
+   "RSV",
+   "Abrysvo",
+   "Impfung Baby",
+   "RSV Impfung",
+   "Coronaimpfung",
+   "Impfplan"
+  ],
+  "a": "Laut gesundheit.gv.at ist die Covid-19-Impfung empfohlen, weil Schwangere ein höheres Risiko für schwere Verläufe und Frühgeburt haben. Die RSV-Impfung (Abrysvo) schützt das Neugeborene: empfohlen ist eine Einmalimpfung bei Geburtstermin zwischen Oktober und März, 4 bis 8 Wochen davor, mit mindestens 2 Wochen Abstand zur Keuchhustenimpfung. Zeitpunkt und Kosten klärst du mit deiner Ärztin.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Impfungen für Zielgruppen",
+    "u": "https://www.gesundheit.gv.at/leben/gesundheitsvorsorge/impfungen/impfungen-zielgruppen.html"
+   }
+  ]
+ },
+ {
+  "id": "lebendimpfung",
+  "kat": "Infektion",
+  "f": "Welche Impfungen sind in der Schwangerschaft nicht erlaubt?",
+  "k": [
+   "Lebendimpfstoff",
+   "Masern",
+   "Mumps",
+   "Röteln",
+   "Windpocken",
+   "Gelbfieber",
+   "MMR",
+   "Impfung verboten",
+   "Impfung vor Schwangerschaft"
+  ],
+  "a": "Lebendimpfstoffe (z. B. Masern-Mumps-Röteln, Windpocken, Gelbfieber) dürfen in der Schwangerschaft nicht gegeben werden und sollten spätestens einen Monat vor Beginn erfolgen. Totimpfstoffe sind grundsätzlich möglich, vorsichtshalber erst im zweiten oder dritten Drittel (gesundheit.gv.at). Bei Kinderwunsch besprich deinen Impfschutz mit deiner Ärztin.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Impfungen für Zielgruppen",
+    "u": "https://www.gesundheit.gv.at/leben/gesundheitsvorsorge/impfungen/impfungen-zielgruppen.html"
+   }
+  ]
+ },
+ {
+  "id": "fieber-infekt",
+  "kat": "Infektion",
+  "f": "Was tun bei Fieber oder Erkältung in der Schwangerschaft?",
+  "k": [
+   "Fieber",
+   "Erkältung",
+   "Schnupfen",
+   "Husten",
+   "Grippe",
+   "Verkühlung",
+   "Halsweh",
+   "Temperatur",
+   "Fieber Schwangerschaft",
+   "Kopfweh"
+  ],
+  "a": "Fieber ab 38 °C mit Schüttelfrost kann auf eine Infektion hinweisen und sollte zeitnah ärztlich abgeklärt werden (NHS). Frag vor jedem Mittel gegen Erkältung deine Ärztin oder Apotheke (NHS, Gesund ins Leben).",
+  "q": [
+   {
+    "t": "NHS: Pregnancy symptoms you need to get help for",
+    "u": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/"
+   },
+   {
+    "t": "NHS: Medicines in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/medicines/"
+   },
+   {
+    "t": "Netzwerk Gesund ins Leben: Arzneimittel in der Schwangerschaft",
+    "u": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/alkohol-rauchen-koffein-medikamente/arzneimittel-in-der-schwangerschaft/"
+   }
+  ]
+ },
+ {
+  "id": "paracetamol-ibuprofen",
+  "kat": "Medikamente",
+  "f": "Darf ich bei Schmerzen Paracetamol oder Ibuprofen nehmen?",
+  "k": [
+   "Paracetamol",
+   "Ibuprofen",
+   "Schmerzmittel",
+   "Kopfschmerzen",
+   "Aspirin",
+   "Voltaren",
+   "Mexalen",
+   "Parkemed",
+   "Nurofen",
+   "Tabletten",
+   "Kopfweh",
+   "Schmerztablette",
+   "Diclofenac",
+   "Seractil",
+   "NSAR"
+  ],
+  "a": "Paracetamol gilt in jeder Phase der Schwangerschaft als Schmerzmittel der Wahl, aber nicht tagelang ohne ärztlichen Rat (Embryotox, NHS). Ibuprofen ist bis Ende des 2. Drittels möglich, ab SSW 20 nur kurz und nach Rücksprache. Ab SSW 28 sind Ibuprofen, Diclofenac, Aspirin als Schmerzmittel und andere NSAR tabu, weil sie Herz und Nieren des Babys schaden können. Im Zweifel: Ärztin oder Apotheke fragen.",
+  "q": [
+   {
+    "t": "Embryotox (Charité): Ibuprofen",
+    "u": "https://www.embryotox.de/arzneimittel/details/ansicht/medikament/ibuprofen/"
+   },
+   {
+    "t": "Embryotox (Charité): Paracetamol",
+    "u": "https://www.embryotox.de/arzneimittel/details/ansicht/medikament/paracetamol/"
+   },
+   {
+    "t": "NHS: Medicines in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/medicines/"
+   },
+   {
+    "t": "Netzwerk Gesund ins Leben: Arzneimittel in der Schwangerschaft",
+    "u": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/alkohol-rauchen-koffein-medikamente/arzneimittel-in-der-schwangerschaft/"
+   }
+  ]
+ },
+ {
+  "id": "medikamente-allgemein",
+  "kat": "Medikamente",
+  "f": "Darf ich meine Medikamente in der Schwangerschaft weiternehmen?",
+  "k": [
+   "Medikamente",
+   "Tabletten",
+   "Dauermedikation",
+   "Schilddrüsentabletten",
+   "Tabletten absetzen",
+   "Pille",
+   "Insulin",
+   "Epilepsie",
+   "Asthma",
+   "Blutdruck"
+  ],
+  "a": "Setze verschriebene Medikamente nie eigenmächtig ab, das kann schaden (NHS). Besprich sie möglichst früh mit deiner Ärztin, sie wägt Nutzen für dich und Risiko für das Kind ab. Das gilt auch für rezeptfreie Mittel, Nahrungsergänzung und Naturpräparate.",
+  "q": [
+   {
+    "t": "NHS: Medicines in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/medicines/"
+   },
+   {
+    "t": "Netzwerk Gesund ins Leben: Arzneimittel in der Schwangerschaft",
+    "u": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/alkohol-rauchen-koffein-medikamente/arzneimittel-in-der-schwangerschaft/"
+   }
+  ]
+ },
+ {
+  "id": "rauchen-vapen",
+  "kat": "Medikamente",
+  "f": "Ist Rauchen oder Vapen in der Schwangerschaft schädlich? Was ist mit E-Zigarette?",
+  "k": [
+   "Rauchen",
+   "Zigarette",
+   "E-Zigarette",
+   "Vape",
+   "Vapen",
+   "Shisha",
+   "Wasserpfeife",
+   "Nikotin",
+   "Passivrauchen",
+   "Zigaretten",
+   "aufhören"
+  ],
+  "a": "Rauchen verringert die Sauerstoffversorgung des Babys und erhöht das Risiko für Frühgeburt, niedriges Geburtsgewicht, Totgeburt und plötzlichen Kindstod (NHS). Auch Passivrauchen schadet. E-Zigaretten, Vapes und Wasserpfeifen sind laut familienplanung.de keine harmlosen Alternativen. Aufhören lohnt sich auch noch spät, hol dir Hilfe bei Ärztin oder Hebamme.",
+  "q": [
+   {
+    "t": "NHS: Stop smoking in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/stop-smoking/"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Das Baby vor Gefahren schützen",
+    "u": "https://www.familienplanung.de/schwangerschaft/das-baby-vor-gefahren-schuetzen/"
+   }
+  ]
+ },
+ {
+  "id": "sport",
+  "kat": "Alltag",
+  "f": "Welchen Sport darf ich in der Schwangerschaft machen?",
+  "k": [
+   "Sport",
+   "Training",
+   "Yoga",
+   "Schwimmen",
+   "Joggen",
+   "Laufen",
+   "Fitnessstudio",
+   "Pilates",
+   "Walken",
+   "Radfahren",
+   "Bewegung"
+  ],
+  "a": "Gut geeignet sind Gehen, Walken, Schwimmen, Radfahren (später besser stationär), Yoga, Pilates und Schwangerschaftsgymnastik. Etwa 30 Minuten, 3- bis 4-mal pro Woche, du solltest dich dabei noch unterhalten können (gesundheit.gv.at). Bei Schmerzen, Schwindel oder Blutung sofort aufhören und die Ärztin kontaktieren.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Schwangerschaft und Sport",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/schwangerschaft-sport.html"
+   },
+   {
+    "t": "NHS: Exercise in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+   }
+  ]
+ },
+ {
+  "id": "sport-meiden",
+  "kat": "Alltag",
+  "f": "Welche Sportarten soll ich meiden?",
+  "k": [
+   "Reiten",
+   "Skifahren",
+   "Klettern",
+   "Kampfsport",
+   "Ballsport",
+   "Tauchen",
+   "Trampolin",
+   "Tennis",
+   "Squash",
+   "Bergsteigen",
+   "Marathon",
+   "Bauchmuskeltraining",
+   "Crunches"
+  ],
+  "a": "Meide Sportarten mit hohem Sturz- oder Verletzungsrisiko wie Reiten, Skifahren, Klettern, Kampf- und Mannschaftsballsport, Tennis, Trampolin. Auch Tauchen, extreme Ausdauer (Marathon) und Bergsport über etwa 2000 bis 2500 m. Gerade Bauchübungen sind ab etwa der 20. Woche nicht mehr empfohlen (gesundheit.gv.at).",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Schwangerschaft und Sport",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/schwangerschaft-sport.html"
+   },
+   {
+    "t": "NHS: Exercise in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+   }
+  ]
+ },
+ {
+  "id": "sauna",
+  "kat": "Alltag",
+  "f": "Darf ich in die Sauna?",
+  "k": [
+   "Sauna",
+   "Dampfbad",
+   "Infrarotkabine",
+   "Therme",
+   "Hitze",
+   "Saunieren",
+   "Aufguss",
+   "Whirlpool",
+   "Hot Tub"
+  ],
+  "a": "Laut familienplanung.de ist ein Saunagang grundsätzlich möglich, wenn du ihn gut verträgst: bleib auf den unteren, kühleren Bänken und verzichte auf Aufgüsse. Bei Gefäßerkrankungen oder drohender Frühgeburt wird abgeraten. Besprich das mit deiner Ärztin oder Hebamme. Diese Angabe stützt sich auf nur eine Quelle.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Sauna, Bad und Sonne",
+    "u": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/gesundheit-und-ernaehrung/sauna-und-solarium/"
+   }
+  ]
+ },
+ {
+  "id": "baden",
+  "kat": "Alltag",
+  "f": "Darf ich heiß baden?",
+  "k": [
+   "Baden",
+   "Badewanne",
+   "Wannenbad",
+   "heißes Bad",
+   "Badetemperatur",
+   "Vollbad",
+   "Bad",
+   "Duschen"
+  ],
+  "a": "Das Badewasser sollte nicht heißer als 40 °C sein (familienplanung.de, nur eine Quelle). Ein warmes Bad lässt Übungswehen oft nachlassen, echte Geburtswehen werden davon nicht schwächer (gesundheit.gv.at).",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Sauna, Bad und Sonne",
+    "u": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/gesundheit-und-ernaehrung/sauna-und-solarium/"
+   },
+   {
+    "t": "gesundheit.gv.at: Wehen",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsvorbereitung/wehen.html"
+   }
+  ]
+ },
+ {
+  "id": "haare-faerben",
+  "kat": "Alltag",
+  "f": "Darf ich in der Schwangerschaft die Haare färben?",
+  "k": [
+   "Haare färben",
+   "Haarfarbe",
+   "Strähnen",
+   "Blondieren",
+   "Friseur",
+   "Tönung",
+   "Haare tönen",
+   "Dauerwelle",
+   "Haare"
+  ],
+  "a": "Laut NHS gilt Haarefärben nach den meisten Untersuchungen als sicher, weil nur sehr wenig Farbstoff in den Körper gelangt. Du kannst bis nach den ersten 12 Wochen warten, vorher einen Strähnentest machen, gut lüften und Handschuhe tragen. Familienplanung.de gibt keine eindeutige Empfehlung, im Zweifel frag deine Hebamme.",
+  "q": [
+   {
+    "t": "NHS Best Start in Life: Haare färben",
+    "u": "https://www.nhs.uk/best-start-in-life/pregnancy/using-hair-dye-in-pregnancy-is-it-safe/"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Das Baby vor Gefahren schützen",
+    "u": "https://www.familienplanung.de/schwangerschaft/das-baby-vor-gefahren-schuetzen/"
+   }
+  ]
+ },
+ {
+  "id": "reisen-fliegen",
+  "kat": "Alltag",
+  "f": "Darf ich in der Schwangerschaft fliegen und bis wann?",
+  "k": [
+   "Fliegen",
+   "Flugreise",
+   "Urlaub",
+   "Flug",
+   "Flugzeug",
+   "Reisen",
+   "Flugverbot",
+   "Reiseattest",
+   "Urlaub Schwangerschaft",
+   "Thrombose"
+  ],
+  "a": "Fliegen ist laut NHS für dich und das Baby nicht schädlich. Das Risiko für Wehen steigt ab etwa der 37. Woche (Zwillinge etwa ab der 32.), manche Airlines verlangen schon ab der 28. Woche ein ärztliches Schreiben. Bei Flügen oder Fahrten über 4 Stunden: viel trinken und alle 30 Minuten aufstehen. Oft ist der 4. bis 6. Monat der angenehmste Reisezeitpunkt.",
+  "q": [
+   {
+    "t": "NHS: Travelling in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/travelling/"
+   }
+  ]
+ },
+ {
+  "id": "reisen-zika",
+  "kat": "Alltag",
+  "f": "Kann ich in Länder mit Gelsen, Zika oder Malaria reisen?",
+  "k": [
+   "Zika",
+   "Malaria",
+   "Gelsen",
+   "Mücken",
+   "Tropen",
+   "Reiseimpfung",
+   "Fernreise",
+   "Reisemedizin",
+   "Gelse",
+   "Stechmücken"
+  ],
+  "a": "Reisen in Zika-Gebiete werden in der Schwangerschaft nicht empfohlen, manche Malariamittel sind nicht geeignet, Lebendimpfstoffe meist nicht möglich (NHS). Lass dich vor Fernreisen von deiner Ärztin oder einer Reisemedizin beraten.",
+  "q": [
+   {
+    "t": "NHS: Travelling in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/travelling/"
+   },
+   {
+    "t": "gesundheit.gv.at: Impfungen für Zielgruppen",
+    "u": "https://www.gesundheit.gv.at/leben/gesundheitsvorsorge/impfungen/impfungen-zielgruppen.html"
+   }
+  ]
+ },
+ {
+  "id": "autogurt",
+  "kat": "Alltag",
+  "f": "Wie schnalle ich mich als Schwangere im Auto an?",
+  "k": [
+   "Gurt",
+   "Autofahren",
+   "Sicherheitsgurt",
+   "Anschnallen",
+   "Auto",
+   "Autofahrt",
+   "Gurt Bauch",
+   "Mitfahren"
+  ],
+  "a": "Der Schultergurt läuft zwischen den Brüsten, der Beckengurt unter dem Bauch, nicht über dem Bauch (NHS). Bei langen Fahrten möglichst vermeiden oder regelmäßig Pausen machen.",
+  "q": [
+   {
+    "t": "NHS: Travelling in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/travelling/"
+   }
+  ]
+ },
+ {
+  "id": "sex",
+  "kat": "Alltag",
+  "f": "Ist Sex in der Schwangerschaft erlaubt?",
+  "k": [
+   "Sex",
+   "Geschlechtsverkehr",
+   "Verkehr",
+   "Lust",
+   "Intimität",
+   "Sex Schwangerschaft",
+   "Beischlaf",
+   "Sex erlaubt"
+  ],
+  "a": "Meist spricht nichts dagegen, Sex zu haben (familienplanung.de). Bei bestimmten Risiken wie Blutungen oder vorzeitigen Wehen kann ein Verzicht nötig sein. Nach Sex kann eine leichte Schmierblutung am Muttermund vorkommen, lass jede Blutung trotzdem abklären. Bei Fragen wende dich an deine Ärztin.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Sex in der Schwangerschaft",
+    "u": "https://www.familienplanung.de/schwangerschaft/schwangerschaft-mit-und-ohne-beziehung/kurz-interview-sex-in-der-schwangerschaft/"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Blutungen in der Schwangerschaft",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/schwangerschaftsbeschwerden/blutungen-und-zwischenblutungen/"
+   }
+  ]
+ },
+ {
+  "id": "schlafposition",
+  "kat": "Alltag",
+  "f": "In welcher Position soll ich in der Schwangerschaft schlafen?",
+  "k": [
+   "Schlafposition",
+   "schlafen",
+   "Rückenlage",
+   "Seitenlage",
+   "Bauchlage",
+   "Linksseite",
+   "Schlafen Schwangerschaft",
+   "Stillkissen",
+   "Einschlafen"
+  ],
+  "a": "Ab der 28. Woche ist es laut NHS am sichersten, auf der Seite einzuschlafen (links oder rechts). Rückenschlaf erhöht ab dann das Risiko einer späten Totgeburt. Wachst du auf dem Rücken auf, dreh dich einfach wieder zur Seite. Lange Rückenlage sollst du auch tagsüber vermeiden.",
+  "q": [
+   {
+    "t": "NHS: Reducing the risk of stillbirth",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/reducing-the-risk-of-stillbirth/"
+   },
+   {
+    "t": "NHS: Exercise in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+   }
+  ]
+ },
+ {
+  "id": "schlafstoerung",
+  "kat": "Alltag",
+  "f": "Ich schlafe schlecht in der Schwangerschaft, was kann ich tun?",
+  "k": [
+   "Schlafstörung",
+   "Schlaflos",
+   "Schlafprobleme",
+   "nicht schlafen",
+   "Restless Legs",
+   "unruhige Beine",
+   "Einschlafen",
+   "Nachts wach",
+   "Insomnia"
+  ],
+  "a": "Schlafprobleme sind häufig, etwa durch die körperliche Belastung, unruhige Beine oder Sorgen (familienplanung.de). Seitenlage und ein ruhiger Abend können helfen. Nimm keine Schlafmittel ohne ärztliche Rücksprache. Wenn Sorgen oder gedrückte Stimmung dahinterstecken, sprich mit Hebamme oder Ärztin.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Wie sich der Körper verändert",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/beschwerden-in-der-schwangerschaft-wie-sich-der-koerper-veraendert/"
+   },
+   {
+    "t": "Netzwerk Gesund ins Leben: Arzneimittel in der Schwangerschaft",
+    "u": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/alkohol-rauchen-koffein-medikamente/arzneimittel-in-der-schwangerschaft/"
+   }
+  ]
+ },
+ {
+  "id": "arbeit-mutterschutz",
+  "kat": "Alltag",
+  "f": "Darf ich in der Schwangerschaft normal arbeiten?",
+  "k": [
+   "Arbeiten",
+   "Arbeit",
+   "Beruf",
+   "Job",
+   "Heben",
+   "Stehen",
+   "Nachtschicht",
+   "Bildschirm",
+   "Büro"
+  ],
+  "a": "Ob Arbeit ohne Einschränkung möglich ist, hängt von Tätigkeit und Verlauf ab. Langes Stehen und schweres Heben solltest du vermeiden (gesundheit.gv.at). Welche Arbeiten in Österreich verboten sind und ab wann der Mutterschutz gilt, findest du unter „Beschäftigungsverbote“ und „Mutterschutz“. Im Zweifel helfen Arbeitsinspektorat und Arbeiterkammer.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+    "u": "https://gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft"
+   }
+  ]
+ },
+ {
+  "id": "uebelkeit",
+  "kat": "Beschwerden",
+  "f": "Was hilft gegen Übelkeit und Erbrechen in der Frühschwangerschaft?",
+  "k": [
+   "Übelkeit",
+   "Erbrechen",
+   "Schwangerschaftsübelkeit",
+   "Morgenübelkeit",
+   "Brechreiz",
+   "Speiben",
+   "Kotzen",
+   "Ingwer",
+   "Zwieback",
+   "schlecht"
+  ],
+  "a": "Vor dem Aufstehen eine Kleinigkeit essen (Zwieback, trockenes Brot), mehrere kleine Mahlzeiten, kalte Getränke, scharfes oder fettes Essen meiden (gesundheit.gv.at). Ingwer oder Akupressur können laut NHS helfen. Meist klingt es bis zur 16. bis 20. Woche ab. Hilft nichts, kann die Ärztin ein in der Schwangerschaft sicheres Mittel verschreiben.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+    "u": "https://gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft"
+   },
+   {
+    "t": "NHS: Vomiting and morning sickness",
+    "u": "https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/vomiting-and-morning-sickness/"
+   }
+  ]
+ },
+ {
+  "id": "hyperemesis",
+  "kat": "Beschwerden",
+  "f": "Wann ist Erbrechen so stark, dass ich zur Ärztin muss (Hyperemesis)?",
+  "k": [
+   "Hyperemesis",
+   "starkes Erbrechen",
+   "nichts bei sich behalten",
+   "Austrocknung",
+   "Gewichtsverlust",
+   "Dauererbrechen",
+   "Krankenhaus Übelkeit",
+   "dunkler Urin"
+  ],
+  "a": "Melde dich bei Hebamme, Ärztin oder Klinik, wenn du 24 Stunden nichts bei dir behältst, sehr dunklen Urin hast oder lange nicht urinierst, schwindelig oder schwach bist, Blut erbrichst oder abnimmst (NHS). Auch wenn das Erbrechen über den dritten Monat anhält oder sehr stark ist, sollst du dich untersuchen lassen. Schweres Erbrechen (Hyperemesis) kann stationär behandelt werden.",
+  "q": [
+   {
+    "t": "NHS: Vomiting and morning sickness",
+    "u": "https://www.nhs.uk/pregnancy/related-conditions/common-symptoms/vomiting-and-morning-sickness/"
+   },
+   {
+    "t": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+    "u": "https://gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft"
+   }
+  ]
+ },
+ {
+  "id": "sodbrennen",
+  "kat": "Beschwerden",
+  "f": "Was hilft gegen Sodbrennen in der Schwangerschaft?",
+  "k": [
+   "Sodbrennen",
+   "Reflux",
+   "Magensäure",
+   "Aufstoßen",
+   "Magen",
+   "Sodbrennen Schwangerschaft",
+   "Völlegefühl",
+   "Refluxbeschwerden"
+  ],
+  "a": "Sodbrennen ist häufig, weil der Schließmuskel zum Magen durch Hormone und den Druck der Gebärmutter schlechter schließt. Hilfreich sind mehrere kleine Mahlzeiten statt weniger großer (familienplanung.de). Medikamente gegen Magensäure frag vorher in der Apotheke oder bei deiner Ärztin. Sodbrennen, das auf Mittel nicht anspricht, vor allem mit Kopfschmerz oder Sehstörung, gehört abgeklärt (NHS, Präeklampsie).",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Sodbrennen",
+    "u": "https://www.familienplanung.de/service/lexikon/sodbrennen/"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Wie sich der Körper verändert",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/beschwerden-in-der-schwangerschaft-wie-sich-der-koerper-veraendert/"
+   },
+   {
+    "t": "NHS: Pre-eclampsia symptoms",
+    "u": "https://www.nhs.uk/conditions/pre-eclampsia/symptoms/"
+   }
+  ]
+ },
+ {
+  "id": "verstopfung",
+  "kat": "Beschwerden",
+  "f": "Was tun gegen Verstopfung in der Schwangerschaft?",
+  "k": [
+   "Verstopfung",
+   "Darm",
+   "Stuhlgang",
+   "Blähungen",
+   "Hämorrhoiden",
+   "Abführmittel",
+   "Flohsamen",
+   "Leinsamen",
+   "hart",
+   "Bauchweh",
+   "Stuhl"
+  ],
+  "a": "Iss ballaststoffreich (Vollkorn, Obst, Gemüse, Trockenfrüchte), trink 2 bis 3 Liter und bewege dich (gesundheit.gv.at). Die meisten Abführmittel und Einläufe sind in der Schwangerschaft nicht erlaubt, frag deshalb vorher deine Ärztin. Eisenpräparate können Verstopfung verstärken (familienplanung.de).",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+    "u": "https://gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Blähungen und Verstopfung",
+    "u": "https://www.familienplanung.de/schwangerschaft/die-schwangerschaft/beschwerden-und-krankheiten/beschwerden/blaehungen/"
+   }
+  ]
+ },
+ {
+  "id": "wadenkraempfe",
+  "kat": "Beschwerden",
+  "f": "Was hilft bei Wadenkrämpfen?",
+  "k": [
+   "Wadenkrämpfe",
+   "Krämpfe",
+   "Wade",
+   "Beinkrämpfe",
+   "Magnesium",
+   "nachts Krampf",
+   "Muskelkrampf",
+   "Fußkrampf",
+   "Wadenkrampf"
+  ],
+  "a": "Bei einem akuten Krampf die Wade dehnen (Ferse fest am Boden), herumgehen und die Beine hochlagern. Vorbeugen kannst du mit ausgewogener Ernährung, genug Flüssigkeit und Bewegung (gesundheit.gv.at). Ob ein Magnesiumpräparat sinnvoll ist, frag deine Ärztin. Eine plötzliche Schwellung von Bein oder Fuß lass sofort abklären (Thrombose-Verdacht, NHS).",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+    "u": "https://gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft"
+   },
+   {
+    "t": "NHS: Pregnancy symptoms you need to get help for",
+    "u": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/"
+   }
+  ]
+ },
+ {
+  "id": "rueckenschmerzen",
+  "kat": "Beschwerden",
+  "f": "Was hilft bei Rückenschmerzen und Beckenschmerzen?",
+  "k": [
+   "Rückenschmerzen",
+   "Kreuzschmerzen",
+   "Rücken",
+   "Symphyse",
+   "Schambein",
+   "Ischias",
+   "Becken",
+   "Hüfte",
+   "Beckengurt",
+   "Rückenweh"
+  ],
+  "a": "Schwimmen, Gymnastik, Yoga oder Walking stärken die Muskulatur, schweres Heben und langes Stehen meidest du (gesundheit.gv.at). Schmerzen im Schambein entstehen durch die gelockerten Bänder und Gelenke des Beckens. Lass starke oder ungewohnte Schmerzen abklären (NHS).",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+    "u": "https://gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Wie sich der Körper verändert",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/beschwerden-in-der-schwangerschaft-wie-sich-der-koerper-veraendert/"
+   },
+   {
+    "t": "NHS: Pregnancy symptoms you need to get help for",
+    "u": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/"
+   }
+  ]
+ },
+ {
+  "id": "ziehen-bauch",
+  "kat": "Beschwerden",
+  "f": "Ist Ziehen im Bauch normal? (Mutterbänder)",
+  "k": [
+   "Ziehen",
+   "Bauch zieht",
+   "Mutterbänder",
+   "Bauchziehen",
+   "Unterleibsziehen",
+   "Stechen",
+   "Leiste",
+   "Unterbauch",
+   "Ziehen im Unterleib",
+   "Bauchschmerzen"
+  ],
+  "a": "Leichtes Ziehen im Unterbauch und in der Leiste kommt häufig vor, weil sich Bänder und Gelenke im Becken lockern (familienplanung.de, gesundheit.gv.at). Lass Bauch-, Becken- oder Rückenschmerzen abklären, besonders wenn sie ungewohnt sind (NHS). Starke Schmerzen, Blutung oder regelmäßiges Hartwerden des Bauches: sofort Ärztin oder Klinik.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Wie sich der Körper verändert",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/beschwerden-in-der-schwangerschaft-wie-sich-der-koerper-veraendert/"
+   },
+   {
+    "t": "NHS: Pregnancy symptoms you need to get help for",
+    "u": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Blutungen in der Schwangerschaft",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/schwangerschaftsbeschwerden/blutungen-und-zwischenblutungen/"
+   }
+  ]
+ },
+ {
+  "id": "oedeme",
+  "kat": "Beschwerden",
+  "f": "Ich habe geschwollene Beine und Füße, ist das normal?",
+  "k": [
+   "Ödeme",
+   "geschwollene Beine",
+   "Wassereinlagerungen",
+   "dicke Füße",
+   "geschwollene Füße",
+   "Hände geschwollen",
+   "Beine",
+   "Wasser in den Beinen",
+   "Fußschwellung"
+  ],
+  "a": "Etwas Schwellung kommt in der Schwangerschaft vor. Regelmäßige Bewegung, Beine hochlagern und Kompressionsstrümpfe helfen (gesundheit.gv.at). Treten Ödeme früh oder plötzlich auf, oder gleichzeitig mit hohem Blutdruck, ist das ein Grund zur Abklärung. Plötzliche Schwellung von Gesicht, Händen oder Füßen, mit Kopfschmerz oder Sehstörung: sofort zur Ärztin oder Klinik (Präeklampsie).",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+    "u": "https://gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft"
+   },
+   {
+    "t": "NHS: Pregnancy symptoms you need to get help for",
+    "u": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/"
+   },
+   {
+    "t": "gesundheit.gv.at: Krankheiten in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/krankheiten-schwangerschaft.html"
+   }
+  ]
+ },
+ {
+  "id": "kurzatmigkeit",
+  "kat": "Beschwerden",
+  "f": "Ich bekomme schlecht Luft, ist das normal?",
+  "k": [
+   "Kurzatmigkeit",
+   "Atemnot",
+   "Luftnot",
+   "außer Atem",
+   "Atmen",
+   "keine Luft",
+   "Kurzatmig",
+   "schwer atmen",
+   "Atemprobleme"
+  ],
+  "a": "Leichte Kurzatmigkeit ist häufig, besonders gegen Ende, weil die Gebärmutter die Lunge einengt (gesundheit.gv.at). Plötzliche Atemnot, Atemnot im Liegen, Brustschmerz oder Schwindel lass dagegen sofort prüfen (NHS), bei starken Beschwerden Rettung 144.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+    "u": "https://gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft"
+   },
+   {
+    "t": "NHS: Pregnancy symptoms you need to get help for",
+    "u": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/"
+   }
+  ]
+ },
+ {
+  "id": "kreislauf-schwindel",
+  "kat": "Beschwerden",
+  "f": "Mir wird oft schwindelig, was kann ich tun?",
+  "k": [
+   "Schwindel",
+   "Kreislauf",
+   "schwindlig",
+   "Ohnmacht",
+   "Kollaps",
+   "niedriger Blutdruck",
+   "schwarz vor Augen",
+   "Blutdruck"
+  ],
+  "a": "Setz oder leg dich hin, lagere die Beine hoch, trink genug und hab einen Snack dabei (gesundheit.gv.at). Längeres Liegen auf dem Rücken meidest du in der späteren Schwangerschaft (NHS). Hält der Schwindel in der zweiten Hälfte an, geh zur Ärztin.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+    "u": "https://gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft"
+   },
+   {
+    "t": "NHS: Exercise in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/exercise/"
+   }
+  ]
+ },
+ {
+  "id": "harndrang-blase",
+  "kat": "Beschwerden",
+  "f": "Ich muss ständig aufs Klo und habe Brennen, was heißt das?",
+  "k": [
+   "Harndrang",
+   "Blasenentzündung",
+   "Blase",
+   "Brennen",
+   "Harnwegsinfekt",
+   "pinkeln",
+   "Klo",
+   "Urin",
+   "Inkontinenz",
+   "Wasser lassen",
+   "nachts Klo"
+  ],
+  "a": "Häufiges Wasserlassen ist normal, Beckenbodentraining kann helfen (gesundheit.gv.at). Harnwegsinfekte kommen in der Schwangerschaft häufiger vor (familienplanung.de), bei Brennen oder Schmerzen beim Wasserlassen geh bitte zur Ärztin.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+    "u": "https://gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Wie sich der Körper verändert",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/beschwerden-in-der-schwangerschaft-wie-sich-der-koerper-veraendert/"
+   }
+  ]
+ },
+ {
+  "id": "schmierblutung",
+  "kat": "Beschwerden",
+  "f": "Ich habe leichte Schmierblutungen in der Frühschwangerschaft, was tun?",
+  "k": [
+   "Schmierblutung",
+   "Blutung",
+   "Blut",
+   "Zwischenblutung",
+   "braune Blutung",
+   "Blutung Frühschwangerschaft",
+   "Einnistungsblutung",
+   "Spotting",
+   "Blutungen",
+   "Schmierblutungen"
+  ],
+  "a": "Blutungen kommen im ersten Drittel bei etwa 25 % der Schwangeren vor und sind oft harmlos, zum Beispiel Einnistung oder kleine Verletzungen am Muttermund. Sie können aber auch auf eine drohende Fehlgeburt oder Eileiterschwangerschaft hinweisen. Lass jede Blutung, auch Schmierblutung, ärztlich abklären. Sofort in die Klinik bei Blutung wie eine Periode oder stärker, starken Schmerzen, Kreislaufproblemen oder Fruchtwasserabgang.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Blutungen in der Schwangerschaft",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/schwangerschaftsbeschwerden/blutungen-und-zwischenblutungen/"
+   }
+  ]
+ },
+ {
+  "id": "fehlgeburt-risiko",
+  "kat": "Beschwerden",
+  "f": "Wie hoch ist das Risiko einer Fehlgeburt und wann sinkt es?",
+  "k": [
+   "Fehlgeburt",
+   "Abgang",
+   "Fehlgeburtsrisiko",
+   "Risiko",
+   "Abort",
+   "erste 12 Wochen",
+   "drittes Monat",
+   "Sicherheit"
+  ],
+  "a": "Das Risiko für eine Fehlgeburt ist bis zum Ende des dritten Schwangerschaftsmonats erhöht (familienplanung.de, NHS: Reisen). Genaue Prozentzahlen sind in den geprüften Quellen nicht sicher belegt. Bei Blutung oder starken Schmerzen melde dich sofort bei Ärztin oder Klinik.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Blutungen in der Schwangerschaft",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/schwangerschaftsbeschwerden/blutungen-und-zwischenblutungen/"
+   },
+   {
+    "t": "NHS: Travelling in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/travelling/"
+   }
+  ]
+ },
+ {
+  "id": "kopfschmerzen",
+  "kat": "Beschwerden",
+  "f": "Was tun bei Kopfschmerzen in der Schwangerschaft?",
+  "k": [
+   "Kopfschmerzen",
+   "Kopfweh",
+   "Migräne",
+   "Schmerzen Kopf",
+   "Spannungskopfschmerz",
+   "Kopfschmerz Tablette",
+   "Kopfdruck",
+   "Kopfschmerz Schwangerschaft",
+   "Paracetamol Kopfweh"
+  ],
+  "a": "Paracetamol gilt laut NHS meist als erste Wahl bei Schmerzen, trotzdem nimm Tabletten nur nach Rücksprache. Starke Kopfschmerzen, die nicht auf einfache Schmerzmittel ansprechen, vor allem mit Flimmern vor den Augen oder Schwellungen, können auf Präeklampsie hinweisen und müssen sofort abgeklärt werden.",
+  "q": [
+   {
+    "t": "NHS: Pregnancy symptoms you need to get help for",
+    "u": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/"
+   },
+   {
+    "t": "NHS: Medicines in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/medicines/"
+   },
+   {
+    "t": "NHS: Pre-eclampsia symptoms",
+    "u": "https://www.nhs.uk/conditions/pre-eclampsia/symptoms/"
+   }
+  ]
+ },
+ {
+  "id": "krampfadern",
+  "kat": "Beschwerden",
+  "f": "Was hilft gegen Krampfadern und Hämorrhoiden?",
+  "k": [
+   "Krampfadern",
+   "Hämorrhoiden",
+   "Venen",
+   "Stützstrümpfe",
+   "Kompressionsstrümpfe",
+   "Besenreiser",
+   "schwere Beine",
+   "Thrombose",
+   "Beinvenen"
+  ],
+  "a": "Stützstrümpfe, Bewegung und Beine hochlagern helfen, langes Stehen und Sitzen solltest du vermeiden. Bei Hämorrhoiden helfen kühle Sitzbäder und ballaststoffreiche Kost gegen Verstopfung (gesundheit.gv.at). Eine plötzliche Schwellung am Bein lass sofort abklären (NHS, Thrombose).",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Beschwerden in der Schwangerschaft",
+    "u": "https://gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/beschwerden-schwangerschaft"
+   },
+   {
+    "t": "NHS: Pregnancy symptoms you need to get help for",
+    "u": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/"
+   }
+  ]
+ },
+ {
+  "id": "ogtt",
+  "kat": "Beschwerden",
+  "f": "Wann ist der Zuckertest (oGTT) und wie läuft er ab?",
+  "k": [
+   "oGTT",
+   "Zuckertest",
+   "Zuckerbelastungstest",
+   "Zuckerlösung",
+   "Glukosetest",
+   "Zucker trinken",
+   "Blutzucker",
+   "Zuckerwert",
+   "Test 24. Woche",
+   "Diabetestest"
+  ],
+  "a": "Der Zuckerbelastungstest ist im Eltern-Kind-Pass meist zwischen der 25. und 28. Woche vorgesehen (gesundheit.gv.at, in manchen Quellen 24. bis 28.). Du kommst nüchtern, trinkst eine Zuckerlösung und es wird nach 1 und 2 Stunden Blut abgenommen. Bei erhöhtem Risiko oder Symptomen kann früher getestet werden.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Schwangerschaftsdiabetes",
+    "u": "https://www.gesundheit.gv.at/krankheiten/stoffwechsel/diabetes/schwangerschaftsdiabetes.html"
+   }
+  ]
+ },
+ {
+  "id": "schwangerschaftsdiabetes",
+  "kat": "Beschwerden",
+  "f": "Was passiert bei Schwangerschaftsdiabetes, und ist das gefährlich?",
+  "k": [
+   "Schwangerschaftsdiabetes",
+   "Gestationsdiabetes",
+   "Diabetes",
+   "Zucker",
+   "Blutzucker",
+   "erhöhte Werte",
+   "Insulin",
+   "Zuckerkrank",
+   "Diät",
+   "Blutzucker messen"
+  ],
+  "a": "Schwangerschaftsdiabetes ist behandelbar, meist reichen Ernährungsumstellung ohne strenge Diät und Bewegung, manchmal Insulin. Unbehandelt kann das Kind zu stark wachsen und es sind mehr Geburtskomplikationen möglich (gesundheit.gv.at). Nach der Geburt sollte der Test nach 6 bis 12 Wochen wiederholt werden. Deine Ärztin begleitet dich.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Schwangerschaftsdiabetes",
+    "u": "https://www.gesundheit.gv.at/krankheiten/stoffwechsel/diabetes/schwangerschaftsdiabetes.html"
+   },
+   {
+    "t": "gesundheit.gv.at: Krankheiten in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/krankheiten-schwangerschaft.html"
+   }
+  ]
+ },
+ {
+  "id": "kindsbewegungen",
+  "kat": "Warnzeichen",
+  "f": "Wann spüre ich die ersten Kindsbewegungen?",
+  "k": [
+   "Kindsbewegungen",
+   "Bewegungen",
+   "Baby spüren",
+   "erste Tritte",
+   "Schmetterlinge",
+   "Kindsbewegung spüren",
+   "Tritte",
+   "Baby strampelt",
+   "ab wann Baby spüren"
+  ],
+  "a": "Meist spürst du die ersten Bewegungen zwischen der 16. und 20. Woche, manchmal auch später (NHS). Die Bewegungen sollten bis zur Geburt weitergehen. Eine feste Zahl gibt es nicht, wichtig ist dein gewohntes Muster.",
+  "q": [
+   {
+    "t": "NHS: Reducing the risk of stillbirth",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/reducing-the-risk-of-stillbirth/"
+   },
+   {
+    "t": "NHS: Pregnancy symptoms you need to get help for",
+    "u": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/"
+   }
+  ]
+ },
+ {
+  "id": "weniger-bewegungen",
+  "kat": "Warnzeichen",
+  "f": "Mein Baby bewegt sich weniger als sonst, was soll ich tun?",
+  "k": [
+   "weniger Bewegungen",
+   "Baby bewegt sich nicht",
+   "keine Kindsbewegungen",
+   "Kindsbewegungen weniger",
+   "Baby still",
+   "Bewegungen nachgelassen",
+   "Kicks zählen",
+   "Kindsbewegungen zählen"
+  ],
+  "a": "Bei weniger oder veränderten Bewegungen ruf sofort deine Hebamme oder Geburtsstation an und warte nicht ab (NHS). Es gibt keine feste Zahl, entscheidend ist die Veränderung im gewohnten Muster (ACOG). Fahr im Zweifel gleich in die Klinik, im Notfall Rettung 144.",
+  "q": [
+   {
+    "t": "NHS: Reducing the risk of stillbirth",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/reducing-the-risk-of-stillbirth/"
+   },
+   {
+    "t": "ACOG: How to tell when labor begins",
+    "u": "https://www.acog.org/womens-health/faqs/how-to-tell-when-labor-begins"
+   },
+   {
+    "t": "NHS: Pregnancy symptoms you need to get help for",
+    "u": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/"
+   }
+  ]
+ },
+ {
+  "id": "praeeklampsie",
+  "kat": "Warnzeichen",
+  "f": "Woran erkenne ich eine Präeklampsie?",
+  "k": [
+   "Präeklampsie",
+   "Schwangerschaftsvergiftung",
+   "Eklampsie",
+   "HELLP",
+   "Bluthochdruck",
+   "Eiweiß im Urin",
+   "Sehstörungen",
+   "Kopfschmerzen",
+   "Flimmern",
+   "Oberbauchschmerz"
+  ],
+  "a": "Präeklampsie zeigt sich durch hohen Blutdruck und Eiweiß im Urin, meist in der zweiten Hälfte, daher werden Blutdruck und Urin bei den Kontrollen geprüft. Warnzeichen: starke Kopfschmerzen, Flimmern oder verschwommenes Sehen, Schmerzen im Oberbauch, plötzliche Schwellungen. Bei einem dieser Zeichen melde dich sofort bei Klinik oder Ärztin, es kann sich innerhalb von Stunden verschlechtern.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Krankheiten in der Schwangerschaft",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/beschwerden/krankheiten-schwangerschaft.html"
+   },
+   {
+    "t": "NHS: Pre-eclampsia symptoms",
+    "u": "https://www.nhs.uk/conditions/pre-eclampsia/symptoms/"
+   },
+   {
+    "t": "NHS: Pregnancy symptoms you need to get help for",
+    "u": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/"
+   }
+  ]
+ },
+ {
+  "id": "blasensprung",
+  "kat": "Warnzeichen",
+  "f": "Wie erkenne ich einen Blasensprung und was tue ich dann?",
+  "k": [
+   "Blasensprung",
+   "Fruchtwasser",
+   "Fruchtblase",
+   "Wasser abgegangen",
+   "Fruchtwasserabgang",
+   "Flüssigkeit",
+   "Fruchtblase geplatzt",
+   "nass",
+   "Wasser geht ab"
+  ],
+  "a": "Beim Blasensprung platzt die Fruchtblase und Fruchtwasser fließt aus der Scheide, meist in der Eröffnungsphase, es kann aber auch früher passieren (gesundheit.gv.at). Ruf deine Hebamme oder die Geburtsklinik an und fahr ins Spital, besonders wenn keine Wehen da sind oder es vor der 37. Woche passiert (ACOG). Notfall: Rettung 144, Gesundheitsberatung 1450.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ablauf der Geburt",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/ablauf.html"
+   },
+   {
+    "t": "gesundheit.gv.at: Wehen",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsvorbereitung/wehen.html"
+   },
+   {
+    "t": "ACOG: How to tell when labor begins",
+    "u": "https://www.acog.org/womens-health/faqs/how-to-tell-when-labor-begins"
+   }
+  ]
+ },
+ {
+  "id": "blutung-spaeter",
+  "kat": "Warnzeichen",
+  "f": "Ich blute in der zweiten Schwangerschaftshälfte, was tun?",
+  "k": [
+   "Blutung",
+   "Blut",
+   "Plazenta",
+   "Placenta praevia",
+   "Plazentalösung",
+   "Blutung spät",
+   "Blutung Schwangerschaft",
+   "Blut Slip"
+  ],
+  "a": "Blutungen im zweiten und dritten Drittel sind fast immer ernst, häufig stecken Plazentaprobleme dahinter (familienplanung.de). Fahr bei einer Blutung wie eine Periode oder stärker, bei Bauchschmerzen, Kreislaufproblemen oder Fruchtwasserabgang sofort in die Geburtsklinik. Rettung 144.",
+  "q": [
+   {
+    "t": "familienplanung.de (BZgA): Blutungen in der Schwangerschaft",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/schwangerschaftsbeschwerden/blutungen-und-zwischenblutungen/"
+   },
+   {
+    "t": "NHS: Pregnancy symptoms you need to get help for",
+    "u": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/"
+   }
+  ]
+ },
+ {
+  "id": "wann-arzt-sofort",
+  "kat": "Warnzeichen",
+  "f": "Bei welchen Beschwerden muss ich sofort in die Klinik oder zur Ärztin?",
+  "k": [
+   "Notfall",
+   "Warnzeichen",
+   "wann Arzt",
+   "Klinik",
+   "Krankenhaus",
+   "Spital",
+   "144",
+   "Rettung",
+   "Gefahr",
+   "Alarmzeichen",
+   "wann ins Spital"
+  ],
+  "a": "Sofort abklären lassen: Blutung, Fruchtwasserabgang, weniger Kindsbewegungen, starke Kopfschmerzen, Sehstörungen, plötzliche Schwellungen, Atemnot, Brustschmerz, starke Schmerzen, Fieber ab 38 °C und starker Juckreiz (NHS). Im Notfall Rettung 144, bei Unsicherheit Gesundheitsberatung 1450. Lieber einmal zu früh anrufen als zu spät.",
+  "q": [
+   {
+    "t": "NHS: Pregnancy symptoms you need to get help for",
+    "u": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/"
+   },
+   {
+    "t": "gesundheit.gv.at: Ablauf der Geburt",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/ablauf.html"
+   }
+  ]
+ },
+ {
+  "id": "juckreiz",
+  "kat": "Warnzeichen",
+  "f": "Ich habe starken Juckreiz, ist das normal?",
+  "k": [
+   "Juckreiz",
+   "jucken",
+   "Hände Füße jucken",
+   "Cholestase",
+   "ICP",
+   "Haut juckt",
+   "Leber",
+   "Gallenstau",
+   "Juckreiz nachts"
+  ],
+  "a": "Starker Juckreiz kann auf eine Lebererkrankung in der Schwangerschaft (ICP) hinweisen und braucht Abklärung und Behandlung (NHS). Melde dich zeitnah bei Hebamme oder Ärztin und warte nicht ab.",
+  "q": [
+   {
+    "t": "NHS: Pregnancy symptoms you need to get help for",
+    "u": "https://www.nhs.uk/pregnancy/common-symptoms/pregnancy-symptoms-you-need-to-get-help-for/"
+   },
+   {
+    "t": "NHS: Reducing the risk of stillbirth",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/reducing-the-risk-of-stillbirth/"
+   }
+  ]
+ },
+ {
+  "id": "fruehgeburt-zeichen",
+  "kat": "Warnzeichen",
+  "f": "Woran erkenne ich eine drohende Frühgeburt?",
+  "k": [
+   "Frühgeburt",
+   "vorzeitige Wehen",
+   "Wehen zu früh",
+   "Muttermund",
+   "Druck nach unten",
+   "Frühgeburtsrisiko",
+   "Kontraktionen",
+   "Bauch hart",
+   "Zervix"
+  ],
+  "a": "Hauptzeichen einer drohenden Frühgeburt sind vorzeitige Wehen und ein vorzeitiger Blasensprung (gesundheit.gv.at). Warte nicht ab, sondern ruf sofort deine Ärztin an oder fahr in die Geburtsklinik (ACOG). Rettung 144.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Frühgeburt",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/fruehgeburt.html"
+   },
+   {
+    "t": "ACOG: Preterm labor and birth",
+    "u": "https://www.acog.org/womens-health/faqs/preterm-labor-and-birth"
+   }
+  ]
+ },
+ {
+  "id": "uebungswehen",
+  "kat": "Geburt",
+  "f": "Was sind Übungswehen und Senkwehen?",
+  "k": [
+   "Übungswehen",
+   "Senkwehen",
+   "Vorwehen",
+   "Braxton Hicks",
+   "Bauch hart",
+   "harter Bauch",
+   "Vorwehen Schwangerschaft",
+   "Schwangerschaftswehen",
+   "Kontraktionen"
+  ],
+  "a": "Übungswehen kommen ab etwa der 20. Woche: Der Bauch wird hart, meist schmerzfrei, einzeln und unregelmäßig, oft lassen sie nach einem warmen Bad nach. Vor- und Senkwehen in den letzten Wochen machen den Muttermund weicher und das Baby rutscht tiefer, sie sind unregelmäßig und klingen wieder ab (gesundheit.gv.at). Werden sie regelmäßig oder stärker, kann die Geburt beginnen.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Wehen",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsvorbereitung/wehen.html"
+   }
+  ]
+ },
+ {
+  "id": "echte-wehen",
+  "kat": "Geburt",
+  "f": "Wie erkenne ich echte Geburtswehen? Wie funktioniert die 5-1-1-Regel?",
+  "k": [
+   "Wehen",
+   "echte Wehen",
+   "Wehenabstand",
+   "5-1-1",
+   "Geburt beginnt",
+   "Wehen erkennen",
+   "Wehenrhythmus",
+   "Abstand",
+   "Wehe",
+   "Wehen Abstände",
+   "Geburtswehen"
+  ],
+  "a": "Echte Wehen werden regelmäßig, länger und stärker und lassen sich durch ein warmes Bad nicht lindern, der Schmerz zieht oft in den unteren Rücken. Laut gesundheit.gv.at beginnt die Geburt, wenn über eine Stunde regelmäßige, geburtswirksame Wehen auftreten, Eröffnungswehen dauern 30 bis 60 Sekunden alle 5 bis 10 Minuten. Eine feste 5-1-1-Regel nennt die österreichische Quelle nicht. Wann du losfährst, besprich vorher mit deiner Hebamme oder Klinik.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Wehen",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsvorbereitung/wehen.html"
+   },
+   {
+    "t": "ACOG: How to tell when labor begins",
+    "u": "https://www.acog.org/womens-health/faqs/how-to-tell-when-labor-begins"
+   }
+  ]
+ },
+ {
+  "id": "wann-klinik-geburt",
+  "kat": "Geburt",
+  "f": "Wann soll ich zur Geburt ins Spital fahren?",
+  "k": [
+   "Spital",
+   "Klinik",
+   "Krankenhaus",
+   "Geburt",
+   "wann fahren",
+   "Kreißsaal",
+   "wann ins Krankenhaus",
+   "losfahren",
+   "Geburtsklinik",
+   "Wehen Klinik"
+  ],
+  "a": "Ruf an oder fahr los bei regelmäßigen Wehen über etwa eine Stunde, bei Blasensprung, Blutung oder wenn die Kindsbewegungen nachlassen (gesundheit.gv.at, ACOG, NHS). Feste Abstände gibt die österreichische Quelle nicht vor, deine Klinik oder Hebamme nennt dir ihre Regel. Rettung 144, Gesundheitsberatung 1450.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ablauf der Geburt",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/ablauf.html"
+   },
+   {
+    "t": "ACOG: How to tell when labor begins",
+    "u": "https://www.acog.org/womens-health/faqs/how-to-tell-when-labor-begins"
+   },
+   {
+    "t": "NHS: Reducing the risk of stillbirth",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/reducing-the-risk-of-stillbirth/"
+   }
+  ]
+ },
+ {
+  "id": "schleimpfropf",
+  "kat": "Geburt",
+  "f": "Was ist der Schleimpfropf, und wann geht er ab?",
+  "k": [
+   "Schleimpfropf",
+   "Schleimpropf",
+   "Zeichnungsblutung",
+   "Schleim",
+   "Abgang",
+   "Pfropf",
+   "Zeichnen",
+   "Schleimabgang",
+   "Blut Schleim"
+  ],
+  "a": "Der Schleimpfropf kann gegen Ende der Schwangerschaft abgehen, manchmal mit leichter Blutung (gesundheit.gv.at). Beginnen regelmäßige Wehen, geht Fruchtwasser ab oder blutest du stärker, melde dich bei Hebamme oder Klinik.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Ablauf der Geburt",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/ablauf.html"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Blutungen in der Schwangerschaft",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/schwangerschaftsbeschwerden/blutungen-und-zwischenblutungen/"
+   }
+  ]
+ },
+ {
+  "id": "depression",
+  "kat": "Psyche",
+  "f": "Ich bin in der Schwangerschaft oft traurig und niedergeschlagen, ist das normal?",
+  "k": [
+   "Depression",
+   "traurig",
+   "niedergeschlagen",
+   "Stimmungsschwankungen",
+   "weinen",
+   "Angst",
+   "Antriebslos",
+   "Schwangerschaftsdepression",
+   "Hormone",
+   "depressiv",
+   "psychisch",
+   "Psyche",
+   "seelisch",
+   "schlecht drauf",
+   "Panik"
+  ],
+  "a": "Stimmungsschwankungen sind häufig, rund 15 % der Frauen entwickeln aber eine Depression (familienplanung.de). Anzeichen sind anhaltend gedrückte Stimmung, Weinen, Interessenverlust, Schuldgefühle oder die Sorge, das Baby nicht versorgen zu können (NHS). Halten sie länger an, sprich mit Hebamme oder Ärztin. Das ist behandelbar und kein Versagen.",
+  "q": [
+   {
+    "t": "NHS: Depression in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/depression/"
+   },
+   {
+    "t": "familienplanung.de (BZgA): Wie sich der Körper verändert",
+    "u": "https://www.familienplanung.de/schwangerschaft/beschwerden-und-krankheiten/beschwerden-in-der-schwangerschaft-wie-sich-der-koerper-veraendert/"
+   }
+  ]
+ },
+ {
+  "id": "antidepressiva",
+  "kat": "Psyche",
+  "f": "Muss ich Antidepressiva in der Schwangerschaft absetzen?",
+  "k": [
+   "Antidepressiva",
+   "Psychopharmaka",
+   "Tabletten absetzen",
+   "Depression Medikamente",
+   "SSRI",
+   "Angststörung Medikament",
+   "Tabletten Psyche",
+   "Antidepressivum absetzen",
+   "Seroquel",
+   "Psychiater"
+  ],
+  "a": "Setz Antidepressiva nicht auf eigene Faust ab. Schwangere sollen Arzneimittel nur nach ärztlicher Rücksprache absetzen oder wechseln (Gesund ins Leben, NHS). Es gibt Präparate mit geringerem Risiko, die deine Ärztin bevorzugt auswählt (NHS). Ein Plan mit Frauenärztin oder Psychiaterin ist am sichersten.",
+  "q": [
+   {
+    "t": "Netzwerk Gesund ins Leben: Arzneimittel in der Schwangerschaft",
+    "u": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/alkohol-rauchen-koffein-medikamente/arzneimittel-in-der-schwangerschaft/"
+   },
+   {
+    "t": "NHS: Depression in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/depression/"
+   },
+   {
+    "t": "NHS: Medicines in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/medicines/"
+   }
+  ]
+ },
+ {
+  "id": "psych-notfall",
+  "kat": "Psyche",
+  "f": "Ich habe Gedanken, mir oder dem Baby zu schaden, was soll ich tun?",
+  "k": [
+   "Suizid",
+   "Selbstmord",
+   "Gedanken",
+   "schaden",
+   "Notfall psychisch",
+   "Halluzinationen",
+   "Wahnvorstellungen",
+   "Krise",
+   "nicht mehr leben",
+   "Panik"
+  ],
+  "a": "Das ist ein Notfall. Ruf sofort die Rettung 144 oder geh in die nächste Notaufnahme, auch bei Halluzinationen oder Wahnvorstellungen (NHS, gesundheit.gv.at). Sprich bitte heute noch mit einer Vertrauensperson und deiner Ärztin. Du bist damit nicht allein, es gibt Hilfe.",
+  "q": [
+   {
+    "t": "NHS: Depression in pregnancy",
+    "u": "https://www.nhs.uk/pregnancy/keeping-well/depression/"
+   },
+   {
+    "t": "gesundheit.gv.at: Ablauf der Geburt",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/ablauf.html"
+   }
+  ]
+ }
+]

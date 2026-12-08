@@ -27,3 +27,9 @@ Updates: bei Dateiänderungen `CACHE` in `sw.js` hochzählen.
 ## Grenzen
 
 Kein Medizinprodukt. Größen sind Durchschnittswerte. Eltern-Kind-Pass-Fenster nach dem Programm ab 1.10.2026 (oesterreich.gv.at, gesundheit.gv.at); die genauen Termine legt die Ärztin fest. Fotos werden nicht mit der PIN verschlüsselt.
+
+## Fragebot „Frag nach“
+- Offline, ohne Server: `bot.js` durchsucht `wissen.js` (160 geprüfte Antworten mit Quellen, Stand Dezember 2026).
+- Wissen ändern: `wissen/medizin.json` oder `wissen/oesterreich.json` bearbeiten, dann `node wissen/bauen.js` (prüft Quellen, Kategorien, Dubletten) und `node test/bot.test.js`.
+- Bei Notfall-Wörtern (Blutung, Fruchtwasser, weniger Bewegungen …) zeigt der Bot immer zuerst den Hinweis Kreißsaal/144.
+- Beträge und Fristen jährlich prüfen (KBG, Familienbeihilfe, Familienzeitbonus), Quelle oesterreich.gv.at.

@@ -1,0 +1,2202 @@
+[
+ {
+  "id": "ekp-was",
+  "kat": "Eltern-Kind-Pass",
+  "f": "Was ist der Eltern-Kind-Pass?",
+  "k": [
+   "Eltern-Kind-Pass",
+   "EKP",
+   "Mutter-Kind-Pass",
+   "MuKiPass",
+   "Mutterkindpass",
+   "Eltern Kind Pass",
+   "Untersuchungen",
+   "gelbes Heft",
+   "Vorsorge",
+   "Schwangerschaftsuntersuchungen",
+   "Kinderuntersuchungen",
+   "was ist EKP"
+  ],
+  "a": "Der Eltern-Kind-Pass (früher Mutter-Kind-Pass) ist das Untersuchungsprogramm für Schwangerschaft und die ersten Lebensjahre. Er enthält die Untersuchungen für dich in der Schwangerschaft und für dein Kind bis ca. zum 5. Lebensjahr. Die Untersuchungen sind kostenlos, die Ergebnisse trägt das Fachpersonal in den Pass ein.",
+  "q": [
+   {
+    "t": "Sozialministerium: Eltern-Kind-Pass",
+    "u": "https://www.sozialministerium.gv.at/ekp"
+   },
+   {
+    "t": "gesundheit.gv.at: Neues Untersuchungsprogramm ab 1.10.2026",
+    "u": "https://www.gesundheit.gv.at/news/aktuelles/aktuell-2026/eltern-kind-pass-neue-untersuchungen.html"
+   }
+  ]
+ },
+ {
+  "id": "ekp-neu-2026",
+  "kat": "Eltern-Kind-Pass",
+  "f": "Was ändert sich im Eltern-Kind-Pass ab 1. Oktober 2026?",
+  "k": [
+   "neu ab Oktober 2026",
+   "1.10.2026",
+   "Änderung Eltern-Kind-Pass",
+   "neues Programm",
+   "EKP neu",
+   "Zusatzheft",
+   "Ergänzungsheft",
+   "neue Untersuchungen",
+   "Gesundheitsgespräch",
+   "zweite Hebammenberatung",
+   "zusätzlicher Ultraschall",
+   "Mutter-Kind-Pass Reform"
+  ],
+  "a": "Seit 1.10.2026 gilt ein erweitertes Programm in ganz Österreich, auch für schon ausgestellte Papierpässe. Neu sind ein Gesundheitsgespräch, eine allgemein- und familienmedizinische Untersuchung (SSW 14 bis 20), eine zweite Hebammenberatung (SSW 24 bis 34), ein zusätzlicher Ultraschall (SSW 35 bis 38) und die Elternberatung. Dein Arzt oder deine Hebamme gibt dir dazu ein Zusatzheft.",
+  "q": [
+   {
+    "t": "Sozialministerium: Eltern-Kind-Pass",
+    "u": "https://www.sozialministerium.gv.at/ekp"
+   },
+   {
+    "t": "gesundheit.gv.at: Neues Untersuchungsprogramm ab 1.10.2026",
+    "u": "https://www.gesundheit.gv.at/news/aktuelles/aktuell-2026/eltern-kind-pass-neue-untersuchungen.html"
+   }
+  ]
+ },
+ {
+  "id": "ekp-schwangerschaft",
+  "kat": "Eltern-Kind-Pass",
+  "f": "Welche Untersuchungen gibt es in der Schwangerschaft und wann?",
+  "k": [
+   "Schwangerenuntersuchung",
+   "Untersuchungen Schwangerschaft",
+   "Zeitplan Eltern-Kind-Pass",
+   "SSW Untersuchung",
+   "Termine Frauenarzt",
+   "Mutter-Kind-Pass Termine",
+   "erste Untersuchung",
+   "Blutabnahme",
+   "Vorsorge Schwangerschaft",
+   "Schwangerenuntersuchung 1",
+   "wann zum Frauenarzt"
+  ],
+  "a": "Es gibt fünf Schwangerenuntersuchungen: Nr. 1 bis SSW 16 (mit Labor), Nr. 2 in SSW 18 bis 22, Nr. 3 in SSW 24 bis 28 (mit Labor), Nr. 4 in SSW 30 bis 34 und Nr. 5 in SSW 35 bis 38. Dazu kommt seit 1.10.2026 die allgemein- und familienmedizinische Untersuchung in SSW 14 bis 20. Deine Ärztin vergibt die Termine.",
+  "q": [
+   {
+    "t": "Sozialministerium: Eltern-Kind-Pass",
+    "u": "https://www.sozialministerium.gv.at/ekp"
+   }
+  ]
+ },
+ {
+  "id": "ekp-ultraschall",
+  "kat": "Eltern-Kind-Pass",
+  "f": "Wann sind die Ultraschalluntersuchungen?",
+  "k": [
+   "Ultraschall",
+   "Ultraschalltermine",
+   "Organscreening",
+   "Feinultraschall",
+   "Ultraschall 1",
+   "Ultraschall 2",
+   "Ultraschall 3",
+   "Ultraschall 4",
+   "Baby sehen",
+   "Sono",
+   "Zervixlänge",
+   "US Schwangerschaft"
+  ],
+  "a": "Im Eltern-Kind-Pass sind vier Ultraschalls vorgesehen: SSW 8 bis 16, SSW 18 bis 22, SSW 30 bis 34 und neu ab 1.10.2026 SSW 35 bis 38. Beim zweiten Ultraschall wird jetzt auch die Länge des Gebärmutterhalses (Zervix) per vaginalem Ultraschall dokumentiert. Die Termine macht dein Frauenarzt oder deine Frauenärztin aus.",
+  "q": [
+   {
+    "t": "Sozialministerium: Eltern-Kind-Pass",
+    "u": "https://www.sozialministerium.gv.at/ekp"
+   }
+  ]
+ },
+ {
+  "id": "ekp-hebammenberatung",
+  "kat": "Eltern-Kind-Pass",
+  "f": "Gibt es eine kostenlose Hebammenberatung im Eltern-Kind-Pass?",
+  "k": [
+   "Hebammenberatung",
+   "Hebammengespräch",
+   "Hebamme kostenlos",
+   "Beratung Hebamme",
+   "Hebamme Eltern-Kind-Pass",
+   "zweite Hebammenberatung",
+   "Hebammen-Beratung",
+   "Hebamme Termin",
+   "Beratungsgespräch Hebamme",
+   "Hebamme Schwangerschaft"
+  ],
+  "a": "Ja, die Hebammenberatung ist kostenlos. Die erste ist in SSW 14 bis 20, die zweite (neu seit 1.10.2026) in SSW 24 bis 34. Hebammen, die das anbieten, findest du auf hebammen.at.",
+  "q": [
+   {
+    "t": "Sozialministerium: Eltern-Kind-Pass",
+    "u": "https://www.sozialministerium.gv.at/ekp"
+   },
+   {
+    "t": "gesundheit.gv.at: Neues Untersuchungsprogramm ab 1.10.2026",
+    "u": "https://www.gesundheit.gv.at/news/aktuelles/aktuell-2026/eltern-kind-pass-neue-untersuchungen.html"
+   },
+   {
+    "t": "Österreichisches Hebammengremium",
+    "u": "https://www.hebammen.at"
+   }
+  ]
+ },
+ {
+  "id": "ekp-elternberatung",
+  "kat": "Eltern-Kind-Pass",
+  "f": "Was ist die Elternberatung und was kostet sie?",
+  "k": [
+   "Elternberatung",
+   "Familienberatung",
+   "Familienberatungsstelle",
+   "Beratung werdende Eltern",
+   "kostenlose Beratung Eltern",
+   "Elterngespräch",
+   "Beratung Karenz",
+   "Beratung Kinderbetreuungsgeld",
+   "Elternberatung Eltern-Kind-Pass",
+   "erstes Lebensjahr Beratung"
+  ],
+  "a": "Die Elternberatung ist seit 1.10.2026 fixer Teil des Eltern-Kind-Pass-Programms. Du kannst sie von der Schwangerschaft bis zum ersten Geburtstag deines Kindes in einer der rund 400 Familienberatungsstellen nutzen, laut gesundheit.gv.at kostenlos. Typische Themen sind Karenz, Kinderbetreuungsgeld und Fragen des Familienalltags.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Neues Untersuchungsprogramm ab 1.10.2026",
+    "u": "https://www.gesundheit.gv.at/news/aktuelles/aktuell-2026/eltern-kind-pass-neue-untersuchungen.html"
+   },
+   {
+    "t": "Bundeskanzleramt: Elternberatung ab 1.10.2026",
+    "u": "https://www.bundeskanzleramt.gv.at/bundeskanzleramt/nachrichten-der-bundesregierung/2026/08/familienministerin-bauer-elternberatung-wird-ab-1-oktober-fixer-bestandteil-des-untersuchungsprogramms-des-eltern-kind-passes.html"
+   }
+  ]
+ },
+ {
+  "id": "ekp-gesundheitsgespraech",
+  "kat": "Eltern-Kind-Pass",
+  "f": "Was ist das Gesundheitsgespräch im Eltern-Kind-Pass?",
+  "k": [
+   "Gesundheitsgespräch",
+   "psychische Gesundheit Schwangerschaft",
+   "Belastungen",
+   "Unterstützungsbedarf",
+   "Gespräch Arzt Schwangerschaft",
+   "14. bis 20. Woche",
+   "familienmedizinische Untersuchung",
+   "interne Untersuchung",
+   "Internist",
+   "Frühe Hilfen"
+  ],
+  "a": "Das Gesundheitsgespräch ist neu und findet zwischen SSW 14 und 20 statt. Es geht um deine Gesundheit, Belastungen und mögliche Unterstützung, auch bei psychischen Themen. Die frühere interne Untersuchung entfällt, an ihre Stelle tritt die allgemein- und familienmedizinische Untersuchung.",
+  "q": [
+   {
+    "t": "Sozialministerium: Eltern-Kind-Pass",
+    "u": "https://www.sozialministerium.gv.at/ekp"
+   },
+   {
+    "t": "gesundheit.gv.at: Neues Untersuchungsprogramm ab 1.10.2026",
+    "u": "https://www.gesundheit.gv.at/news/aktuelles/aktuell-2026/eltern-kind-pass-neue-untersuchungen.html"
+   }
+  ]
+ },
+ {
+  "id": "ekp-zuckertest",
+  "kat": "Eltern-Kind-Pass",
+  "f": "Wann ist der Zuckertest (oGTT) in der Schwangerschaft?",
+  "k": [
+   "Zuckertest",
+   "Zuckerbelastungstest",
+   "oGTT",
+   "Schwangerschaftsdiabetes",
+   "Gestationsdiabetes",
+   "Glukosetest",
+   "Zuckerwert",
+   "Diabetes Schwangerschaft",
+   "Blutzucker",
+   "24. Woche",
+   "Trinktest"
+  ],
+  "a": "Der Zuckerbelastungstest (oGTT) ist Teil der Laboruntersuchungen im Eltern-Kind-Pass, laut Programm bei erhöhtem Risiko schon bei der ersten Laborkontrolle. Sonst gehört er zur Schwangerenuntersuchung 3 (SSW 24 bis 28). Deine Ärztin sagt dir, ob und wann bei dir getestet wird.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Neues Untersuchungsprogramm ab 1.10.2026",
+    "u": "https://www.gesundheit.gv.at/news/aktuelles/aktuell-2026/eltern-kind-pass-neue-untersuchungen.html"
+   },
+   {
+    "t": "Sozialministerium: Eltern-Kind-Pass",
+    "u": "https://www.sozialministerium.gv.at/ekp"
+   }
+  ]
+ },
+ {
+  "id": "ekp-kbg-folgen",
+  "kat": "Eltern-Kind-Pass",
+  "f": "Was passiert mit dem Kinderbetreuungsgeld, wenn Untersuchungen fehlen?",
+  "k": [
+   "Untersuchungen fehlen",
+   "Kinderbetreuungsgeld Kürzung",
+   "KBG Kürzung",
+   "1300 Euro",
+   "1.300 Euro abgezogen",
+   "Eltern-Kind-Pass Nachweis",
+   "Mutter-Kind-Pass vergessen",
+   "Untersuchung versäumt",
+   "KBG Abzug",
+   "Nachweis Untersuchungen",
+   "Mutter-Kind-Pass Kinderbetreuungsgeld"
+  ],
+  "a": "Fehlt auch nur eine nachzuweisende Untersuchung oder kommt der Nachweis zu spät, werden grundsätzlich 1.300 Euro vom Kinderbetreuungsgeld abgezogen. Beziehen beide Elternteile KBG, wird der Abzug bei jedem von euch gemacht. Bei der Antragstellung müssen die fünf Schwangerenuntersuchungen und die erste Kindesuntersuchung nachgewiesen werden, die weiteren bis zum 15. Lebensmonat. Das ist der Stand von oesterreich.gv.at, Anfang 2026. Mit dem neuen Eltern-Kind-Pass ab 1.10.2026 können sich Details ändern, darum bei der Infoline Kinderbetreuungsgeld (0800 240 014) nachfragen.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: EKP-Untersuchungen und Kinderbetreuungsgeld",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/finanzielle-unterstuetzungen/3/2/Seite.080625.html"
+   },
+   {
+    "t": "Sozialministerium: Eltern-Kind-Pass",
+    "u": "https://www.sozialministerium.gv.at/ekp"
+   },
+   {
+    "t": "Bundeskanzleramt: Kinderbetreuungsgeld-Konto",
+    "u": "https://www.bundeskanzleramt.gv.at/agenda/familie/kinderbetreuungsgeld/basisinformationen-kinderbetreuungsgeld/kinderbetreuungsgeld-konto-pauschalsystem.html"
+   }
+  ]
+ },
+ {
+  "id": "ekp-kbg-welche",
+  "kat": "Eltern-Kind-Pass",
+  "f": "Welche Untersuchungen zählen fürs Kinderbetreuungsgeld, die neuen auch?",
+  "k": [
+   "welche Untersuchungen Kinderbetreuungsgeld",
+   "KBG relevante Untersuchungen",
+   "neue Untersuchungen KBG",
+   "Hebammenberatung KBG",
+   "Gesundheitsgespräch KBG",
+   "Pflichtuntersuchungen",
+   "fünf Untersuchungen",
+   "Kindesuntersuchung 5",
+   "14. Lebensmonat",
+   "Ultraschall KBG"
+  ],
+  "a": "Für das volle Kinderbetreuungsgeld zählen die Schwangerenuntersuchungen 1 bis 5 und die Kindesuntersuchungen 1 bis 5 (bis zum 14. Lebensmonat). Die neuen Angebote wie Gesundheitsgespräch, zusätzliche Hebammenberatung, Zusatz-Ultraschall und Elternberatung sind laut Sozialministerium nicht KBG-relevant. Der Nachweis läuft über die Stempel und Unterschriften im Pass.",
+  "q": [
+   {
+    "t": "Sozialministerium: Eltern-Kind-Pass",
+    "u": "https://www.sozialministerium.gv.at/ekp"
+   },
+   {
+    "t": "oesterreich.gv.at: EKP-Untersuchungen und Kinderbetreuungsgeld",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/finanzielle-unterstuetzungen/3/2/Seite.080625.html"
+   }
+  ]
+ },
+ {
+  "id": "ekp-kind",
+  "kat": "Eltern-Kind-Pass",
+  "f": "Welche Untersuchungen hat mein Baby im Eltern-Kind-Pass?",
+  "k": [
+   "Kindesuntersuchung",
+   "Baby Untersuchung",
+   "Kinderarzt Termine",
+   "U1",
+   "U2",
+   "U3",
+   "Hüftultraschall",
+   "Hörscreening",
+   "Untersuchung Neugeborene",
+   "Kinderuntersuchungen Zeitplan",
+   "Vorsorge Baby",
+   "Augenuntersuchung"
+  ],
+  "a": "Die erste Kindesuntersuchung und der Hüftultraschall sind in der 1. Lebenswoche, das Hörscreening in der 1. bis 4. Woche. Danach folgen Untersuchungen in der 4. bis 7. Woche (mit Hüftultraschall in Woche 6 bis 8), im 3. bis 5. Monat, 7. bis 9. Monat und 10. bis 14. Monat, später im 2., 3., 4. und 5. Lebensjahr. Die ersten fünf davon brauchst du fürs Kinderbetreuungsgeld.",
+  "q": [
+   {
+    "t": "Sozialministerium: Eltern-Kind-Pass",
+    "u": "https://www.sozialministerium.gv.at/ekp"
+   }
+  ]
+ },
+ {
+  "id": "ekp-papier-digital",
+  "kat": "Eltern-Kind-Pass",
+  "f": "Gilt mein Papier-Pass noch, und wann kommt der elektronische Eltern-Kind-Pass?",
+  "k": [
+   "Papierpass",
+   "elektronischer Eltern-Kind-Pass",
+   "e-EKP",
+   "digitaler Mutter-Kind-Pass",
+   "App Eltern-Kind-Pass",
+   "Zusatzheft",
+   "Ergänzungsheft",
+   "Oktober 2027",
+   "gelbes Heft",
+   "Pass verloren",
+   "digital",
+   "Smartphone"
+  ],
+  "a": "Ja, der Papier-Pass gilt weiter, auch das neue Programm läuft darüber. Du bekommst von deinem Fachpersonal ein Zusatzheft, nur noch nicht erfolgte Untersuchungen im jeweiligen Zeitraum richten sich nach dem neuen Programm. Der elektronische Eltern-Kind-Pass soll ab Oktober 2027 verpflichtend werden.",
+  "q": [
+   {
+    "t": "Sozialministerium: Eltern-Kind-Pass",
+    "u": "https://www.sozialministerium.gv.at/ekp"
+   },
+   {
+    "t": "gesundheit.gv.at: Neues Untersuchungsprogramm ab 1.10.2026",
+    "u": "https://www.gesundheit.gv.at/news/aktuelles/aktuell-2026/eltern-kind-pass-neue-untersuchungen.html"
+   }
+  ]
+ },
+ {
+  "id": "arbeit-melden-wann",
+  "kat": "Arbeit",
+  "f": "Wann sage ich es meinem Arbeitgeber, dass ich schwanger bin?",
+  "k": [
+   "Arbeitgeber informieren",
+   "Chef sagen",
+   "Schwangerschaft melden",
+   "wann melden",
+   "Schwangerschaft mitteilen",
+   "Dienstgeber informieren",
+   "Bekanntgabe Schwangerschaft",
+   "wann Chef informieren",
+   "Mitteilung Arbeitgeber",
+   "Schwangerschaft Arbeit sagen",
+   "Probezeit schwanger"
+  ],
+  "a": "Die AK Wien rät, es zu melden, sobald du von der Schwangerschaft weißt, denn ab dann gelten Mutterschutz und Kündigungsschutz. Wichtig sind der errechnete Geburtstermin und bei Bedarf eine ärztliche Bestätigung. In der Probezeit musst du nichts sagen, lass dich vorher bei der AK beraten (Mutterschutz-Hotline 01 501 65 1201).",
+  "q": [
+   {
+    "t": "Arbeiterkammer Wien: Bekanntgabe der Schwangerschaft",
+    "u": "https://wien.arbeiterkammer.at/beratung/berufundfamilie/mutterschutz/Bekanntgabe_der_Schwangerschaft.html"
+   },
+   {
+    "t": "RIS: Mutterschutzgesetz 1979",
+    "u": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008464"
+   }
+  ]
+ },
+ {
+  "id": "arbeit-melden-pflicht",
+  "kat": "Arbeit",
+  "f": "Muss ich dem Arbeitgeber die Schwangerschaft melden?",
+  "k": [
+   "Meldepflicht",
+   "Pflicht Schwangerschaft melden",
+   "muss ich melden",
+   "verschweigen",
+   "Schwangerschaft verheimlichen",
+   "Arbeitsinspektorat",
+   "vier Wochen vor Mutterschutz",
+   "Mitteilungspflicht",
+   "Dienstnehmerin Mitteilung",
+   "Kündigungsschutz Meldung"
+  ],
+  "a": "Das Gesetz sieht eine Mitteilung vor, sobald dir die Schwangerschaft bekannt ist, spätestens vier Wochen vor Beginn der Schutzfrist. Erst nach der Meldung gilt der besondere Kündigungsschutz. Dein Arbeitgeber muss danach das Arbeitsinspektorat schriftlich informieren.",
+  "q": [
+   {
+    "t": "RIS: Mutterschutzgesetz 1979",
+    "u": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008464"
+   },
+   {
+    "t": "Arbeiterkammer Wien: Bekanntgabe der Schwangerschaft",
+    "u": "https://wien.arbeiterkammer.at/beratung/berufundfamilie/mutterschutz/Bekanntgabe_der_Schwangerschaft.html"
+   }
+  ]
+ },
+ {
+  "id": "mutterschutz-beginn",
+  "kat": "Arbeit",
+  "f": "Wann beginnt der Mutterschutz?",
+  "k": [
+   "Mutterschutz Beginn",
+   "Schutzfrist",
+   "8 Wochen vor Geburt",
+   "wann Mutterschutz",
+   "letzter Arbeitstag",
+   "Mutterschutz Start",
+   "Beschäftigungsverbot Schwangerschaft",
+   "errechneter Termin Mutterschutz",
+   "Mutterschutz berechnen",
+   "Mutterschutz Termin"
+  ],
+  "a": "Der Mutterschutz beginnt acht Wochen vor dem voraussichtlichen Geburtstermin laut ärztlicher Bestätigung. In dieser Zeit darfst du nicht arbeiten und bekommst Wochengeld statt Gehalt. Der Termin bleibt maßgeblich, auch wenn das Baby früher oder später kommt.",
+  "q": [
+   {
+    "t": "RIS: Mutterschutzgesetz 1979",
+    "u": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008464"
+   },
+   {
+    "t": "oesterreich.gv.at: Wochengeld",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/5/1/wochengeld"
+   }
+  ]
+ },
+ {
+  "id": "mutterschutz-dauer-nach",
+  "kat": "Arbeit",
+  "f": "Wie lange dauert der Mutterschutz nach der Geburt?",
+  "k": [
+   "Mutterschutz nach Geburt",
+   "8 Wochen nach Geburt",
+   "12 Wochen Kaiserschnitt",
+   "Frühgeburt Mutterschutz",
+   "Mehrlingsgeburt",
+   "Schutzfrist nach Entbindung",
+   "Mutterschutz verlängert",
+   "16 Wochen",
+   "Mutterschutz Dauer",
+   "Kaiserschnitt Mutterschutz",
+   "Zwillinge Mutterschutz"
+  ],
+  "a": "Nach der Geburt dauert der Mutterschutz acht Wochen. Nach Frühgeburt (vor Ende der 37. SSW), Mehrlings- oder Kaiserschnittgeburt sind es mindestens zwölf Wochen. Verkürzt sich die Zeit vor der Geburt, wird die Zeit danach verlängert, insgesamt höchstens auf 16 Wochen.",
+  "q": [
+   {
+    "t": "RIS: Mutterschutzgesetz 1979",
+    "u": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008464"
+   },
+   {
+    "t": "oesterreich.gv.at: Wochengeld",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/5/1/wochengeld"
+   }
+  ]
+ },
+ {
+  "id": "mutterschutz-vorzeitig",
+  "kat": "Arbeit",
+  "f": "Kann ich schon vor dem Mutterschutz aufhören zu arbeiten?",
+  "k": [
+   "vorzeitiger Mutterschutz",
+   "Freistellung",
+   "vorzeitige Freistellung",
+   "Arbeitsunfähig schwanger",
+   "Risikoschwangerschaft",
+   "Krankenstand schwanger",
+   "Beschäftigungsverbot Arzt",
+   "vorgezogenes Wochengeld",
+   "Freistellungszeugnis",
+   "Gefährdung Arbeitsplatz",
+   "früher in Mutterschutz"
+  ],
+  "a": "Ja, wenn bei Weiterarbeit Leben oder Gesundheit von dir oder deinem Kind gefährdet wären und das ärztlich bestätigt wird. Dann gilt ein individuelles Beschäftigungsverbot (Freistellung). Du bekommst in der Zeit vorgezogenes Wochengeld von deiner Krankenkasse.",
+  "q": [
+   {
+    "t": "RIS: Mutterschutzgesetz 1979",
+    "u": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008464"
+   },
+   {
+    "t": "Arbeiterkammer Wien: Bekanntgabe der Schwangerschaft",
+    "u": "https://wien.arbeiterkammer.at/beratung/berufundfamilie/mutterschutz/Bekanntgabe_der_Schwangerschaft.html"
+   }
+  ]
+ },
+ {
+  "id": "kuendigungsschutz",
+  "kat": "Arbeit",
+  "f": "Wie lange habe ich Kündigungsschutz?",
+  "k": [
+   "Kündigungsschutz",
+   "gekündigt schwanger",
+   "Kündigung Schwangerschaft",
+   "Entlassungsschutz",
+   "4 Monate nach Geburt",
+   "darf mich der Chef kündigen",
+   "Kündigung unwirksam",
+   "Kündigung Mutterschutz",
+   "Probezeit Kündigung schwanger",
+   "Kündigung anfechten"
+  ],
+  "a": "Der besondere Kündigungsschutz gilt ab Bekanntgabe der Schwangerschaft bis vier Monate nach der Geburt. Eine Kündigung in dieser Zeit ist rechtsunwirksam, Ausnahmen brauchen die Zustimmung des Gerichts. Wirst du in der Probezeit wegen der Schwangerschaft gekündigt, kannst du das innerhalb von 14 Tagen beim Arbeits- und Sozialgericht anfechten, lass dich bei der AK beraten.",
+  "q": [
+   {
+    "t": "RIS: Mutterschutzgesetz 1979",
+    "u": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008464"
+   },
+   {
+    "t": "Arbeiterkammer Wien: Bekanntgabe der Schwangerschaft",
+    "u": "https://wien.arbeiterkammer.at/beratung/berufundfamilie/mutterschutz/Bekanntgabe_der_Schwangerschaft.html"
+   }
+  ]
+ },
+ {
+  "id": "befristet",
+  "kat": "Arbeit",
+  "f": "Was passiert mit einem befristeten Arbeitsvertrag in der Schwangerschaft?",
+  "k": [
+   "befristeter Vertrag",
+   "befristet schwanger",
+   "Befristung",
+   "Vertrag läuft aus",
+   "Dienstverhältnis endet",
+   "Befristung Mutterschutz",
+   "befristetes Dienstverhältnis",
+   "auslaufender Vertrag",
+   "Zeitvertrag",
+   "Ablaufhemmung"
+  ],
+  "a": "Ein befristeter Vertrag läuft ab der Meldung der Schwangerschaft bis zum Beginn des Beschäftigungsverbots nicht aus (Ablaufhemmung), außer die Befristung ist sachlich gerechtfertigt. Danach endet er normal. Hol dir vorher Rat bei der Arbeiterkammer.",
+  "q": [
+   {
+    "t": "RIS: Mutterschutzgesetz 1979",
+    "u": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008464"
+   }
+  ]
+ },
+ {
+  "id": "beschaeftigungsverbote",
+  "kat": "Arbeit",
+  "f": "Welche Arbeiten sind in der Schwangerschaft verboten?",
+  "k": [
+   "Beschäftigungsverbote",
+   "verbotene Arbeiten",
+   "schwere Arbeit",
+   "heben Schwangerschaft",
+   "stehen Schwangerschaft",
+   "Nachtarbeit schwanger",
+   "Überstunden schwanger",
+   "Sonntagsarbeit",
+   "Gefahrstoffe",
+   "Arbeitsplatzevaluierung",
+   "Rauch Arbeitsplatz",
+   "neun Stunden"
+  ],
+  "a": "Schwangere dürfen keine schweren körperlichen oder gesundheitsgefährdenden Arbeiten machen, zum Beispiel mit Hebelimits, langem Stehen nach der 20. SSW oder Tabakrauch. Verboten sind außerdem Nachtarbeit (20 bis 6 Uhr), Sonn- und Feiertagsarbeit und Überstunden, die tägliche Arbeitszeit darf 9, die wöchentliche 40 Stunden nicht überschreiten. Der Arbeitgeber muss die Risiken am Arbeitsplatz bewerten und notfalls den Arbeitsplatz ändern oder dich freistellen.",
+  "q": [
+   {
+    "t": "RIS: Mutterschutzgesetz 1979",
+    "u": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008464"
+   }
+  ]
+ },
+ {
+  "id": "stillpausen",
+  "kat": "Arbeit",
+  "f": "Habe ich als stillende Mutter Anspruch auf Stillpausen?",
+  "k": [
+   "Stillpausen",
+   "stillen Arbeit",
+   "Stillzeit Arbeit",
+   "Pausen stillen",
+   "Abpumpen Arbeit",
+   "stillende Mutter Arbeitsplatz",
+   "Stillen Dienst",
+   "Rückkehr Arbeit stillen",
+   "Stillende Arbeitnehmerin"
+  ],
+  "a": "Ja, stillende Arbeitnehmerinnen können auf Verlangen bezahlte Stillpausen nehmen. Du musst dem Arbeitgeber das Stillen bei Wiederantritt der Arbeit melden. Für stillende Frauen gelten auch die Verbote gefährlicher Arbeiten weiter.",
+  "q": [
+   {
+    "t": "RIS: Mutterschutzgesetz 1979",
+    "u": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008464"
+   }
+  ]
+ },
+ {
+  "id": "selbststaendig",
+  "kat": "Arbeit",
+  "f": "Gilt der Mutterschutz auch für Selbstständige?",
+  "k": [
+   "Selbstständige",
+   "Unternehmerin",
+   "Mutterschutz Selbständige",
+   "Betriebshilfe",
+   "neue Selbstständige",
+   "Gewerbe schwanger",
+   "Freiberuflerin schwanger",
+   "Bäuerin",
+   "Wochengeld Selbstständige",
+   "SVS",
+   "freie Dienstnehmerin"
+  ],
+  "a": "Nein, das Mutterschutzgesetz gilt nicht für Unternehmerinnen und neue Selbstständige. Freie Dienstnehmerinnen haben nur einzelne Beschäftigungsverbote und eingeschränkten Kündigungsschutz. Selbstständige mit Gewerbeschein und Bäuerinnen bekommen Betriebshilfe statt Wochengeld, Details gibt die SVS.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Allgemeines zum Mutterschutz",
+    "u": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/Karenz-und-Mutterschutz/Seite.0803100.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Wochengeld",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/5/1/wochengeld"
+   }
+  ]
+ },
+ {
+  "id": "karenz-dauer",
+  "kat": "Arbeit",
+  "f": "Wie lange kann ich in Karenz gehen?",
+  "k": [
+   "Karenz Dauer",
+   "Elternkarenz",
+   "wie lange Karenz",
+   "Karenz bis wann",
+   "22. Lebensmonat",
+   "2 Jahre Karenz",
+   "Karenz Anspruch",
+   "Karenzzeit",
+   "Väterkarenz Dauer",
+   "Karenz Alleinerziehende",
+   "Karenz beide Elternteile"
+  ],
+  "a": "Karenz ist ein Rechtsanspruch. Nimmt ein Elternteil sie allein, dauert sie längstens bis zum Ende des 22. Lebensmonats des Kindes, teilen sich beide Eltern die Karenz, bis zum 2. Geburtstag. Der Arbeitgeber kann die Karenz nicht verweigern.",
+  "q": [
+   {
+    "t": "Sozialministerium: Elternkarenz",
+    "u": "https://www.sozialministerium.gv.at/Themen/Arbeit/Arbeitsrecht/Karenz-und-Teilzeit/Elternkarenz.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Elternkarenz",
+    "u": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/Karenz-und-Mutterschutz/elternkarenz_und_elternteilzeit/Seite.3590007.html"
+   }
+  ]
+ },
+ {
+  "id": "karenz-melden",
+  "kat": "Arbeit",
+  "f": "Bis wann muss ich die Karenz beim Arbeitgeber melden?",
+  "k": [
+   "Karenz melden",
+   "Karenz Meldefrist",
+   "8 Wochen nach Geburt",
+   "Karenz bekannt geben",
+   "Karenzmeldung",
+   "Karenz einschreiben",
+   "Karenzvereinbarung",
+   "Karenz Frist",
+   "Karenz anmelden",
+   "Karenz Brief Arbeitgeber",
+   "Bestätigung Karenz"
+  ],
+  "a": "Als Mutter meldest du die Karenz im Anschluss an die Schutzfrist während der Schutzfrist, als Vater spätestens acht Wochen nach der Geburt. Sende die Meldung nachweisbar (zum Beispiel eingeschrieben), dein Arbeitgeber muss Beginn und Dauer bestätigen. Beginnt die Karenz später, meldest du sie mindestens drei Monate vorher, eine Verlängerung ebenfalls drei Monate vor Ende.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Elternkarenz",
+    "u": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/Karenz-und-Mutterschutz/elternkarenz_und_elternteilzeit/Seite.3590007.html"
+   },
+   {
+    "t": "Sozialministerium: Elternkarenz",
+    "u": "https://www.sozialministerium.gv.at/Themen/Arbeit/Arbeitsrecht/Karenz-und-Teilzeit/Elternkarenz.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Checkliste Beruf und Finanzielles nach der Geburt",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/1/1/Seite.080522"
+   }
+  ]
+ },
+ {
+  "id": "karenz-teilen",
+  "kat": "Arbeit",
+  "f": "Wie kann ich die Karenz mit dem Partner teilen?",
+  "k": [
+   "Karenz teilen",
+   "Karenz aufteilen",
+   "Karenzteilung",
+   "abwechselnd Karenz",
+   "Karenz Partner",
+   "Karenz 2 Monate",
+   "gleichzeitig Karenz",
+   "drei Teile",
+   "Wechsel Karenz",
+   "Väterkarenz teilen"
+  ],
+  "a": "Jeder Karenzteil muss mindestens zwei Monate dauern, geteilt werden kann zweimal, also in bis zu drei Teile (zum Beispiel Mutter, Vater, Mutter). Beim ersten Wechsel können beide einen Monat gleichzeitig daheim sein, dann verkürzt sich die Höchstdauer auf das Ende des 23. Lebensmonats. Rechtzeitig melden, siehe Karenzfristen.",
+  "q": [
+   {
+    "t": "Sozialministerium: Elternkarenz",
+    "u": "https://www.sozialministerium.gv.at/Themen/Arbeit/Arbeitsrecht/Karenz-und-Teilzeit/Elternkarenz.html"
+   }
+  ]
+ },
+ {
+  "id": "karenz-aufschub",
+  "kat": "Arbeit",
+  "f": "Kann ich einen Teil der Karenz aufschieben?",
+  "k": [
+   "Karenz aufschieben",
+   "Aufschub Karenz",
+   "Karenz später",
+   "Karenz Schuleintritt",
+   "3 Monate aufschieben",
+   "7. Geburtstag",
+   "Karenz Einschulung",
+   "verschobene Karenz",
+   "Karenz Aufschub Frist"
+  ],
+  "a": "Ja, jeder Elternteil kann bis zu drei Monate Karenz aufschieben und bis zum 7. Geburtstag des Kindes nehmen, spätestens bis zum Schuleintritt. Die gesamte Karenzdauer wird dadurch nicht länger. Für aufgeschobene Karenz gilt kein besonderer Kündigungsschutz, aber eine Kündigung kannst du anfechten und eine schriftliche Begründung verlangen.",
+  "q": [
+   {
+    "t": "Sozialministerium: Elternkarenz",
+    "u": "https://www.sozialministerium.gv.at/Themen/Arbeit/Arbeitsrecht/Karenz-und-Teilzeit/Elternkarenz.html"
+   }
+  ]
+ },
+ {
+  "id": "karenz-kuendigungsschutz",
+  "kat": "Arbeit",
+  "f": "Habe ich in der Karenz Kündigungsschutz?",
+  "k": [
+   "Karenz Kündigungsschutz",
+   "Karenz gekündigt",
+   "Kündigung Karenz",
+   "4 Wochen nach Karenz",
+   "Entlassungsschutz Karenz",
+   "Papa Karenz Kündigungsschutz",
+   "Väterkarenz Kündigung",
+   "Kündigung nach Karenz"
+  ],
+  "a": "Ja, der Kündigungs- und Entlassungsschutz gilt in der Karenz und endet vier Wochen nach Ende der Karenz oder des Karenzteils. Er beginnt bei Karenzmeldung, frühestens vier Monate vor Karenzbeginn, melde also nicht zu früh. Bei Vätern beginnt er mit der Meldung, aber nicht vor der Geburt.",
+  "q": [
+   {
+    "t": "Sozialministerium: Elternkarenz",
+    "u": "https://www.sozialministerium.gv.at/Themen/Arbeit/Arbeitsrecht/Karenz-und-Teilzeit/Elternkarenz.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Elternkarenz",
+    "u": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/Karenz-und-Mutterschutz/elternkarenz_und_elternteilzeit/Seite.3590007.html"
+   }
+  ]
+ },
+ {
+  "id": "elternteilzeit",
+  "kat": "Arbeit",
+  "f": "Habe ich Anspruch auf Elternteilzeit?",
+  "k": [
+   "Elternteilzeit",
+   "Teilzeit nach Karenz",
+   "Teilzeit Kind",
+   "Elternteilzeit Anspruch",
+   "20 Arbeitskräfte",
+   "3 Jahre Betrieb",
+   "Teilzeit Eltern",
+   "reduzierte Arbeitszeit Kind",
+   "Wiedereinstieg Teilzeit",
+   "8. Geburtstag",
+   "Teilzeit Rechtsanspruch"
+  ],
+  "a": "Rechtsanspruch hast du in Betrieben mit mehr als 20 Beschäftigten, wenn dein Arbeitsverhältnis mindestens drei Jahre durchgehend besteht (Karenzzeiten zählen mit). Die Arbeitszeit muss um mindestens 20 Prozent sinken und mindestens zwölf Stunden betragen, die Teilzeit dauert mindestens zwei Monate. Bei Bekanntgabe ab 1.11.2023 ist sie bis zum Ende des achten Lebensjahres des Kindes möglich.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Elternteilzeit",
+    "u": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/Karenz-und-Mutterschutz/elternkarenz_und_elternteilzeit/Seite.3590004.html"
+   }
+  ]
+ },
+ {
+  "id": "elternteilzeit-melden",
+  "kat": "Arbeit",
+  "f": "Bis wann muss ich die Elternteilzeit melden?",
+  "k": [
+   "Elternteilzeit melden",
+   "Frist Elternteilzeit",
+   "Teilzeit ankündigen",
+   "Teilzeit Meldung schriftlich",
+   "3 Monate vorher",
+   "Elternteilzeit Kündigungsschutz",
+   "Teilzeit nach Mutterschutz",
+   "Elternteilzeit Antrag",
+   "Teilzeit Mutterschutz Ende"
+  ],
+  "a": "Die Elternteilzeit muss schriftlich bekannt gegeben werden. Schließt sie direkt an die Schutzfrist an, meldet sie die Mutter während der Schutzfrist und der Vater spätestens acht Wochen nach der Geburt, sonst mindestens drei Monate vor Beginn. Der Kündigungsschutz beginnt mit der Bekanntgabe, frühestens vier Monate vor Beginn, und endet vier Wochen nach Ende der Teilzeit, längstens vier Wochen nach dem vierten Geburtstag.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Elternteilzeit",
+    "u": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/Karenz-und-Mutterschutz/elternkarenz_und_elternteilzeit/Seite.3590004.html"
+   }
+  ]
+ },
+ {
+  "id": "wochengeld-was",
+  "kat": "Geld",
+  "f": "Was ist das Wochengeld und wer bekommt es?",
+  "k": [
+   "Wochengeld",
+   "Mutterschutz Geld",
+   "Wochengeld Anspruch",
+   "wer bekommt Wochengeld",
+   "Gehalt Mutterschutz",
+   "Geld Mutterschutz",
+   "Wochengeld Dauer",
+   "Wochengeld Angestellte",
+   "freie Dienstnehmerin Wochengeld",
+   "Wochengeld Arbeitslose",
+   "Karenz Wochengeld"
+  ],
+  "a": "Das Wochengeld ersetzt dein Gehalt während des Mutterschutzes. Du bekommst es als Angestellte, Arbeiterin oder freie Dienstnehmerin, in manchen Fällen auch als neue Selbstständige. Es gibt es ab acht Wochen vor dem errechneten Termin bis mindestens acht Wochen nach der Geburt (zwölf nach Früh-, Mehrlings- oder Kaiserschnittgeburt).",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Wochengeld",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/5/1/wochengeld"
+   },
+   {
+    "t": "ÖGK: Wochengeld",
+    "u": "https://www.oegk.at/wochengeld"
+   }
+  ]
+ },
+ {
+  "id": "wochengeld-hoehe",
+  "kat": "Geld",
+  "f": "Wie hoch ist das Wochengeld?",
+  "k": [
+   "Wochengeld Höhe",
+   "wie viel Wochengeld",
+   "Wochengeld berechnen",
+   "Wochengeld Netto",
+   "Wochengeld Sonderzahlungen",
+   "Wochengeld Arbeitslosengeld",
+   "Wochengeld Berechnung",
+   "wie viel bekomme ich Mutterschutz",
+   "Wochengeld Tagessatz"
+  ],
+  "a": "Bei Angestellten richtet sich das Wochengeld nach deinem Nettoverdienst der letzten drei vollen Kalendermonate vor Beginn des Mutterschutzes, dazu kommen anteilige Sonderzahlungen. Aus dem Durchschnitt pro Tag ergibt sich das tägliche Wochengeld. Bei Arbeitslosengeld-Bezug ist es 180 Prozent des letzten Geldbezugs. Die genaue Höhe berechnet die ÖGK.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Wochengeld",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/5/1/wochengeld"
+   },
+   {
+    "t": "ÖGK: Wochengeld",
+    "u": "https://www.oegk.at/wochengeld"
+   }
+  ]
+ },
+ {
+  "id": "wochengeld-antrag",
+  "kat": "Geld",
+  "f": "Wie und wann beantrage ich das Wochengeld?",
+  "k": [
+   "Wochengeld Antrag",
+   "Wochengeld beantragen",
+   "Arbeits- und Entgeltbestätigung",
+   "AuE",
+   "Bestätigung Geburtstermin",
+   "Wochengeld ÖGK",
+   "Antrag Mutterschutz Geld",
+   "Wochengeld Unterlagen",
+   "Wochengeld Auszahlung",
+   "alle 4 Wochen",
+   "Wochengeld Geburtsurkunde"
+  ],
+  "a": "Du stellst den Antrag bei deiner Krankenkasse (meist ÖGK), ab Beginn der 8. Woche vor dem errechneten Termin. Nötig sind die ärztliche Bestätigung des Geburtstermins und die Arbeits- und Entgeltbestätigung deines Arbeitgebers. Nach der Geburt reichst du die Geburtsurkunde nach, bei Früh-, Mehrlings- oder Kaiserschnittgeburt auch die Spitalsbestätigung. Das Wochengeld wird alle vier Wochen im Nachhinein ausbezahlt.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Wochengeld",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/5/1/wochengeld"
+   },
+   {
+    "t": "ÖGK: Wochengeld",
+    "u": "https://www.oegk.at/wochengeld"
+   }
+  ]
+ },
+ {
+  "id": "wochengeld-sonderfaelle",
+  "kat": "Geld",
+  "f": "Wie ist das Wochengeld bei geringfügiger Beschäftigung oder als neue Selbstständige?",
+  "k": [
+   "geringfügig Wochengeld",
+   "neue Selbstständige Wochengeld",
+   "72,18",
+   "12,19",
+   "Wochengeld Selbstversicherte",
+   "Wochengeld Betriebshilfe",
+   "Wochengeld Gewerbe",
+   "Wochengeld Minijob",
+   "Wochengeld Pauschale",
+   "Wochengeld 2026"
+  ],
+  "a": "Stand 2026 beträgt das Wochengeld für geringfügig Beschäftigte mit Selbstversicherung 12,19 Euro pro Tag, für neue Selbstständige (wo keine Betriebshilfe gewährt wird) 72,18 Euro pro Tag. Selbstständige mit Gewerbeschein und Bäuerinnen bekommen in der Regel Betriebshilfe. Frag bei deiner Krankenkasse nach, welcher Fall bei dir zutrifft.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Wochengeld",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/5/1/wochengeld"
+   }
+  ]
+ },
+ {
+  "id": "kbg-systeme",
+  "kat": "Geld",
+  "f": "Welche Kinderbetreuungsgeld-Varianten gibt es: Konto oder einkommensabhängig?",
+  "k": [
+   "Kinderbetreuungsgeld",
+   "KBG",
+   "Kindergeld",
+   "Kinderbetreuungsgeld Konto",
+   "einkommensabhängiges Kinderbetreuungsgeld",
+   "pauschales Kinderbetreuungsgeld",
+   "welches Kindergeld",
+   "KBG Varianten",
+   "Kindergeld Österreich",
+   "KBG Modell",
+   "Karenzgeld"
+  ],
+  "a": "Es gibt das pauschale Kinderbetreuungsgeld-Konto (17,65 bis 41,14 Euro pro Tag je nach gewählter Dauer, Stand 2026) und das einkommensabhängige KBG (80 Prozent der letzten Einkünfte, maximal 80,12 Euro pro Tag). Das einkommensabhängige setzt 182 Tage Erwerbstätigkeit vor der Geburt voraus. Das System kannst du nur innerhalb von 14 Tagen nach dem ersten Antrag wechseln.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Kinderbetreuungsgeld, Übersicht der Systeme",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/finanzielle-unterstuetzungen/3/2/Seite.080613.html"
+   },
+   {
+    "t": "Bundeskanzleramt: Kinderbetreuungsgeld-Konto",
+    "u": "https://www.bundeskanzleramt.gv.at/agenda/familie/kinderbetreuungsgeld/basisinformationen-kinderbetreuungsgeld/kinderbetreuungsgeld-konto-pauschalsystem.html"
+   },
+   {
+    "t": "Bundeskanzleramt: Höhe der Familienleistungen",
+    "u": "https://www.bundeskanzleramt.gv.at/familienportal/aktuell/hoehe-der-familienleistungen.html"
+   }
+  ]
+ },
+ {
+  "id": "kbg-konto",
+  "kat": "Geld",
+  "f": "Wie lange und wie viel bekomme ich beim Kinderbetreuungsgeld-Konto?",
+  "k": [
+   "KBG Konto Dauer",
+   "Konto Tagessatz",
+   "41,14",
+   "365 Tage",
+   "851 Tage",
+   "1063 Tage",
+   "Kinderbetreuungsgeld pauschal",
+   "Kindergeld Höhe",
+   "Konto kürzeste Variante",
+   "Konto längste Variante",
+   "456 Tage"
+  ],
+  "a": "Ein Elternteil kann 365 bis 851 Tage beziehen, beide zusammen 456 bis 1.063 Tage. Der Tagesbetrag ist bei der kürzesten Variante am höchsten (41,14 Euro) und bei der längsten am niedrigsten (17,65 Euro), Stand 2026. Nicht genutzte Tage verfallen.",
+  "q": [
+   {
+    "t": "Bundeskanzleramt: Kinderbetreuungsgeld-Konto",
+    "u": "https://www.bundeskanzleramt.gv.at/agenda/familie/kinderbetreuungsgeld/basisinformationen-kinderbetreuungsgeld/kinderbetreuungsgeld-konto-pauschalsystem.html"
+   },
+   {
+    "t": "Bundeskanzleramt: Höhe der Familienleistungen",
+    "u": "https://www.bundeskanzleramt.gv.at/familienportal/aktuell/hoehe-der-familienleistungen.html"
+   }
+  ]
+ },
+ {
+  "id": "kbg-einkommensabhaengig",
+  "kat": "Geld",
+  "f": "Wie funktioniert das einkommensabhängige Kinderbetreuungsgeld?",
+  "k": [
+   "einkommensabhängiges Kindergeld",
+   "80 Prozent",
+   "80,12",
+   "Höchstbetrag KBG",
+   "182 Tage Erwerbstätigkeit",
+   "12 plus 2",
+   "KBG Einkommen",
+   "Sonderleistung",
+   "365 Tage einkommensabhängig",
+   "426 Tage"
+  ],
+  "a": "Du bekommst 80 Prozent deiner letzten Einkünfte, höchstens 80,12 Euro pro Tag (Stand 2026), bis zum 365. Tag, mit Partner bis zum 426. Tag. Voraussetzung sind 182 Kalendertage durchgehende, sozialversicherungspflichtige Erwerbstätigkeit in Österreich vor der Geburt bzw. dem Mutterschutz. Liegt der berechnete Betrag unter 41,14 Euro, kannst du eine Sonderleistung in dieser Höhe beantragen.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Kinderbetreuungsgeld, Übersicht der Systeme",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/finanzielle-unterstuetzungen/3/2/Seite.080613.html"
+   },
+   {
+    "t": "Bundeskanzleramt: Höhe der Familienleistungen",
+    "u": "https://www.bundeskanzleramt.gv.at/familienportal/aktuell/hoehe-der-familienleistungen.html"
+   }
+  ]
+ },
+ {
+  "id": "kbg-antrag",
+  "kat": "Geld",
+  "f": "Wo und bis wann beantrage ich das Kinderbetreuungsgeld?",
+  "k": [
+   "KBG Antrag",
+   "Kinderbetreuungsgeld beantragen",
+   "Antrag Kindergeld",
+   "182 Tage rückwirkend",
+   "rückwirkend Kinderbetreuungsgeld",
+   "ÖGK Kindergeld",
+   "Antrag online ID Austria",
+   "Meine ÖGK App",
+   "wann Kindergeld beantragen",
+   "Frist KBG",
+   "Antrag nach Geburt"
+  ],
+  "a": "Der Antrag geht an deine Krankenkasse (ÖGK, SVS oder BVAEB), frühestens ab dem Tag der Geburt, auch online mit ID Austria oder über die Meine ÖGK-App. Das KBG wird höchstens 182 Kalendertage rückwirkend ausbezahlt, danach geht ein Teil verloren, stell ihn also rasch. Jeder Elternteil braucht einen eigenen Antrag.",
+  "q": [
+   {
+    "t": "Bundeskanzleramt: Antragstellung Kinderbetreuungsgeld",
+    "u": "https://www.bundeskanzleramt.gv.at/agenda/familie/kinderbetreuungsgeld/antragstellung-formulare-kinderbetreuungsgeld.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Checkliste Beruf und Finanzielles nach der Geburt",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/1/1/Seite.080522"
+   }
+  ]
+ },
+ {
+  "id": "kbg-wochengeld-reihenfolge",
+  "kat": "Geld",
+  "f": "Bekomme ich Wochengeld und Kinderbetreuungsgeld gleichzeitig?",
+  "k": [
+   "Wochengeld und Kinderbetreuungsgeld",
+   "gleichzeitig",
+   "Wochengeld danach KBG",
+   "KBG ruht",
+   "Wochengeld Ende KBG Beginn",
+   "Kinderbetreuungsgeld Beginn",
+   "KBG nach Mutterschutz",
+   "Antrag während Wochengeld"
+  ],
+  "a": "Nein, solange du Wochengeld bekommst, wird das Kinderbetreuungsgeld erst danach ausbezahlt. Den Antrag kannst du trotzdem schon ab dem Tag der Geburt stellen. Die Kasse rechnet das für dich ab.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Kinderbetreuungsgeld, Übersicht der Systeme",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/finanzielle-unterstuetzungen/3/2/Seite.080613.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Checkliste Beruf und Finanzielles nach der Geburt",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/1/1/Seite.080522"
+   }
+  ]
+ },
+ {
+  "id": "kbg-partner",
+  "kat": "Geld",
+  "f": "Wie wird das Kinderbetreuungsgeld zwischen den Eltern aufgeteilt?",
+  "k": [
+   "KBG Partner",
+   "Aufteilung Kindergeld",
+   "20 Prozent Partner",
+   "Papa Kinderbetreuungsgeld",
+   "Wechsel Eltern Kindergeld",
+   "61 Tage",
+   "Mindestbezug Vater",
+   "zweiter Elternteil",
+   "Block Kinderbetreuungsgeld",
+   "zweimal wechseln"
+  ],
+  "a": "Beim Konto sind 20 Prozent der gewählten Gesamtdauer für den zweiten Elternteil reserviert und nicht übertragbar (bei der kürzesten Variante 91 Tage). Jeder Block muss mindestens 61 Tage dauern, ihr könnt höchstens zweimal wechseln. Beim einkommensabhängigen KBG kann jeder maximal 365 Tage beziehen.",
+  "q": [
+   {
+    "t": "Bundeskanzleramt: Kinderbetreuungsgeld-Konto",
+    "u": "https://www.bundeskanzleramt.gv.at/agenda/familie/kinderbetreuungsgeld/basisinformationen-kinderbetreuungsgeld/kinderbetreuungsgeld-konto-pauschalsystem.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Kinderbetreuungsgeld, Übersicht der Systeme",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/finanzielle-unterstuetzungen/3/2/Seite.080613.html"
+   }
+  ]
+ },
+ {
+  "id": "kbg-zuverdienst",
+  "kat": "Geld",
+  "f": "Wie viel darf ich beim Kinderbetreuungsgeld dazuverdienen?",
+  "k": [
+   "Zuverdienst",
+   "Zuverdienstgrenze",
+   "dazuverdienen Kindergeld",
+   "18.000 Euro",
+   "8.600 Euro",
+   "KBG Rückzahlung",
+   "geringfügig Karenz",
+   "Teilzeit Kinderbetreuungsgeld",
+   "Einkommen KBG",
+   "Zuverdienst Konto"
+  ],
+  "a": "Beim Konto gilt eine Grenze von 60 Prozent der letzten Einkünfte, mindestens 18.000 Euro pro Kalenderjahr. Beim einkommensabhängigen KBG liegt sie bei 8.600 Euro pro Jahr (Stand 2026). Wer drüber liegt, muss den Überschreitungsbetrag zurückzahlen, geprüft wird nachträglich pro Kalenderjahr.",
+  "q": [
+   {
+    "t": "Bundeskanzleramt: Kinderbetreuungsgeld-Konto",
+    "u": "https://www.bundeskanzleramt.gv.at/agenda/familie/kinderbetreuungsgeld/basisinformationen-kinderbetreuungsgeld/kinderbetreuungsgeld-konto-pauschalsystem.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Einkommensabhängiges KBG, Zuverdienst",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/finanzielle-unterstuetzungen/3/2/1/Seite.080647.html"
+   }
+  ]
+ },
+ {
+  "id": "kbg-aendern",
+  "kat": "Geld",
+  "f": "Kann ich die Dauer des Kinderbetreuungsgeld-Kontos später ändern?",
+  "k": [
+   "Dauer ändern",
+   "KBG verlängern",
+   "KBG verkürzen",
+   "Konto Dauer Änderung",
+   "Änderung Bezugsdauer",
+   "91 Tage vor Ende",
+   "vorzeitig beenden",
+   "Kinderbetreuungsgeld beenden",
+   "Verzicht KBG",
+   "Verlängerung Kindergeld"
+  ],
+  "a": "Ja, einmal pro Kind, per Antrag spätestens 91 Tage vor dem Ende der ursprünglichen Dauer. Der Antrag bindet auch den anderen Elternteil und wirkt rückwirkend, eine Rückzahlung musst du innerhalb von 61 Tagen leisten. Beim einkommensabhängigen KBG ist keine Änderung möglich.",
+  "q": [
+   {
+    "t": "Bundeskanzleramt: Kinderbetreuungsgeld-Konto",
+    "u": "https://www.bundeskanzleramt.gv.at/agenda/familie/kinderbetreuungsgeld/basisinformationen-kinderbetreuungsgeld/kinderbetreuungsgeld-konto-pauschalsystem.html"
+   }
+  ]
+ },
+ {
+  "id": "partnerschaftsbonus",
+  "kat": "Geld",
+  "f": "Was ist der Partnerschaftsbonus?",
+  "k": [
+   "Partnerschaftsbonus",
+   "1.000 Euro Bonus",
+   "Bonus Kindergeld",
+   "50:50",
+   "60:40",
+   "Aufteilung Bonus",
+   "124 Tage",
+   "Partner Bonus",
+   "KBG Bonus",
+   "gleiche Aufteilung"
+  ],
+  "a": "Der Partnerschaftsbonus beträgt 1.000 Euro. Ihr bekommt ihn, wenn ihr das Kinderbetreuungsgeld im Verhältnis 50:50 bis 60:40 aufteilt und jeder mindestens 124 Tage bezieht. Beantragen kannst du ihn bei deiner Krankenkasse.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Checkliste Beruf und Finanzielles nach der Geburt",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/1/1/Seite.080522"
+   }
+  ]
+ },
+ {
+  "id": "familienbeihilfe",
+  "kat": "Geld",
+  "f": "Muss ich Familienbeihilfe beantragen und wie hoch ist sie?",
+  "k": [
+   "Familienbeihilfe",
+   "Familienbeihilfe Antrag",
+   "antraglose Familienbeihilfe",
+   "Finanzamt Kind",
+   "FABIAN",
+   "138,40",
+   "Familienbeihilfe Höhe",
+   "Familienbeihilfe 2026",
+   "Kinderbeihilfe",
+   "FinanzOnline Familienbeihilfe",
+   "automatisch Familienbeihilfe"
+  ],
+  "a": "Bei einer Geburt in Österreich wird die Familienbeihilfe in der Regel automatisch ausbezahlt, die Finanzverwaltung prüft die Voraussetzungen selbst. Ist das nicht möglich, stellst du den Antrag über FinanzOnline. Stand 2026 sind es 138,40 Euro pro Monat von 0 bis 2 Jahren und 148 Euro von 3 bis 9 Jahren. Fragen beantwortet das Finanzamt Österreich.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Familienbeihilfe, Beantragung",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/familienbeihilfe/Seite.450233.html"
+   },
+   {
+    "t": "Bundeskanzleramt: Höhe der Familienleistungen",
+    "u": "https://www.bundeskanzleramt.gv.at/familienportal/aktuell/hoehe-der-familienleistungen.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Checkliste Beruf und Finanzielles nach der Geburt",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/1/1/Seite.080522"
+   }
+  ]
+ },
+ {
+  "id": "kinderabsetzbetrag",
+  "kat": "Geld",
+  "f": "Was ist der Kinderabsetzbetrag?",
+  "k": [
+   "Kinderabsetzbetrag",
+   "70,90",
+   "Absetzbetrag Kind",
+   "Kinderabsetzbetrag Antrag",
+   "Familienbeihilfe Absetzbetrag",
+   "Kinderabsetzbetrag 2026",
+   "automatisch",
+   "KAB",
+   "Kind Steuer Absetzbetrag"
+  ],
+  "a": "Der Kinderabsetzbetrag beträgt 70,90 Euro pro Monat (Stand 2026) und wird automatisch gemeinsam mit der Familienbeihilfe ausbezahlt. Du musst ihn nicht extra beantragen.",
+  "q": [
+   {
+    "t": "Bundeskanzleramt: Höhe der Familienleistungen",
+    "u": "https://www.bundeskanzleramt.gv.at/familienportal/aktuell/hoehe-der-familienleistungen.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Checkliste Beruf und Finanzielles nach der Geburt",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/1/1/Seite.080522"
+   }
+  ]
+ },
+ {
+  "id": "familienbonus",
+  "kat": "Geld",
+  "f": "Was ist der Familienbonus Plus und wie bekomme ich ihn?",
+  "k": [
+   "Familienbonus Plus",
+   "Familienbonus",
+   "Steuerbonus Kind",
+   "2.000 Euro",
+   "166,68",
+   "Familienbonus Antrag",
+   "Arbeitnehmerveranlagung Kind",
+   "E 30",
+   "Formular E30",
+   "Familienbonus teilen",
+   "Steuer Kind",
+   "Familienbonus Lohnverrechnung"
+  ],
+  "a": "Der Familienbonus Plus senkt deine Einkommensteuer direkt um bis zu 2.000 Euro pro Kind und Jahr (166,68 Euro pro Monat) bis zum 18. Lebensjahr, danach 700 Euro. Du beantragst ihn über den Arbeitgeber (Formular E 30) oder die Arbeitnehmerveranlagung (FinanzOnline). Ihr könnt ihn 50:50 teilen oder einer nimmt ihn ganz, in Summe nie mehr als der volle Betrag.",
+  "q": [
+   {
+    "t": "BMF: Familienbonus Plus",
+    "u": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/familienbonus-plus.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Checkliste Beruf und Finanzielles nach der Geburt",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/1/1/Seite.080522"
+   }
+  ]
+ },
+ {
+  "id": "papamonat",
+  "kat": "Papa",
+  "f": "Was ist der Papamonat und habe ich Anspruch?",
+  "k": [
+   "Papamonat",
+   "Frühkarenz",
+   "Papa Monat",
+   "Väterfreistellung",
+   "Papamonat Anspruch",
+   "Rechtsanspruch Papamonat",
+   "Freistellung Geburt Vater",
+   "Papamonat Privatwirtschaft",
+   "Papamonat Dauer",
+   "ein Monat frei",
+   "Papamonat unbezahlt"
+  ],
+  "a": "Der Papamonat ist ein Rechtsanspruch für Väter in der Privatwirtschaft auf einen Monat unbezahlte Freistellung nach der Geburt. Er kann frühestens am Tag nach der Geburt beginnen und muss vor Ende des Beschäftigungsverbots der Mutter genommen werden. Voraussetzung ist ein gemeinsamer Haushalt mit dem Kind. Kollektivverträge oder Dienstrecht können mehr bieten.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Papamonat",
+    "u": "https://www.oesterreich.gv.at/de/themen/arbeit_beruf_und_pension/Karenz-und-Mutterschutz/elternkarenz_und_elternteilzeit/papamonat_%E2%80%93_freistellung_f%C3%BCr_vaeter_aus_anlass_der_geburt_ihres_kindes"
+   },
+   {
+    "t": "AMS: Familienzeitbonus",
+    "u": "https://www.ams.at/arbeitsuchende/topicliste/familienzeitbonus"
+   }
+  ]
+ },
+ {
+  "id": "papamonat-ankuendigen",
+  "kat": "Papa",
+  "f": "Wann muss ich den Papamonat ankündigen?",
+  "k": [
+   "Papamonat ankündigen",
+   "Papamonat Frist",
+   "3 Monate vor Geburtstermin",
+   "Papamonat melden",
+   "Ankündigung Papamonat",
+   "Frühkarenz Frist",
+   "Papamonat Vorankündigung",
+   "Papamonat Geburtsdatum melden",
+   "eine Woche nach Geburt",
+   "Papamonat Meldung Arbeitgeber",
+   "anmelden",
+   "beantragen"
+  ],
+  "a": "Du musst den Papamonat spätestens drei Monate vor dem errechneten Geburtstermin ankündigen, mit Geburtstermin und voraussichtlichem Beginn. Nach der Geburt informierst du den Arbeitgeber sofort und gibst den tatsächlichen Beginn spätestens eine Woche nach der Geburt bekannt. Bei Frühgeburt entfällt die Vorankündigung, bei verpassten Fristen geht es nur mit Zustimmung des Arbeitgebers.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Papamonat",
+    "u": "https://www.oesterreich.gv.at/de/themen/arbeit_beruf_und_pension/Karenz-und-Mutterschutz/elternkarenz_und_elternteilzeit/papamonat_%E2%80%93_freistellung_f%C3%BCr_vaeter_aus_anlass_der_geburt_ihres_kindes"
+   }
+  ]
+ },
+ {
+  "id": "papamonat-kuendigungsschutz",
+  "kat": "Papa",
+  "f": "Habe ich im Papamonat Kündigungsschutz?",
+  "k": [
+   "Papamonat Kündigungsschutz",
+   "Papamonat gekündigt",
+   "Kündigung Papa",
+   "Frühkarenz Kündigung",
+   "Kündigungsschutz Vater",
+   "4 Monate vor Geburtstermin",
+   "4 Wochen nach Papamonat",
+   "Papamonat Kündigung",
+   "Papa Kündigungsschutz"
+  ],
+  "a": "Ja. Der Kündigungsschutz beginnt mit der Vorankündigung, frühestens vier Monate vor dem errechneten Geburtstermin, und endet vier Wochen nach dem Papamonat. Gibt es keine Vorankündigung, beginnt er mit der Meldung des Beginns.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Papamonat",
+    "u": "https://www.oesterreich.gv.at/de/themen/arbeit_beruf_und_pension/Karenz-und-Mutterschutz/elternkarenz_und_elternteilzeit/papamonat_%E2%80%93_freistellung_f%C3%BCr_vaeter_aus_anlass_der_geburt_ihres_kindes"
+   }
+  ]
+ },
+ {
+  "id": "fzb-hoehe",
+  "kat": "Papa",
+  "f": "Wie hoch ist der Familienzeitbonus und wie lange gibt es ihn?",
+  "k": [
+   "Familienzeitbonus",
+   "FZB",
+   "54,87",
+   "Papamonat Geld",
+   "Geld Papamonat",
+   "Familienzeitbonus Höhe",
+   "Familienzeitbonus 2026",
+   "28 bis 31 Tage",
+   "1.700 Euro",
+   "Papamonat Bezahlung",
+   "Vater Bonus"
+  ],
+  "a": "Der Familienzeitbonus beträgt 54,87 Euro pro Tag (Stand 2026) und wird für 28 bis 31 Tage ausbezahlt, das sind bis zu rund 1.700 Euro. Die Familienzeit muss innerhalb von 91 Tagen nach der Geburt liegen. Voraussetzungen sind unter anderem Familienbeihilfe für das Kind, gemeinsamer Haushalt und 182 Tage durchgehende Erwerbstätigkeit vor Bezugsbeginn.",
+  "q": [
+   {
+    "t": "AMS: Familienzeitbonus",
+    "u": "https://www.ams.at/arbeitsuchende/topicliste/familienzeitbonus"
+   },
+   {
+    "t": "Bundeskanzleramt: Höhe der Familienleistungen",
+    "u": "https://www.bundeskanzleramt.gv.at/familienportal/aktuell/hoehe-der-familienleistungen.html"
+   }
+  ]
+ },
+ {
+  "id": "fzb-antrag",
+  "kat": "Papa",
+  "f": "Wie und wann beantrage ich den Familienzeitbonus?",
+  "k": [
+   "Familienzeitbonus Antrag",
+   "FZB beantragen",
+   "Antrag Papamonat Geld",
+   "ÖGK Familienzeitbonus",
+   "121 Tage",
+   "Formular Familienzeitbonus",
+   "Bestätigung Arbeitgeber Familienzeit",
+   "Entlassungsbestätigung",
+   "SVS BVAEB",
+   "wo Familienzeitbonus"
+  ],
+  "a": "Du stellst den Antrag bei deiner Krankenkasse (ÖGK, SVS oder BVAEB), frühestens am Tag der Geburt und spätestens 121 Tage danach. Du brauchst den Antrag, die Bestätigung des Arbeitgebers über die Familienzeit, die Geburtsurkunde und die Entlassungsbestätigung von Kind und Mutter aus dem Krankenhaus.",
+  "q": [
+   {
+    "t": "AMS: Familienzeitbonus",
+    "u": "https://www.ams.at/arbeitsuchende/topicliste/familienzeitbonus"
+   }
+  ]
+ },
+ {
+  "id": "vaeterkarenz",
+  "kat": "Papa",
+  "f": "Kann ich als Vater in Karenz gehen?",
+  "k": [
+   "Väterkarenz",
+   "Papa Karenz",
+   "Karenz Vater",
+   "Vater Karenz melden",
+   "Papa zuhause",
+   "Elternkarenz Vater",
+   "Karenz acht Wochen",
+   "Karenz Mann",
+   "Vater Kinderbetreuungsgeld",
+   "Papa Karenz Dauer"
+  ],
+  "a": "Ja, auch Väter haben Rechtsanspruch auf Karenz. Du meldest sie spätestens acht Wochen nach der Geburt beim Arbeitgeber, wenn sie direkt nach dem Mutterschutz beginnt. Jeder Karenzteil dauert mindestens zwei Monate, Kündigungsschutz besteht ab Meldung (nicht vor der Geburt) bis vier Wochen nach Ende.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Elternkarenz",
+    "u": "https://www.oesterreich.gv.at/themen/arbeit_beruf_und_pension/Karenz-und-Mutterschutz/elternkarenz_und_elternteilzeit/Seite.3590007.html"
+   },
+   {
+    "t": "Sozialministerium: Elternkarenz",
+    "u": "https://www.sozialministerium.gv.at/Themen/Arbeit/Arbeitsrecht/Karenz-und-Teilzeit/Elternkarenz.html"
+   }
+  ]
+ },
+ {
+  "id": "papa-geburt-dabei",
+  "kat": "Papa",
+  "f": "Kann der Partner bei der Geburt dabei sein?",
+  "k": [
+   "Partner bei Geburt",
+   "Papa Geburt dabei",
+   "Begleitperson",
+   "Kreißsaal Partner",
+   "Vater Geburt",
+   "Kaiserschnitt Partner dabei",
+   "Begleitperson Kaiserschnitt",
+   "Partner Kreißsaal Regeln",
+   "Doula",
+   "Papa Kreißsaal"
+  ],
+  "a": "Ob und wie lange eine Begleitperson im Kreißsaal sein darf, regelt die jeweilige Klinik, frag beim Anmeldegespräch nach. Bei einem Kaiserschnitt kann die Begleitperson, zum Beispiel der Vater, in der Regel im OP dabei sein. Der Partner kann außerdem den Geburtsvorbereitungskurs mitmachen.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Kaiserschnitt",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsablauf/kaiserschnitt.html"
+   },
+   {
+    "t": "gesundheit.gv.at: Checkliste Spitalsgeburt",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsablauf/checkliste-spitalsgeburt.html"
+   },
+   {
+    "t": "gesundheit.gv.at: Geburtsvorbereitung (Beratungsstellen)",
+    "u": "https://www.gesundheit.gv.at/service/beratungsstellen/gesund-leben/eltern-kind/geburtsvorbereitung.html"
+   }
+  ]
+ },
+ {
+  "id": "papa-wochenbett",
+  "kat": "Papa",
+  "f": "Wie kann der Papa im Wochenbett unterstützen?",
+  "k": [
+   "Papa unterstützen",
+   "Partner Wochenbett",
+   "wie kann Papa helfen",
+   "Haushalt Wochenbett",
+   "Unterstützung Mama",
+   "Papa Aufgaben",
+   "Wochenbett Partner",
+   "Besuch regeln",
+   "Papa Tipps",
+   "Entlastung Mutter",
+   "Papa Baby"
+  ],
+  "a": "Der Papa kann im Wochenbett Haushalt, Einkäufe, Papierkram und Besuche übernehmen, damit sich die Mama erholen und stillen kann. Nach der Geburt ist Ruhe wichtig, nach einem Kaiserschnitt oder Geburtsverletzungen oft länger. Beratung und Austausch für Väter gibt es zum Beispiel über Männerberatungsstellen und kinderinfowien.at.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Wochenbett",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/nach-der-geburt/wochenbett.html"
+   },
+   {
+    "t": "gesundheit.gv.at: Baby-Blues und Wochenbettdepression",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/nach-der-geburt/baby-blues-depression.html"
+   }
+  ]
+ },
+ {
+  "id": "papa-wochenbettdepression",
+  "kat": "Papa",
+  "f": "Woran erkenne ich als Partner eine Wochenbettdepression?",
+  "k": [
+   "Partner Wochenbettdepression",
+   "Freundin traurig nach Geburt",
+   "Frau weint dauernd",
+   "Wochenbettdepression Anzeichen Partner",
+   "Wochenbettdepression erkennen",
+   "Papa Hilfe Depression",
+   "Partnerin Hilfe holen",
+   "Hilfe Wochenbett Partner",
+   "postpartale Depression Partner"
+  ],
+  "a": "Weint oder grübelt deine Partnerin länger als zwei bis drei Wochen nach der Geburt, kann das auf eine Wochenbettdepression hinweisen. Suche dann gemeinsam Hilfe bei Hausarzt, Hebamme, Kinderarzt oder Psychotherapie. Bei akuter Gefahr, zum Beispiel Verwirrtheit oder Gedanken, sich oder dem Kind etwas anzutun, ruf 144 oder 112.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Baby-Blues und Wochenbettdepression",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/nach-der-geburt/baby-blues-depression.html"
+   },
+   {
+    "t": "gesundheit.gv.at: Notruf- und Hotline-Nummern",
+    "u": "https://www.gesundheit.gv.at/service/notruf/hotline.html"
+   }
+  ]
+ },
+ {
+  "id": "vaterschaft",
+  "kat": "Behörden",
+  "f": "Wie erkenne ich als unverheirateter Vater die Vaterschaft an?",
+  "k": [
+   "Vaterschaftsanerkennung",
+   "Vaterschaft anerkennen",
+   "Vaterschaftsanerkenntnis",
+   "unverheiratet Vater",
+   "Vater eintragen Geburtsurkunde",
+   "Standesamt Vaterschaft",
+   "vor der Geburt anerkennen",
+   "Jugendamt Vaterschaft",
+   "Notar Vaterschaft",
+   "nicht verheiratet Baby"
+  ],
+  "a": "Du erkennst die Vaterschaft persönlich an, beim Standesamt, bei der Bezirkshauptmannschaft bzw. dem Magistrat (in Wien MA 11), beim Bezirksgericht oder bei einem Notar. Das geht meist bei der Geburtsanzeige, ist aber ohne Frist auch schon vor der Geburt möglich. Die Anerkennung selbst ist gratis, du brauchst Ausweis, Geburtsurkunde und Staatsbürgerschaftsnachweis, vor der Geburt auch den Eltern-Kind-Pass der Mutter.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Freiwillige Anerkennung der Vaterschaft",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/1/Seite.082400"
+   }
+  ]
+ },
+ {
+  "id": "obsorge",
+  "kat": "Behörden",
+  "f": "Wie bekommen unverheiratete Eltern die gemeinsame Obsorge?",
+  "k": [
+   "gemeinsame Obsorge",
+   "Obsorge unverheiratet",
+   "Sorgerecht",
+   "Obsorge Vater",
+   "Obsorgevereinbarung",
+   "Standesamt Obsorge",
+   "alleinige Obsorge Mutter",
+   "gemeinsames Sorgerecht",
+   "Obsorge beantragen",
+   "Obsorge Erklärung"
+  ],
+  "a": "Bei unverheirateten Eltern hat zunächst die Mutter die alleinige Obsorge. Beide Eltern können gemeinsam persönlich bei einem beliebigen Standesamt in Österreich die gemeinsame Obsorge erklären, nachdem die Vaterschaft anerkannt ist, das geht auch beim selben Termin. Die Erklärung ist einmalig möglich, wenn nicht schon ein Gericht entschieden hat.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Unverheiratete Eltern, gemeinsame Obsorge",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/3/3/1/Seite.182106"
+   },
+   {
+    "t": "oesterreich.gv.at: Freiwillige Anerkennung der Vaterschaft",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/1/Seite.082400"
+   }
+  ]
+ },
+ {
+  "id": "geburtsanzeige",
+  "kat": "Behörden",
+  "f": "Wer meldet die Geburt beim Standesamt?",
+  "k": [
+   "Geburtsanzeige",
+   "Anzeige der Geburt",
+   "Standesamt Geburt",
+   "Geburt melden",
+   "Spital meldet Geburt",
+   "innerhalb einer Woche",
+   "Vorname Kind melden",
+   "Hausgeburt melden",
+   "Unterlagen Geburt Standesamt",
+   "Geburt anmelden"
+  ],
+  "a": "Bei einer Geburt im Krankenhaus übernimmt in der Regel das Spital die Anzeige an das Standesamt, bei Hausgeburt Arzt oder Hebamme. Sie muss innerhalb einer Woche erfolgen und kostet nichts. Du gibst den Vornamen schriftlich bekannt und brauchst unter anderem Heiratsurkunde (oder Geburtsurkunde der Mutter bei Unverheirateten) und Staatsbürgerschaftsnachweise der Eltern.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Anzeige der Geburt",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/Seite.080900"
+   },
+   {
+    "t": "oesterreich.gv.at: Erstausstellung einer Geburtsurkunde",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/Seite.080100.html"
+   }
+  ]
+ },
+ {
+  "id": "geburtsurkunde",
+  "kat": "Behörden",
+  "f": "Wie bekomme ich die Geburtsurkunde für mein Baby?",
+  "k": [
+   "Geburtsurkunde",
+   "Geburtsurkunde beantragen",
+   "Standesamt Urkunde",
+   "Urkunde Baby",
+   "Erstausstellung",
+   "Babypoint",
+   "Geburtsurkunde Kosten",
+   "Geburtsurkunde online",
+   "Geburtsurkunde Wien",
+   "wann Geburtsurkunde"
+  ],
+  "a": "Nach der Geburtsanzeige stellt das Standesamt des Geburtsorts die Geburtsurkunde auf Antrag aus. In manchen Spitälern (Babypoint) bekommst du sie samt Meldezettel und Staatsbürgerschaftsnachweis gleich vor Ort, die Erstausstellung geht auch online über den Digitalen Babypoint. Die Geburtsurkunde brauchst du für Wochengeld, Kinderbetreuungsgeld und Familienzeitbonus.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Erstausstellung einer Geburtsurkunde",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/Seite.080100.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Anzeige der Geburt",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/Seite.080900"
+   },
+   {
+    "t": "oesterreich.gv.at: Wochengeld",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/5/1/wochengeld"
+   }
+  ]
+ },
+ {
+  "id": "meldezettel",
+  "kat": "Behörden",
+  "f": "Wie melde ich mein Neugeborenes an (Meldezettel)?",
+  "k": [
+   "Meldezettel Baby",
+   "Neugeborenes anmelden",
+   "Hauptwohnsitz Baby",
+   "Wohnsitz anmelden Kind",
+   "Meldezettel Neugeborenes",
+   "Anmeldung Baby Wohnsitz",
+   "Meldebestätigung",
+   "Meldezettel Kind",
+   "Baby Hauptwohnsitz"
+  ],
+  "a": "Die Wohnsitzanmeldung des Neugeborenen kann gleichzeitig mit der Geburtsanzeige beim Standesamt erfolgen, wenn du einen vollständig ausgefüllten Meldezettel vorlegst. Das Standesamt stellt auf Wunsch zur Geburtsurkunde auch einen Meldezettel aus.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Wohnsitzanmeldung eines Neugeborenen",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/Seite.080200.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Erstausstellung einer Geburtsurkunde",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/Seite.080100.html"
+   }
+  ]
+ },
+ {
+  "id": "staatsbuergerschaft",
+  "kat": "Behörden",
+  "f": "Wie bekommt mein Baby den Staatsbürgerschaftsnachweis?",
+  "k": [
+   "Staatsbürgerschaft Baby",
+   "Staatsbürgerschaftsnachweis Kind",
+   "österreichische Staatsbürgerschaft Neugeborenes",
+   "Nachweis Staatsbürgerschaft",
+   "Reisepass Baby",
+   "Staatsbürgerschaft Kind unverheiratet",
+   "Staatsbürgerschaft Baby Nachweis",
+   "Staatsbürger Kind",
+   "Pass Baby Staatsbürgerschaft",
+   "Baby Österreicher"
+  ],
+  "a": "Hat dein Kind die österreichische Staatsbürgerschaft, stellt das Standesamt auf Antrag neben der Geburtsurkunde auch den Staatsbürgerschaftsnachweis aus. Welche Staatsbürgerschaft das Kind bekommt, hängt von der der Eltern ab, Näheres klärt das Standesamt.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Staatsbürgerschaftsnachweis für ein Kind",
+    "u": "https://www.oesterreich.gv.at/themen/menschen_aus_anderen_staaten/staatsbuergerschaft/Seite.260200.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Erstausstellung einer Geburtsurkunde",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/Seite.080100.html"
+   }
+  ]
+ },
+ {
+  "id": "ecard-baby",
+  "kat": "Behörden",
+  "f": "Wann bekommt mein Baby die e-card?",
+  "k": [
+   "e-card Baby",
+   "e-card Kind",
+   "Sozialversicherungsnummer Baby",
+   "e-card Post",
+   "e-card noch nicht da",
+   "14 Tage e-card",
+   "e-card Neugeborenes",
+   "Digitaler Babypoint e-card",
+   "Arzt ohne e-card",
+   "Eltern-Kind-Pass statt e-card"
+  ],
+  "a": "Das Standesamt meldet die Geburt an die Sozialversicherung (ÖGK, BVAEB, SVS automatisch), danach liegt am selben Arbeitstag eine Sozialversicherungsnummer vor. Die e-card kommt per Post, ist sie nach 14 Tagen nicht da, melde dich bei der Sozialversicherung. Beim Arzt reicht bis dahin oft der Eltern-Kind-Pass, die e-card wird nachgereicht.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Meldung eines Neugeborenen bei der Sozialversicherung",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/Seite.080300"
+   }
+  ]
+ },
+ {
+  "id": "mitversicherung",
+  "kat": "Behörden",
+  "f": "Ist mein Baby bei mir mitversichert?",
+  "k": [
+   "Mitversicherung",
+   "Baby mitversichert",
+   "Kind krankenversichert",
+   "Krankenversicherung Baby",
+   "mitversichert Eltern",
+   "Mitversicherung beantragen",
+   "Kind bei Mutter mitversichert",
+   "Kind bei Vater mitversichert",
+   "Mitversicherung Meldung"
+  ],
+  "a": "Kinder sind in der Regel kraft Gesetz bei Mutter und/oder Vater mitversichert. Bei ÖGK, BVAEB und SVS meldet das Standesamt die Geburt automatisch, auch wenn nur ein Elternteil dort versichert ist. Bei anderen Versicherungen musst du selbst melden.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Meldung eines Neugeborenen bei der Sozialversicherung",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/Seite.080300"
+   }
+  ]
+ },
+ {
+  "id": "klinik-anmelden",
+  "kat": "Geburt",
+  "f": "Wann und wie melde ich mich in der Geburtsklinik an?",
+  "k": [
+   "Geburtsklinik anmelden",
+   "Spital anmelden",
+   "Entbindung anmelden",
+   "Anmeldung Geburt",
+   "wann anmelden Klinik",
+   "Wunschklinik",
+   "geburtsinfo.wien",
+   "Kliniksuche",
+   "Anmeldegespräch Klinik",
+   "Kreißsaal anmelden",
+   "Geburtsplatz"
+  ],
+  "a": "Melde dich so früh wie möglich an, jede Klinik hat eigene Fristen und Anmeldewege, frag direkt nach. In Wien kannst du online auf geburtsinfo.wien oder unter 1450 drei Wunschkliniken nennen und erfährst die Zuteilung bis zur 22. SSW. Krankenhäuser in deiner Nähe findest du auf kliniksuche.at.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Checkliste Spitalsgeburt",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsablauf/checkliste-spitalsgeburt.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Geburt im Spital, ambulant oder zu Hause",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/2/Seite.080004.html"
+   }
+  ]
+ },
+ {
+  "id": "hebamme-finden",
+  "kat": "Geburt",
+  "f": "Wie finde ich eine Hebamme und was ist der Unterschied zwischen Kassen- und Wahlhebamme?",
+  "k": [
+   "Hebamme finden",
+   "Kassenhebamme",
+   "Wahlhebamme",
+   "Hebammensuche",
+   "Hebamme Kosten",
+   "Beleghebamme",
+   "Hebamme Kostenerstattung",
+   "80 Prozent",
+   "Hebamme ohne Kassenvertrag",
+   "Hebamme Vertrag",
+   "freiberufliche Hebamme"
+  ],
+  "a": "Freiberufliche Hebammen findest du über hebammen.at. Die Krankenkasse übernimmt Wochenbettbesuche bei Hebammen mit Kassenvertrag. Hebammen ohne Kassenvertrag (Wahlhebammen) bezahlst du zunächst privat, bis zu 80 Prozent des Vertragstarifs können erstattet werden. Kontaktiere deine Wunschhebamme früh, bei Hausgeburt etwa ab der 20. SSW.",
+  "q": [
+   {
+    "t": "Österreichisches Hebammengremium",
+    "u": "https://www.hebammen.at"
+   },
+   {
+    "t": "gesundheit.gv.at: Wochenbett",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/nach-der-geburt/wochenbett.html"
+   },
+   {
+    "t": "gesundheit.gv.at: Checkliste Spitalsgeburt",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsablauf/checkliste-spitalsgeburt.html"
+   }
+  ]
+ },
+ {
+  "id": "geburtsvorbereitung",
+  "kat": "Geburt",
+  "f": "Brauche ich einen Geburtsvorbereitungskurs und wo finde ich ihn?",
+  "k": [
+   "Geburtsvorbereitungskurs",
+   "Geburtsvorbereitung",
+   "Geburtskurs",
+   "Kurs Geburt",
+   "Paarkurs",
+   "Vorbereitungskurs",
+   "Hebammenkurs",
+   "Eltern-Kind-Zentrum Kurs",
+   "Kurs Partner",
+   "Atemübungen Geburt",
+   "Wann Geburtskurs"
+  ],
+  "a": "Ein Kurs ist nicht verpflichtend, aber hilfreich, auch für den Partner. Geburtsvorbereitung bieten Hebammen, einzelne Krankenhäuser und Eltern-Kind-Zentren an, Termine findest du auf hebammen.at und kliniksuche.at. Zu Kosten und einem möglichen Kassenzuschuss gibt es keine einheitliche Auskunft, frag beim Anbieter und deiner Krankenkasse nach.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Geburtsvorbereitung (Beratungsstellen)",
+    "u": "https://www.gesundheit.gv.at/service/beratungsstellen/gesund-leben/eltern-kind/geburtsvorbereitung.html"
+   }
+  ]
+ },
+ {
+  "id": "ambulante-geburt",
+  "kat": "Geburt",
+  "f": "Was ist eine ambulante Geburt?",
+  "k": [
+   "ambulante Geburt",
+   "ambulant gebären",
+   "nach Hause nach Geburt",
+   "Entlassung nach wenigen Stunden",
+   "früh entlassen",
+   "Hebamme Nachbetreuung",
+   "Kinderarzt Hausbesuch",
+   "ambulante Entbindung"
+  ],
+  "a": "Bei der ambulanten Geburt bekommst du dein Kind im Krankenhaus und gehst nach wenigen Stunden heim, wenn es keine Komplikationen gibt. Vorher solltest du eine Hebamme und einen Kinderarzt organisieren, die Hebamme betreut dich mindestens fünf Tage, der Kinderarzt untersucht das Neugeborene zu Hause. Melde dich trotzdem rechtzeitig im Krankenhaus an.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Geburt im Spital, ambulant oder zu Hause",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/2/Seite.080004.html"
+   }
+  ]
+ },
+ {
+  "id": "hausgeburt",
+  "kat": "Geburt",
+  "f": "Kann ich zu Hause gebären?",
+  "k": [
+   "Hausgeburt",
+   "zu Hause gebären",
+   "Geburtshaus",
+   "Hausgeburt Hebamme",
+   "Hausgeburt Österreich",
+   "Hausgeburt Kosten",
+   "Hausgeburt Anzeige",
+   "Hausgeburt planen"
+  ],
+  "a": "Ja, besprich das mit deinem Arzt und berücksichtige deine Wohn- und Familiensituation. Du brauchst eine Hebamme für Schwangerschaft, Geburt und Wochenbett, such sie etwa bis zur 20. SSW. Bei einer Hausgeburt melden Arzt oder Hebamme die Geburt dem Standesamt.",
+  "q": [
+   {
+    "t": "oesterreich.gv.at: Geburt im Spital, ambulant oder zu Hause",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/2/Seite.080004.html"
+   },
+   {
+    "t": "gesundheit.gv.at: Checkliste Spitalsgeburt",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsablauf/checkliste-spitalsgeburt.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Anzeige der Geburt",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/Seite.080900"
+   }
+  ]
+ },
+ {
+  "id": "kaiserschnitt",
+  "kat": "Geburt",
+  "f": "Was sollte ich zum Kaiserschnitt wissen?",
+  "k": [
+   "Kaiserschnitt",
+   "Sectio",
+   "geplanter Kaiserschnitt",
+   "Notkaiserschnitt",
+   "Wunschkaiserschnitt",
+   "Kaiserschnitt Dauer",
+   "Kaiserschnitt Narkose",
+   "Spinalanästhesie",
+   "Kaiserschnitt Erholung",
+   "Kaiserschnitt Krankenhaus Tage",
+   "Kaiserschnitt Kosten"
+  ],
+  "a": "Man unterscheidet geplanten (primären), sekundären und Notkaiserschnitt. Meist bekommst du eine Spinal- oder Periduralanästhesie und bist wach, die Operation dauert etwa 30 bis 45 Minuten, eine Begleitperson kann dabei sein. Du bleibst etwa 5 bis 6 Tage im Spital, die Erholung dauert länger als nach vaginaler Geburt. Die Kosten übernimmt die Krankenversicherung über die e-card.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Kaiserschnitt",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsablauf/kaiserschnitt.html"
+   }
+  ]
+ },
+ {
+  "id": "kliniktasche",
+  "kat": "Geburt",
+  "f": "Was gehört in die Kliniktasche und wann packe ich sie?",
+  "k": [
+   "Kliniktasche",
+   "Krankenhaustasche",
+   "Kliniktasche packen",
+   "Checkliste Geburt",
+   "was mitnehmen Geburt",
+   "Kliniktasche Inhalt",
+   "Kliniktasche wann",
+   "Geburtstasche",
+   "Unterlagen Klinik",
+   "Eltern-Kind-Pass mitnehmen"
+  ],
+  "a": "Einen amtlichen Zeitpunkt zum Packen gibt es nicht, frag in deiner Klinik nach deren Packliste und plane vorsorglich ein. Auf jeden Fall dabei sein sollten Eltern-Kind-Pass, e-card und die Unterlagen für die Geburtsanzeige (zum Beispiel Heiratsurkunde bzw. Geburtsurkunde der Mutter, Staatsbürgerschaftsnachweise). Denk außerdem an die Babyschale fürs Auto.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Checkliste Spitalsgeburt",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsablauf/checkliste-spitalsgeburt.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Anzeige der Geburt",
+    "u": "https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/geburt-eines-kindes/3/1/Seite.080900"
+   },
+   {
+    "t": "ÖAMTC: Kindersitze",
+    "u": "https://www.oeamtc.at/kindersitze"
+   }
+  ]
+ },
+ {
+  "id": "wochenbett-dauer",
+  "kat": "Wochenbett",
+  "f": "Wie lange dauert das Wochenbett?",
+  "k": [
+   "Wochenbett Dauer",
+   "wie lange Wochenbett",
+   "Wochenbett Wochen",
+   "Frühwochenbett",
+   "Rückbildung Dauer",
+   "Erholung nach Geburt",
+   "6 bis 8 Wochen",
+   "Wochenbett Ruhe",
+   "nach der Geburt Erholung",
+   "Frühwochenbett 10 Tage"
+  ],
+  "a": "Das Wochenbett dauert durchschnittlich sechs bis acht Wochen, die ersten zehn Tage gelten als Frühwochenbett. In dieser Zeit erholt sich dein Körper von Schwangerschaft und Geburt. Gönn dir Ruhe, nach Kaiserschnitt oder größeren Geburtsverletzungen kann länger Schonung nötig sein.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Wochenbett",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/nach-der-geburt/wochenbett.html"
+   }
+  ]
+ },
+ {
+  "id": "wochenfluss",
+  "kat": "Wochenbett",
+  "f": "Wie lange dauert der Wochenfluss und was ist normal?",
+  "k": [
+   "Wochenfluss",
+   "Lochien",
+   "Blutung nach Geburt",
+   "Blutung Wochenbett",
+   "wie lange bluten",
+   "Wochenfluss Farbe",
+   "Tampons Wochenbett",
+   "Vorlagen Wochenbett",
+   "Wochenfluss Dauer",
+   "Wochenfluss Geruch",
+   "Nachwehen"
+  ],
+  "a": "Der Wochenfluss ist Wundsekret nach der Geburt: zuerst blutig, dann bräunlich, am Ende gelblich, und er nimmt ab, während sich die Gebärmutter zurückbildet. Nimm Binden statt Tampons, wechsle sie bei jedem Toilettengang und meide Vollbad und Schwimmen. Eine feste Enddauer nennt gesundheit.gv.at nicht, Menge, Farbe und Geruch beurteilt deine Hebamme, bei Unsicherheit melde dich bei ihr oder beim Arzt.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Wochenbett",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/nach-der-geburt/wochenbett.html"
+   }
+  ]
+ },
+ {
+  "id": "hebamme-wochenbett",
+  "kat": "Wochenbett",
+  "f": "Wie oft kommt die Hebamme nach der Geburt und wer zahlt das?",
+  "k": [
+   "Hebamme Hausbesuch",
+   "Wochenbettbetreuung",
+   "Hebamme nach Geburt",
+   "Hebammenbesuch Kassenleistung",
+   "5 Tage Hebamme",
+   "7 Besuche",
+   "Hebamme zahlt Kasse",
+   "Nachbetreuung Hebamme",
+   "Hebamme Kaiserschnitt",
+   "8 Wochen Hebamme",
+   "Hebammenbesuche Kosten"
+  ],
+  "a": "Die Krankenkasse bezahlt täglich einen Hausbesuch einer Vertragshebamme in den ersten fünf Tagen nach der Geburt (nach Kaiserschnitt, Früh- oder Mehrlingsgeburt sechs Tage). Bei Beschwerden zahlt sie bis acht Wochen nach der Geburt bis zu sieben weitere Besuche. Hebammen ohne Kassenvertrag werden privat bezahlt, bis zu 80 Prozent des Tarifs können erstattet werden.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Wochenbett",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/nach-der-geburt/wochenbett.html"
+   },
+   {
+    "t": "oesterreich.gv.at: Geburt im Spital, ambulant oder zu Hause",
+    "u": "https://www.oesterreich.gv.at/themen/familie_und_partnerschaft/geburt-eines-kindes/2/Seite.080004.html"
+   }
+  ]
+ },
+ {
+  "id": "babyblues",
+  "kat": "Wochenbett",
+  "f": "Was ist der Babyblues und wie unterscheidet er sich von einer Wochenbettdepression?",
+  "k": [
+   "Babyblues",
+   "Baby Blues",
+   "Heultage",
+   "Wochenbettdepression",
+   "postpartale Depression",
+   "traurig nach Geburt",
+   "Stimmungsschwankungen Wochenbett",
+   "weinen ohne Grund",
+   "Wochenbettpsychose",
+   "depressive Verstimmung",
+   "nach der Geburt weinen"
+  ],
+  "a": "Der Babyblues ist die mildeste Form der Stimmungstiefs, er beginnt meist in den ersten Tagen mit Weinen, Ängsten, Erschöpfung und Stimmungsschwankungen und vergeht in der Regel schnell ohne Behandlung. Hält die gedrückte Stimmung länger als zwei bis drei Wochen an, kann eine Wochenbettdepression dahinterstecken, die behandelt werden sollte. Eine Wochenbettpsychose ist ein psychiatrischer Notfall: ruf 144.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Baby-Blues und Wochenbettdepression",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/nach-der-geburt/baby-blues-depression.html"
+   }
+  ]
+ },
+ {
+  "id": "wochenbettdepression-hilfe",
+  "kat": "Wochenbett",
+  "f": "Wo bekomme ich Hilfe bei Wochenbettdepression?",
+  "k": [
+   "Hilfe Wochenbettdepression",
+   "Telefonnummer Hilfe",
+   "1450",
+   "144",
+   "142 Telefonseelsorge",
+   "Frühe Hilfen",
+   "Psychotherapie nach Geburt",
+   "Notfall psychisch",
+   "Sozialpsychiatrischer Notdienst",
+   "Anlaufstelle Depression Mutter",
+   "Hilfe Mama Kummer"
+  ],
+  "a": "Sprich mit Hausärztin, Hebamme, Kinderarzt oder einer Psychotherapeutin, auch Familien- und Frauenberatung, Eltern-Kind-Zentren und Frühe Hilfen (fruehehilfen.at) helfen. Telefonisch erreichst du die Gesundheitsberatung unter 1450, die Telefonseelsorge unter 142 und den Ärztefunkdienst unter 141, in Wien den Sozialpsychiatrischen Notdienst unter 01 313 30. In akuter Gefahr wähle 144 oder 112.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Baby-Blues und Wochenbettdepression",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/nach-der-geburt/baby-blues-depression.html"
+   },
+   {
+    "t": "gesundheit.gv.at: Notruf- und Hotline-Nummern",
+    "u": "https://www.gesundheit.gv.at/service/notruf/hotline.html"
+   }
+  ]
+ },
+ {
+  "id": "stillen",
+  "kat": "Wochenbett",
+  "f": "Wie funktioniert Stillen und wie lange wird empfohlen zu stillen?",
+  "k": [
+   "Stillen",
+   "stillen Anleitung",
+   "Stillempfehlung",
+   "6 Monate stillen",
+   "Anlegen",
+   "Stillposition",
+   "wunde Brustwarzen",
+   "Milchstau",
+   "Stillen Probleme",
+   "Brustentzündung",
+   "ausschließlich stillen"
+  ],
+  "a": "Die WHO empfiehlt, in den ersten sechs Monaten ausschließlich zu stillen. Halte das Baby Bauch an Bauch, führe seinen Kopf zur Brust und nicht umgekehrt, es soll Brustwarze und einen Teil des Warzenhofs fassen. Bei wunden Brustwarzen oder Milchstau hilft oft ein Wechsel der Stillposition und die Kontrolle des Anlegens. Bei Medikamenten frag vorher den Arzt.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Stillen",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/nach-der-geburt/baby/stillen1.html"
+   }
+  ]
+ },
+ {
+  "id": "stillberatung",
+  "kat": "Wochenbett",
+  "f": "Wo finde ich Stillberatung?",
+  "k": [
+   "Stillberatung",
+   "Stillberaterin",
+   "IBCLC",
+   "La Leche Liga",
+   "VSLÖ",
+   "Stillgruppe",
+   "Stillprobleme Hilfe",
+   "Stillambulanz",
+   "Laktationsberatung",
+   "Hebamme stillen",
+   "Stillen Hilfe"
+  ],
+  "a": "Hilfe gibt es bei Hebammen (hebammen.at), beim Verband der Still- und Laktationsberaterinnen Österreichs (VSLÖ, international zertifizierte IBCLC) und bei der La Leche Liga Österreich mit Stillgruppen. Eine Liste von Beratungsstellen steht in der Broschüre des Sozialministeriums \"Stillen, ein guter Beginn\".",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Stillen",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/nach-der-geburt/baby/stillen1.html"
+   },
+   {
+    "t": "Österreichisches Hebammengremium",
+    "u": "https://www.hebammen.at"
+   }
+  ]
+ },
+ {
+  "id": "screening",
+  "kat": "Baby",
+  "f": "Was ist das Neugeborenen-Screening und wann wird es gemacht?",
+  "k": [
+   "Neugeborenenscreening",
+   "Fersenblut",
+   "Stoffwechselscreening",
+   "Guthrie-Test",
+   "Blutabnahme Ferse",
+   "Fersenstich",
+   "Screening Baby",
+   "Stoffwechsel Baby",
+   "Mukoviszidose Test",
+   "36 bis 72 Stunden"
+  ],
+  "a": "Beim Neugeborenen-Screening wird aus der Ferse etwas Blut entnommen, um schwere angeborene Erkrankungen früh zu erkennen. Es braucht deine schriftliche Zustimmung und erfolgt 36 bis 72 Stunden nach der Geburt. Das Ergebnis liegt meist nach wenigen Tagen vor. Blut abnehmen dürfen zum Beispiel Kinderärzte, Hebammen und Krankenhäuser.",
+  "q": [
+   {
+    "t": "gesundheit.gv.at: Neugeborenen-Screening",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsablauf/neugeborenenscreening.html"
+   }
+  ]
+ },
+ {
+  "id": "hoerscreening",
+  "kat": "Baby",
+  "f": "Wird das Gehör meines Babys getestet?",
+  "k": [
+   "Hörscreening",
+   "Hörtest Baby",
+   "Gehör Neugeborene",
+   "Hörtest Neugeborenes",
+   "OAE",
+   "Hörstörung Baby",
+   "Hörscreening Eltern-Kind-Pass",
+   "erste Lebenswoche Hörtest"
+  ],
+  "a": "Ja, das Hörscreening ist im Eltern-Kind-Pass für die 1. bis 4. Lebenswoche vorgesehen und gehört zu den Basisuntersuchungen. Der Test ist schmerzfrei und geht auch im Schlaf. Ohne Test fallen Hörstörungen oft erst zwischen dem zweiten und vierten Lebensjahr auf.",
+  "q": [
+   {
+    "t": "Sozialministerium: Eltern-Kind-Pass",
+    "u": "https://www.sozialministerium.gv.at/ekp"
+   },
+   {
+    "t": "gesundheit.gv.at: Neugeborenen-Screening",
+    "u": "https://www.gesundheit.gv.at/leben/eltern/geburt/geburtsablauf/neugeborenenscreening.html"
+   }
+  ]
+ },
+ {
+  "id": "babyschale",
+  "kat": "Baby",
+  "f": "Brauche ich schon für die Heimfahrt aus der Klinik eine Babyschale?",
+  "k": [
+   "Babyschale",
+   "Autositz Baby",
+   "Maxi-Cosi",
+   "Kindersitz Neugeborenes",
+   "Heimfahrt Klinik",
+   "Reboarder",
+   "Kindersitz Pflicht",
+   "ÖAMTC Babyschale leihen",
+   "Airbag Beifahrersitz",
+   "i-Size",
+   "rückwärtsgerichtet"
+  ],
+  "a": "Ja, Kinder bis 14 Jahre und kleiner als 1,35 m brauchen in Österreich einen passenden Kindersitz, das gilt auch für die erste Fahrt. Neugeborene fahren in einer rückwärtsgerichteten Babyschale, laut ÖAMTC mindestens bis ca. 15 Monate oder 13 kg. Auf dem Beifahrersitz muss der Front-Airbag aus sein, besser ist die Rückbank. Der ÖAMTC verleiht Babyschalen für bis zu 18 Monate.",
+  "q": [
+   {
+    "t": "ÖAMTC: Kindersitze",
+    "u": "https://www.oeamtc.at/kindersitze"
+   }
+  ]
+ },
+ {
+  "id": "sicherer-schlaf",
+  "kat": "Baby",
+  "f": "Wie schläft mein Baby sicher (plötzlicher Kindstod vorbeugen)?",
+  "k": [
+   "sicherer Babyschlaf",
+   "plötzlicher Kindstod",
+   "SIDS",
+   "Schlafsack Baby",
+   "Rückenlage",
+   "Babybett",
+   "Raumtemperatur Baby",
+   "Kopfpolster",
+   "Baby Elternbett",
+   "Beistellbett",
+   "Baby Schlafposition"
+  ],
+  "a": "Lege dein Baby zum Schlafen auf den Rücken, in einen passenden Babyschlafsack, auf eine feste, ebene Matratze, ohne Kopfpolster und Stofftiere. Ideal ist eine Raumtemperatur von 18 bis 20 Grad ohne Überwärmung. Es sollte rauchfrei sein und im eigenen Bett im Schlafzimmer der Eltern schlafen, nicht im Elternbett.",
+  "q": [
+   {
+    "t": "Kinderärzte im Netz (ÖGKJ): Plötzlicher Kindstod",
+    "u": "https://www.kinderaerzte-im-netz.at/krankheiten/ploetzlicher-kindstod/"
+   },
+   {
+    "t": "Kinderärzte im Netz (ÖGKJ): Rückenlage auf fester Unterlage",
+    "u": "https://www.kinderaerzte-im-netz.at/news-archiv/artikel/news/rueckenlage-des-babys-auf-einer-ebenen-festen-unterlage-hilft-ploetzlichen-kindstod-zu-verhindern/"
+   },
+   {
+    "t": "Kinderärzte im Netz (ÖGKJ): Risikofaktoren vermeiden",
+    "u": "https://www.kinderaerzte-im-netz.at/news-archiv/artikel/news/ploetzlicher-kindstod-moeglichst-alle-bekannten-risikofaktoren-vermeiden/"
+   }
+  ]
+ }
+]
