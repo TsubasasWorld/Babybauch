@@ -269,25 +269,32 @@
     const t = L.todayStr();
     const offen = D.fristen.filter((f) => f.papa && !state.fristen[f.id]).map((f) => ({ f, d: fristDatum(f) })).sort((a, b) => (a.d < b.d ? -1 : 1)).slice(0, 3);
     if (!offen.length) return '';
-    return `<h3>Deine Fristen als Papa</h3><div class="card fristen-papa">${offen.map(({ f, d }) => `<div class="row" data-act="goto" data-v="termine"><div><b>${esc(f.t)}</b><div class="small muted">${fristWann(f, d)} · ${d < t ? '<span class="badge w">fällig</span>' : rel(L.diff(t, d))}</div></div><span class="muted">›</span></div>`).join('')}</div>`;
+    return `<h3>Deine Fristen als Papa</h3><div class="card">${offen.map(({ f, d }) => {
+      const tage = L.diff(t, d);
+      return `<div class="row frist" data-act="goto" data-v="termine"><div class="datum${tage <= 30 ? ' bald' : ''}"><b>${+d.slice(8, 10)}</b><span>${MONATE[+d.slice(5, 7) - 1].slice(0, 3)}</span></div>
+        <div class="inhalt"><b>${esc(f.t)}</b><div class="small muted">${tage < 0 ? '<span class="badge w">fällig</span>' : rel(tage)}${f.nach != null && !state.settings.geboren ? ' · nach der Geburt' : f.richtwert ? ' · Empfehlung' : ''}</div></div><span class="muted">›</span></div>`;
+    }).join('')}</div>`;
   }
+  const papaKarte = (titel, text, mehr) => `<div class="card papa-haupt"${mehr ? ' data-act="goto" data-v="woche"' : ''}><div class="kopf"><span class="rund">${ic('heart')}</span><h2>${titel}</h2></div><p>${esc(text)}</p>${mehr ? '<div class="mehr">Zur ganzen Woche ›</div>' : ''}</div>`;
   const fristWann = (f, d) => `${f.nach != null && !state.settings.geboren ? 'nach der Geburt, ' : ''}${f.richtwert ? 'am besten bis' : f.nach != null && !state.settings.geboren ? 'ca.' : 'bis'} ${fmt(d, 'kurz')}`;
 
   function vHeutePapa() {
     const s = st(), w = s.weeks >= 4 ? D.woche(s.weeks) : null, t = L.todayStr(), ms = L.mutterschutz(state.settings.et);
     const leftTxt = s.left > 0 ? `noch ${s.left} Tage` : s.left === 0 ? 'Geburtstermin ist heute!' : `${-s.left} Tage über dem Termin`;
     const x = w || D.fruehe;
-    return `<div class="card kopfzeile"><div><div class="kpi-l">SSW ${s.label} · ${s.ssw}. Woche</div><div class="status">${leftTxt}</div><div class="sub">Termin ${fmt(state.settings.et, 'jahr')}</div></div><div class="bar"><i style="width:${s.pct * 100}%"></i></div></div>
-      <div class="card tip papa-haupt"><h2>Für dich diese Woche</h2><p>${esc(x.partner)}</p></div>
-      <div class="card" data-act="goto" data-v="woche"><h2>Bei ihr gerade</h2><p>${esc(x.mama)}</p></div>
-      ${w ? `<div class="card size" data-act="goto" data-v="woche"><div class="fruit">${groesse(w.cm)}</div><div><div class="kpi-l">${babyName()} ist so groß wie</div><div class="kpi">${esc(w.vgl)}</div><div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>` : ''}
+    const tri = ['erstes', 'zweites', 'drittes'][s.tri - 1];
+    const kachel = (v, icn, label) => `<button class="kachel" data-act="tool" data-v="${v}">${ic(icn, 'i lg')}<span>${label}</span></button>`;
+    return `<div class="card papa-kopf"><div class="ring klein">${ring(s.pct)}<div class="c"><div class="big">${s.label}</div><div class="lbl">SSW</div></div></div>
+        <div><div class="status">${leftTxt}</div><div class="sub">${tri} Drittel · ${s.ssw}. Woche</div><div class="sub">Termin ${fmt(state.settings.et, 'jahr')}</div></div></div>
+      ${papaKarte('Für dich diese Woche', x.partner, true)}
+      <div class="kacheln">${kachel('termine', 'cal', 'Termine')}${s.weeks >= 36 ? kachel('wehen', 'timer', 'Wehen') : kachel('tasche', 'bag', 'Kliniktasche')}${kachel('frag', 'chat', 'Frag nach')}</div>
+      <div class="card duo" data-act="goto" data-v="woche">
+        <div class="teil"><div class="bild">${ic('heart', 'i lg')}</div><div><div class="kpi-l">Bei ihr gerade</div><div>${esc(x.mama)}</div></div></div>
+        ${w ? `<div class="teil"><div class="bild">${groesse(w.cm, 40)}</div><div><div class="kpi-l">${babyName()} ist so groß wie</div><div class="kpi">${esc(w.vgl)}</div><div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>` : ''}
+      </div>
       ${vPapaFristen()}
-      <div class="quick">
-        <button class="btn sec" data-act="tool" data-v="termine">${ic('cal')} Termine</button>
-        <button class="btn sec" data-act="tool" data-v="${s.weeks >= 36 ? 'wehen' : 'tasche'}">${s.weeks >= 36 ? ic('timer') + ' Wehen-Timer' : ic('bag') + ' Kliniktasche'}</button></div>
       ${vNaechste()}
       ${t < ms.start ? `<div class="card"><div class="kpi-l">Ihr Mutterschutz ab</div><div class="kpi">${fmt(ms.start, 'jahr')}</div><div class="small muted">${rel(L.diff(t, ms.start))}</div></div>` : ''}
-      <div class="card row" data-act="tool" data-v="frag"><div>${ic('chat')} <b>Frag nach</b><div class="small muted">z. B. „Darf ich Sushi essen?“ oder „Wann Papamonat anmelden?“</div></div><span class="muted">›</span></div>
       <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`;
   }
 
@@ -322,7 +329,7 @@
     return `<h1>Woche für Woche</h1>
       <div class="calnav"><button data-act="wo" data-v="-1" aria-label="Woche zurück">‹</button><div class="m center">Woche ${k}+${k === cur ? ' <span class="badge">jetzt</span>' : ''}<div class="small muted" style="font-weight:400">${k + 1}. SSW · ${k}+0 bis ${k}+6 · ${fmt(von, 'kurz')} – ${fmt(bis, 'kurz')}</div></div><button data-act="wo" data-v="1" aria-label="Woche vor">›</button></div>
       <div class="card size"><div class="fruit">${groesse(w.cm)}</div><div><div class="kpi-l">so groß wie</div><div class="kpi">${esc(w.vgl)}</div><div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>
-      ${papa() ? `<div class="card tip papa-haupt"><h2>Für dich</h2><p>${esc(w.partner)}</p></div>
+      ${papa() ? `${papaKarte('Für dich', w.partner)}
       <div class="card"><h2>Bei ihr</h2><p>${esc(w.mama)}</p></div>
       <div class="card"><h2>${babyName()}</h2><p>${esc(w.baby)}</p></div>
       <div class="card"><h2>Tipp für sie</h2><p>${esc(w.tipp)}</p></div>` : `<div class="card"><h2>${babyName()}</h2><p>${esc(w.baby)}</p></div>

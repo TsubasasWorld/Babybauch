@@ -197,8 +197,30 @@ svg.i path[d^="M8 5.5v13"], .i rect[x="6.5"][y="6.5"] { fill: currentColor; stro
 .calnav button, .back button { color: var(--text); }
 
 /* Papa-Modus und Abgleich */
-.kopfzeile .status { margin-top: 2px; }
-.papa-haupt p { font: 500 1.12rem/1.5 var(--serif); margin: 0; }
+.papa-kopf { display: flex; align-items: center; gap: 18px; }
+.papa-kopf .status { margin: 0 0 2px; }
+.ring.klein { width: 112px; height: 112px; flex: none; }
+.ring.klein .big { font-size: 1.7rem; }
+.ring.klein .lbl { font-size: .75rem; margin: 0; }
+.card.papa-haupt { background: var(--accent); border-color: transparent; color: var(--on); padding: 18px; }
+.papa-haupt .kopf { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.papa-haupt h2 { margin: 0; font-size: 1rem; }
+.papa-haupt .rund { width: 34px; height: 34px; border-radius: 50%; background: var(--on); color: var(--accent); display: flex; align-items: center; justify-content: center; flex: none; }
+.papa-haupt p { font: 500 1.2rem/1.5 var(--serif); margin: 0; }
+.papa-haupt .mehr { margin-top: 12px; font-size: .86rem; font-weight: 600; opacity: .85; }
+.kacheln { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+.kachel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .82rem; font-weight: 600; cursor: pointer; }
+.kachel .i { color: var(--accent); }
+.duo { cursor: pointer; padding: 4px 16px; }
+.duo .teil { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+.duo .teil + .teil { border-top: 1px solid var(--line); }
+.duo .bild { width: 48px; height: 48px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex: none; }
+.row.frist { justify-content: flex-start; cursor: pointer; }
+.frist .inhalt { flex: 1; }
+.datum { width: 48px; flex: none; text-align: center; border-radius: 12px; padding: 6px 0; background: var(--accent-soft); color: var(--accent); }
+.datum b { display: block; font: 600 1.25rem/1.1 var(--serif); }
+.datum span { font-size: .72rem; font-weight: 600; }
+.datum.bald { background: var(--warn-soft); color: var(--warn); }
 .fristen-papa { border-left: 3px solid var(--accent); border-radius: 6px var(--r) var(--r) 6px; }
 .votes button:disabled { opacity: .55; cursor: default; }
 
