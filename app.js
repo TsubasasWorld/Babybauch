@@ -1,7 +1,7 @@
 /* Babybauch – Oberfläche. Alle Daten bleiben auf diesem Gerät (localStorage, Fotos in IndexedDB). */
 (function () {
   'use strict';
-  const L = window.Logik, D = window.Daten, B = window.Bot, W = window.Wissen || [];
+  const L = window.Logik, D = window.Daten, B = window.Bot, W = window.Wissen || [], E = window.Essen;
   let botIdx = null, chat = []; // Verlauf nur im Speicher, wird nicht gesichert
   const PLAIN = 'babybauch_v1', ENC = 'babybauch_enc_v1';
   const $ = (s, el = document) => el.querySelector(s);
@@ -37,6 +37,7 @@
     close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
     import: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-4"/>',
     chat: '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.5v-3.5h0a2 2 0 0 1-1.5-2z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/>',
+    leaf: '<path d="M5 19c0-8 5-13.5 14-14-.5 9-6 14-14 14z"/><path d="M5 19 13 11"/>',
     export: '<path d="M12 4v11M7.5 8.5 12 4l4.5 4.5M5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-4"/>',
   };
   const ic = (k, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
@@ -318,6 +319,7 @@
       ${vNaechste()}
       ${t < ms.start ? `<div class="card"><div class="kpi-l">Mutterschutz ab</div><div class="kpi">${fmt(ms.start, 'jahr')}</div><div class="small muted">${rel(L.diff(t, ms.start))}</div></div>` :
         `<div class="card tip"><b>Mutterschutz läuft</b> seit ${fmt(ms.start, 'jahr')}. Jetzt zählt nur noch Ausruhen.</div>`}
+      ${(() => { const ms = meineSupps().taeglich, ok = einnahmeHeute(), n = ms.filter((x) => ok[x.id]).length; return ms.length ? `<div class="card row" data-act="tool" data-v="essen"><div>${ic(n === ms.length ? 'check' : 'leaf')} <b>Nährstoffe heute: ${n} von ${ms.length}</b><div class="small muted">${esc(ms.map((x) => x.t).join(', '))} · Essen & Nährstoffe</div></div><span class="muted">›</span></div>` : ''; })()}
       ${s.left <= 0 ? '' : `<div class="card row" data-act="tool" data-v="frag"><div>${ic('chat')} <b>Frag nach</b><div class="small muted">z. B. „Darf ich Sushi essen?“ oder „Wann Papamonat anmelden?“</div></div><span class="muted">›</span></div>
       <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`}`;
   }
@@ -342,6 +344,7 @@
 
   const TOOLS = [
     ['frag', 'chat', 'Frag nach', 'Antworten mit Quellen'],
+    ['essen', 'leaf', 'Essen & Nährstoffe', 'Was der Körper wann braucht'],
     ['termine', 'cal', 'Termine & Fristen', 'Eltern-Kind-Pass, Behördenwege'],
     ['tritte', 'feet', 'Tritte zählen', 'Bis 10 Bewegungen'],
     ['wehen', 'timer', 'Wehen-Timer', 'Dauer und Abstand'],
@@ -371,6 +374,7 @@
     if (id === 'fragen') return vFragen();
     if (id === 'rechner') return vRechner();
     if (id === 'frag') return vFrag();
+    if (id === 'essen') return vEssen();
     if (D.listen[id]) return vListe(id);
     return '';
   }
@@ -479,6 +483,38 @@
       <p class="small muted">${state.abgleich ? 'Tippe auf deine Herzen (0–3). Die anderen kommen mit dem Abgleich.' : 'Jeder vergibt 0–3 Herzen (antippen).'} Oben stehen eure gemeinsamen Favoriten.</p>
       ${list.map((n) => `<div class="card name"><div><b>${esc(n.n)}</b> <span class="muted">${n.g === 'w' ? 'Mädchen' : n.g === 'm' ? 'Bub' : ''}</span></div>
         <div class="votes"><button data-act="vote" data-id="${n.id}" data-k="a"${fremd('a')}>Mama <span>${herz(n.a)}</span></button><button data-act="vote" data-id="${n.id}" data-k="b"${fremd('b')}>Papa <span>${herz(n.b)}</span></button><button class="x-sm" data-act="nmdel" data-id="${n.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div></div>`).join('')}`;
+  }
+
+  /* ---------- Essen & Nährstoffe ---------- */
+  const quellen = (q) => `<div class="small muted q">Quelle: ${q.map((x) => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join(' · ')}</div>`;
+  function meineSupps() {
+    const k = state.settings.kost || 'alles', fs = state.settings.fisch || 'ja', w = st().weeks;
+    const pass = (x) => x.fuer === 'alle' || (x.fuer === 'vegan' && k === 'vegan') || (x.fuer === 'fischSelten' && (fs === 'selten' || k !== 'alles'));
+    return { taeglich: E.supplemente.filter((x) => pass(x) && !(x.bis != null && w > x.bis)), vorbei: E.supplemente.filter((x) => pass(x) && x.bis != null && w > x.bis), wennNoetig: E.supplemente.filter((x) => !pass(x)) };
+  }
+  function einnahmeHeute() { const t = L.todayStr(), e = state.einnahme || {}; return e.d === t ? e.ok || {} : {}; }
+  function vEssen() {
+    const s = st(), w = s.weeks, geb = !!state.settings.geboren, k = state.settings.kost || 'alles', fs = state.settings.fisch || 'ja';
+    const jetzt = geb ? null : E.phasen.find((p) => w >= p.von && w <= p.bis) || E.phasen[E.phasen.length - 1];
+    const ms = meineSupps(), ok = einnahmeHeute();
+    const chips = (id, wert, opts) => `<div class="chips" data-essen="${id}">${opts.map(([v, t]) => `<button class="chip${wert === v ? ' on' : ''}" data-act="essenset" data-k="${id}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    const supp = (x, haken) => `<div class="supp"><div class="supp-k">${haken && !papa() ? `<input type="checkbox" data-act="einnahme" data-v="${x.id}" ${ok[x.id] ? 'checked' : ''} aria-label="${esc(x.t)} heute genommen">` : ''}<div><b>${esc(x.t)}</b> <span class="badge">${esc(x.menge)}</span><p class="small">${esc(x.text)}</p>${quellen(x.q)}</div></div></div>`;
+    const portionen = E.portionen.length ? `<h3>Was am Tag auf den Teller kommt</h3><div class="card">${E.portionen.map((p) => `<div class="row"><div><b>${esc(p.t)}</b><div class="menge">${esc(p.menge)}</div><div class="small muted">${esc(p.bsp)}${p.grund ? ' · ' + esc(p.grund) : ''}</div></div></div>`).join('')}${quellen([...new Map(E.portionen.flatMap((p) => p.q).map((q) => [q.u, q])).values()])}</div>` : '';
+    const naehr = E.naehrstoffe.length ? `<h3>Weitere Nährstoffe</h3>${E.naehrstoffe.map((n) => `<div class="card"><b>${esc(n.t)}</b>${n.menge ? ` <span class="badge">${esc(n.menge)}</span>` : ''}<p class="small">${esc(n.text)}</p>${quellen(n.q)}</div>`).join('')}` : '';
+    const stillK = E.stillzeit.map((n) => `<div class="card"><b>${esc(n.t)}</b><p class="small">${esc(n.text)}</p>${quellen(n.q)}</div>`).join('');
+    const still = !E.stillzeit.length ? '' : geb ? `<h3>Jetzt in der Stillzeit</h3>${stillK}` : `<details class="aufklapp"><summary><h3>Später in der Stillzeit</h3></summary>${stillK}</details>`;
+    const zeit = `<h3>Wann der Körper was braucht</h3><div class="zeitleiste">${E.phasen.map((p) => `<div class="zl${jetzt === p ? ' jetzt' : ''}${!geb && w > p.bis ? ' vorbei' : ''}"><div class="zl-k"><b>${esc(p.t)}</b> <span class="small muted">${esc(p.kurz)}</span>${jetzt === p ? ' <span class="badge">jetzt</span>' : ''}</div><p class="small"><b>Kalorien:</b> ${esc(p.kcal)}</p><ul class="small">${p.punkte.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${quellen(p.q)}</div>`).join('')}</div>`;
+    return kopf('Essen & Nährstoffe') + `
+      ${jetzt ? `<div class="card tip"><div class="kpi-l">Jetzt, SSW ${s.label}</div><b>${esc(jetzt.kcal)}</b><ul class="small">${jetzt.punkte.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      <div class="card"><h2>${papa() ? 'Wie isst sie?' : 'Wie isst du?'}</h2>${chips('kost', k, [['alles', 'Alles'], ['vegetarisch', 'Vegetarisch'], ['vegan', 'Vegan']])}${k !== 'vegan' ? `<div class="small muted" style="margin:10px 0 6px">Fisch</div>${chips('fisch', fs, [['ja', '1 bis 2 Mal pro Woche'], ['selten', 'Selten oder nie']])}` : ''}</div>
+      ${geb ? '' : `<h3>${papa() ? 'Ihre Nährstoffe' : 'Deine Nährstoffe'}${!papa() && ms.taeglich.length ? ` <span class="badge${ms.taeglich.every((x) => ok[x.id]) ? ' ok' : ''}">heute ${ms.taeglich.filter((x) => ok[x.id]).length} von ${ms.taeglich.length}</span>` : ''}</h3>
+      <div class="card">${ms.taeglich.map((x) => supp(x, true)).join('') || '<p class="small muted">Keine täglichen Ergänzungen nötig.</p>'}</div>
+      <h3>Nur wenn nötig</h3><div class="card">${ms.wennNoetig.map((x) => supp(x, false)).join('')}${ms.vorbei.map((x) => supp(x, false)).join('')}</div>
+      <p class="small muted">Kein Präparat ohne Rücksprache: Ärztin, Hebamme oder Apotheke sagen dir, was zu deinen Blutwerten passt.</p>`}
+      ${portionen}${zeit}${naehr}
+      <h3>Meiden</h3><div class="card">${E.meiden.map(([a, b]) => `<div class="row"><div><b>${esc(a)}</b><div class="small muted">${esc(b)}</div></div></div>`).join('')}${quellen(E.meidenQ)}<button class="btn ghost full" data-act="tool" data-v="frag" style="margin-top:8px">${ic('chat')} Zu einem Lebensmittel fragen</button></div>
+      ${still}
+      <p class="small muted center">Kein Medizinprodukt. Allgemeine Empfehlungen, keine persönliche Beratung.</p>`;
   }
 
   /* ---------- Fragebot ---------- */
@@ -688,6 +724,8 @@
     switch (act) {
       case 'goto': tab = b.dataset.v === 'termine' ? 'tools' : b.dataset.v; tool = b.dataset.v === 'termine' ? 'termine' : null; render(); break;
       case 'tool': tab = 'tools'; tool = b.dataset.v; if (tool === 'frag') chat = []; render(); break; // Frag nach startet immer leer
+      case 'essenset': state.settings[b.dataset.k] = b.dataset.v; save(); render(); break;
+      case 'einnahme': { const t = L.todayStr(); if (!state.einnahme || state.einnahme.d !== t) state.einnahme = { d: t, ok: {} }; state.einnahme.ok[b.dataset.v] = b.checked; save(); render(); break; }
       case 'botneu': chat = []; render(); break;
       case 'botask': { const f = $('#botf').value.trim(); if (f) botFrage(f); break; }
       case 'botid': { const e = W.find((x) => x.id === b.dataset.v); if (e) botFrage(e.f, e); break; }

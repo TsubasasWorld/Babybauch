@@ -22,3 +22,6 @@ t('Bot: Absichten', () => {
   assert.strictEqual(B.absicht('Welche SSW bin ich').typ, 'stand');
 });
 console.log(`\n${n} Bot-Tests bestanden`);
+
+const E = require('../essen.js');
+t('Essen: Phasen lückenlos 0 bis 42, alles mit Quelle', () => { for (let w = 0; w <= 42; w++) assert.strictEqual(E.phasen.filter((p) => w >= p.von && w <= p.bis).length, 1, 'Woche ' + w); for (const x of [...E.phasen, ...E.supplemente, ...E.portionen, ...E.naehrstoffe, ...E.stillzeit]) assert.ok(x.q.length && x.q.every((q) => q.u.startsWith('https://')), x.id); });
