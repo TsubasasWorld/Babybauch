@@ -1,7 +1,7 @@
 /* Babybauch – Oberfläche. Alle Daten bleiben auf diesem Gerät (localStorage, Fotos in IndexedDB). */
 (function () {
   'use strict';
-  const L = window.Logik, D = window.Daten, B = window.Bot, W = window.Wissen || [], E = window.Essen, P = window.Plan;
+  const L = window.Logik, D = window.Daten, B = window.Bot, W = window.Wissen || [], E = window.Essen, P = window.Plan, PR = window.Praep;
   let botIdx = null, chat = []; // Verlauf nur im Speicher, wird nicht gesichert
   const PLAIN = 'babybauch_v1', ENC = 'babybauch_enc_v1';
   const $ = (s, el = document) => el.querySelector(s);
@@ -585,11 +585,29 @@
   function babyEintrag(x) { state.babylog = [Object.assign({ id: uid(), e: 0, seite: '', ml: 0, w: '' }, x)].concat(state.babylog || []).sort((a, b) => b.s - a.s); }
 
   /* ---------- Essen & Nährstoffe ---------- */
-  const quellen = (q) => `<div class="small muted q">Quelle: ${q.map((x) => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join(' · ')}</div>`;
+  const quellen = (q) => !q || !q.length ? '' : `<div class="small muted q">Quelle: ${q.map((x) => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join(' · ')}</div>`;
+  function praepAktiv() {
+    const id = state.settings.praep;
+    if (!id) return null;
+    if (id === 'eigen') { const e = state.settings.praepEigen || {}; return { id: 'eigen', name: e.name || 'Eigenes Präparat', dosis: 'laut Packung', w: e.w || {} }; }
+    return PR.liste.find((p) => p.id === id) || null;
+  }
   function meineSupps() {
-    const k = state.settings.kost || 'alles', fs = state.settings.fisch || 'ja', w = st().weeks;
+    const k = state.settings.kost || 'alles', fs = state.settings.fisch || 'ja', w = st().weeks, pr = praepAktiv(), weg = pr ? PR.ersetzt(pr) : [];
     const pass = (x) => x.fuer === 'alle' || (x.fuer === 'vegan' && k === 'vegan') || (x.fuer === 'fischSelten' && (fs === 'selten' || k !== 'alles'));
+    if (pr) { const r = meineSuppsOhne(k, fs, w, pass); return { taeglich: [{ id: 'praep', t: pr.name, menge: pr.dosis || 'laut Packung', text: weg.length ? 'Enthält schon ' + weg.map((i) => E.supplemente.find((x) => x.id === i).t).join(', ') + ', die musst du nicht extra nehmen.' : 'Dein Präparat laut Packung.', q: [] }].concat(r.taeglich.filter((x) => !weg.includes(x.id))), vorbei: r.vorbei, wennNoetig: r.wennNoetig.filter((x) => !weg.includes(x.id)) }; }
+    return meineSuppsOhne(k, fs, w, pass);
+  }
+  function meineSuppsOhne(k, fs, w, pass) {
     return { taeglich: E.supplemente.filter((x) => pass(x) && !(x.bis != null && w > x.bis)), vorbei: E.supplemente.filter((x) => pass(x) && x.bis != null && w > x.bis), wennNoetig: E.supplemente.filter((x) => !pass(x)) };
+  }
+  function vPraep(k, fs) {
+    const pr = praepAktiv(), id = state.settings.praep || '', e = state.settings.praepEigen || { w: {} };
+    const opts = '<option value="">Keins oder noch nicht gewählt</option>' + PR.liste.map((p) => `<option value="${esc(p.id)}"${p.id === id ? ' selected' : ''}>${esc(p.name)}</option>`).join('') + `<option value="eigen"${id === 'eigen' ? ' selected' : ''}>Anderes, selbst eintragen</option>`;
+    const eigen = id !== 'eigen' ? '' : `<div class="field"><span class="fl">Name</span><input type="text" data-pe="name" maxlength="60" value="${esc(e.name || '')}" placeholder="z. B. von der Packung"></div><p class="small muted">Werte pro Tag von der Packung eintragen, leer lassen wenn nicht drin.</p><div class="grid3">${PR.FELDER.map(([f, t, u]) => `<label class="field"><span class="fl">${esc(t)} (${u})</span><input type="number" inputmode="decimal" min="0" max="100000" step="any" data-pe="${f}" value="${e.w && e.w[f] != null ? esc(String(e.w[f])) : ''}"></label>`).join('')}</div>`;
+    const sym = { ok: ic('check'), info: '<span class="pr-i">i</span>', warn: ic('alert') };
+    const bew = !pr ? '' : `<div class="pr-tab">${PR.bewerten(pr, { kost: k, fisch: fs }).map((r) => `<div class="pr-z ${r.s}"><div class="pr-s">${sym[r.s]}</div><div><b>${esc(r.name)}</b> <span class="muted small">${r.wert ? esc(String(r.wert).replace('.', ',')) + ' ' + r.einheit : 'nicht drin'}</span><div class="small">${esc(r.t)}</div></div></div>`).join('')}</div>${pr.phase ? `<p class="small muted">Gedacht für: ${esc(pr.phase)} · Dosis: ${esc(pr.dosis || '')}</p>` : ''}${pr.u ? `<p class="small muted">Werte laut Hersteller (Stand Dezember 2026), Packung prüfen, Rezepturen ändern sich. <a href="${esc(pr.u)}" target="_blank" rel="noopener">Quelle</a></p>` : ''}`;
+    return `<h3>${papa() ? 'Ihr Präparat' : 'Dein Präparat'}</h3><div class="card"><select id="praepsel" class="full">${opts}</select>${eigen}${bew}${!pr ? '<p class="small muted">Wähl aus, was du nimmst. Die App vergleicht es mit der Studienlage und hakt danach nur noch eine Kapsel ab.</p>' : ''}</div>`;
   }
   function einnahmeHeute() { const t = L.todayStr(), e = state.einnahme || {}; return e.d === t ? e.ok || {} : {}; }
   function vEssen() {
@@ -606,6 +624,7 @@
     return kopf('Essen & Nährstoffe') + `
       ${jetzt ? `<div class="card tip"><div class="kpi-l">Jetzt, SSW ${s.label}</div><b>${esc(jetzt.kcal)}</b><ul class="small">${jetzt.punkte.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       <div class="card"><h2>${papa() ? 'Wie isst sie?' : 'Wie isst du?'}</h2>${chips('kost', k, [['alles', 'Alles'], ['vegetarisch', 'Vegetarisch'], ['vegan', 'Vegan']])}${k !== 'vegan' ? `<div class="small muted" style="margin:10px 0 6px">Fisch</div>${chips('fisch', fs, [['ja', '1 bis 2 Mal pro Woche'], ['selten', 'Selten oder nie']])}` : ''}</div>
+      ${geb ? '' : vPraep(k, fs)}
       ${geb ? '' : `<h3>${papa() ? 'Ihre Nährstoffe' : 'Deine Nährstoffe'}${!papa() && ms.taeglich.length ? ` <span class="badge${ms.taeglich.every((x) => ok[x.id]) ? ' ok' : ''}">heute ${ms.taeglich.filter((x) => ok[x.id]).length} von ${ms.taeglich.length}</span>` : ''}</h3>
       <div class="card">${ms.taeglich.map((x) => supp(x, true)).join('') || '<p class="small muted">Keine täglichen Ergänzungen nötig.</p>'}</div>
       <h3>Nur wenn nötig</h3><div class="card">${ms.wennNoetig.map((x) => supp(x, false)).join('')}${ms.vorbei.map((x) => supp(x, false)).join('')}</div>
@@ -895,6 +914,9 @@
     const act = map[e.target.id]; if (act) { const b = $(`[data-act="${act}"]`); if (b) b.click(); }
   });
   $('#view').addEventListener('change', async (e) => {
+    if (e.target.id === 'praepsel') { state.settings.praep = e.target.value; save(); render(); return; }
+    const pe = e.target.dataset && e.target.dataset.pe;
+    if (pe) { const x = state.settings.praepEigen = state.settings.praepEigen || { w: {} }; x.w = x.w || {}; if (pe === 'name') x.name = e.target.value.trim().slice(0, 60); else { const v = parseFloat(String(e.target.value).replace(',', '.')); if (isFinite(v) && v >= 0) x.w[pe] = v; else delete x.w[pe]; } save(); render(); return; }
     const gn = e.target.dataset && e.target.dataset.gn;
     if (gn) { state.planNotiz = state.planNotiz || {}; const v = e.target.value.trim().slice(0, 1000); if (v) state.planNotiz[gn] = v; else delete state.planNotiz[gn]; save(); return; }
     if (e.target.id === 'fotoin' && e.target.files[0]) {
