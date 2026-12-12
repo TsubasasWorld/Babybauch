@@ -274,3 +274,4 @@ textarea { width: 100%; }
   .plan-blatt { border: 0 !important; background: #fff !important; color: #000 !important; }
   .plan-blatt * { color: #000 !important; }
 }
+.studie { border-left: 3px solid var(--accent); padding-left: 8px; margin: 6px 0; }

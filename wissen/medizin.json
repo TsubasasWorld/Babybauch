@@ -543,7 +543,7 @@
    "Hämoglobin",
    "Eisenwert"
   ],
-  "a": "Der Eisenbedarf ist erhöht. Eisentabletten nimmst du laut Gesund ins Leben nur bei einem im Labor festgestellten Mangel. Hilfreich sind eisenreiche Kost (Hülsenfrüchte, Vollkorn, Fleisch) zusammen mit Vitamin-C-haltigen Lebensmitteln. Lass deine Werte von deiner Ärztin prüfen, sie entscheidet über ein Präparat.",
+  "a": "Der Eisenbedarf ist erhöht. Eisentabletten nimmst du laut Gesund ins Leben nur bei einem im Labor festgestellten Mangel. Hilfreich sind eisenreiche Kost (Hülsenfrüchte, Vollkorn, Fleisch) zusammen mit Vitamin-C-haltigen Lebensmitteln. Lass deine Werte von deiner Ärztin prüfen, sie entscheidet über ein Präparat. Große Studienübersichten (Cochrane) zeigen: Eisentabletten senken die Blutarmut am Ende der Schwangerschaft deutlich. Darum den Eisenwert früh und später nochmal messen lassen.",
   "q": [
    {
     "t": "Netzwerk Gesund ins Leben: Folsäure, Jod und Co.",
@@ -552,6 +552,10 @@
    {
     "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
     "u": "https://www.gesundheit.gv.at/leben/eltern/schwangerschaft/gesund-schwanger/ernaehrung-schwangerschaft.html"
+   },
+   {
+    "t": "Cochrane: Eisen in der Schwangerschaft",
+    "u": "https://pubmed.ncbi.nlm.nih.gov/26198451/"
    }
   ]
  },
@@ -569,7 +573,7 @@
    "Vitamin D Mangel",
    "Winter"
   ],
-  "a": "Gesundheit.gv.at schreibt, dass die WHO keine generelle Einnahme empfiehlt, sondern nur bei nachgewiesenem Mangel. Gesund ins Leben nennt 20 µg (800 IE) täglich für Frauen, die selten draußen sind, viel Haut bedecken oder eine dunklere Haut haben. Lass dich von deiner Ärztin beraten.",
+  "a": "Gesundheit.gv.at schreibt, dass die WHO keine generelle Einnahme empfiehlt, sondern nur bei nachgewiesenem Mangel. Gesund ins Leben nennt 20 µg (800 IE) täglich für Frauen, die selten draußen sind, viel Haut bedecken oder eine dunklere Haut haben. Lass dich von deiner Ärztin beraten. Laut Cochrane (2019) senkt Vitamin D wahrscheinlich das Risiko für Präeklampsie. Sehr hohe Dosen bringen keinen Zusatznutzen, mehr als 100 µg (4.000 IE) am Tag sind zu viel.",
   "q": [
    {
     "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
@@ -578,6 +582,10 @@
    {
     "t": "Netzwerk Gesund ins Leben: Folsäure, Jod und Co.",
     "u": "https://www.gesund-ins-leben.de/fuer-familien/fit-durch-die-schwangerschaft/folsaeure-jod-und-co/"
+   },
+   {
+    "t": "Cochrane: Vitamin D in der Schwangerschaft (2019)",
+    "u": "https://pubmed.ncbi.nlm.nih.gov/31348529/"
    }
   ]
  },
@@ -596,7 +604,7 @@
    "Rapsöl",
    "Fischkapseln"
   ],
-  "a": "Mit 1 bis 2 Fischportionen pro Woche deckst du den Bedarf in der Regel. Wer keinen Fisch isst, kann Raps-, Walnuss- oder Leinöl nehmen. Gesund ins Leben nennt etwa 200 mg DHA täglich, bei selten Fisch auch als Kapsel (Algenöl bei veganer Ernährung). Kläre ein Präparat vorher mit deiner Ärztin.",
+  "a": "Mit 1 bis 2 Fischportionen pro Woche deckst du den Bedarf in der Regel. Wer keinen Fisch isst, kann Raps-, Walnuss- oder Leinöl nehmen. Gesund ins Leben nennt etwa 200 mg DHA täglich, bei selten Fisch auch als Kapsel (Algenöl bei veganer Ernährung). Kläre ein Präparat vorher mit deiner Ärztin. Laut Cochrane (2018) senkt Omega-3 das Risiko für eine frühe Frühgeburt vor der 34. Woche um rund 40 %, vor allem bei Frauen, die wenig Fisch essen.",
   "q": [
    {
     "t": "gesundheit.gv.at: Ernährung in der Schwangerschaft",
@@ -609,6 +617,10 @@
    {
     "t": "Netzwerk Gesund ins Leben: Vegane Ernährung in der Schwangerschaft",
     "u": "https://www.gesund-ins-leben.de/fuer-fachkreise/familien-vor-und-in-der-schwangerschaft/handlungsempfehlungen/ernaehrung/vegetarische-und-vegane-ernaehrung-in-der-schwangerschaft/"
+   },
+   {
+    "t": "Cochrane: Omega-3 in der Schwangerschaft (2018)",
+    "u": "https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD003402.pub3"
    }
   ]
  },
