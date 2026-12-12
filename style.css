@@ -291,3 +291,6 @@ input[type=date]::-webkit-date-and-time-value, input[type=time]::-webkit-date-an
 .warnbox { border-left: 3px solid var(--warn); }
 .hilft textarea { margin-top: 8px; }
 .hilft p { margin: 6px 0 0; }
+.fuer-sie { border-left: 3px solid var(--accent); }
+.fuer-sie p { margin: 6px 0 10px; font-size: 1.05rem; }
+.fuer-sie.ok p { opacity: .7; }

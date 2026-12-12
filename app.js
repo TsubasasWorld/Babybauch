@@ -261,7 +261,7 @@
       <div class="sub">geboren am ${fmt(g, 'jahr')} · ${alt === 0 ? 'heute' : `${w ? w + ' Wo. ' : ''}${d} Tag${d === 1 ? '' : 'e'} alt`}</div></div>
       ${babyKnoepfe()}<button class="btn ghost full" data-act="tool" data-v="baby">Protokoll und Tagesübersicht ›</button>
       ${alt <= 56 ? `<div class="card row" data-act="tool" data-v="wochenbett"><div>${ic('home')} <b>Wochenbett: Woche ${w + 1} von etwa 8</b><div class="small muted">${papa() ? 'Warnzeichen bei ihr, und wie es dir geht' : 'Was normal ist, Warnzeichen, Hebammenbesuche'}</div></div><span class="muted">›</span></div>` : ''}
-      ${papa() ? hilftKarte() : ''}
+      ${papa() ? fuerSieKarte() + hilftKarte() : ''}
       ${papa() ? vPapaFristen() : ''}
       <div class="card"><h2>${papa() ? 'Ihre Schutzfrist' : 'Schutzfrist'}</h2><p>Mutterschutz bis <b>${fmt(ms.ende, 'jahr')}</b> ${ms.ende >= L.todayStr() ? `(${rel(L.diff(L.todayStr(), ms.ende))})` : ''}</p>
       <p class="small muted">${state.settings.lang ? '12 Wochen (Früh-, Mehrlings- oder Kaiserschnittgeburt).' : '8 Wochen. Bei Früh-, Mehrlings- oder Kaiserschnittgeburt 12 Wochen: unter Mehr umstellen.'}</p></div>
@@ -287,6 +287,13 @@
   const papaKarte = (titel, text, mehr) => `<div class="card papa-haupt"${mehr ? ' data-act="goto" data-v="woche"' : ''}><div class="kopf"><span class="rund">${ic('heart')}</span><h2>${titel}</h2></div><p>${esc(text)}</p>${mehr ? '<div class="mehr">Zur ganzen Woche ›</div>' : ''}</div>`;
   const fristWann = (f, d) => `${f.nach != null && !state.settings.geboren ? 'nach der Geburt, ' : ''}${f.richtwert ? 'am besten bis' : f.nach != null && !state.settings.geboren ? 'ca.' : 'bis'} ${fmt(d, 'kurz')}`;
 
+  function fuerSieKarte() {
+    const t = L.todayStr(), geb = state.settings.geboren, f = state.fuerSie && state.fuerSie.d === t ? state.fuerSie : { d: t, n: 0, ok: false };
+    let liste;
+    if (geb) { if (L.diff(geb, t) > 56) return ''; liste = PA.fuerSie.wb; } else { const w = st().weeks; liste = w < 13 ? PA.fuerSie.p1 : w < 27 ? PA.fuerSie.p2 : PA.fuerSie.p3; }
+    const tag = Math.floor(Date.parse(t) / 864e5), idee = liste[(tag + f.n) % liste.length];
+    return `<div class="card fuer-sie${f.ok ? ' ok' : ''}"><div class="kpi-l">${ic('heart')} Heute für sie</div><p>${esc(idee)}</p><div class="row-btns">${f.ok ? `<span class="small">${ic('check')} Erledigt, stark!</span>` : `<button class="btn sm" data-act="fsok">${ic('check')} Erledigt</button><button class="btn sm sec" data-act="fsneu">Andere Idee</button>`}</div></div>`;
+  }
   function hilftKarte() {
     const t = ((state.planNotiz || {}).mhilft || '').trim();
     if (papa()) return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Was ihr gerade hilft</div>${t ? `<p>${esc(t)}</p>` : '<p class="small muted">Noch nichts eingetragen. Sie kann es in ihrer App auf der Startseite schreiben, du siehst es nach dem Abgleich.</p>'}</div>`;
@@ -301,6 +308,7 @@
     return `<div class="card papa-kopf"><div class="ring klein">${ring(s.pct)}<div class="c"><div class="big">${s.label}</div><div class="lbl">SSW</div></div></div>
         <div><div class="status">${leftTxt}</div><div class="sub">${tri} Drittel · ${s.ssw}. Woche</div><div class="sub">Termin ${fmt(state.settings.et, 'jahr')}</div></div></div>
       ${s.weeks >= 36 ? `<button class="btn full los" data-act="tool" data-v="einsatz">${ic('car')} Es geht los</button>` : ''}
+      ${fuerSieKarte()}
       ${papaKarte('Für dich diese Woche', x.partner, true)}
       ${hilftKarte()}
       ${(() => { const h = state.haken.paufg || {}, o = PA.aufgaben.filter((y) => !h[y.id] && (y.ab == null || y.ab <= s.weeks)); return o.length ? `<div class="card row" data-act="tool" data-v="paufg"><div>${ic('list')} <b>Deine nächste Aufgabe</b><div class="small muted">${esc(o[0].t)}${o.length > 1 ? ` · noch ${o.length - 1} weitere` : ''}</div></div><span class="muted">›</span></div>` : ''; })()}
@@ -888,6 +896,7 @@
     const now = Date.now();
     switch (act) {
       case 'goto': tab = b.dataset.v === 'termine' ? 'tools' : b.dataset.v; tool = b.dataset.v === 'termine' ? 'termine' : null; render(); break;
+      case 'fsok': case 'fsneu': { const t = L.todayStr(); if (!state.fuerSie || state.fuerSie.d !== t) state.fuerSie = { d: t, n: 0, ok: false }; if (act === 'fsok') state.fuerSie.ok = true; else state.fuerSie.n++; save(); render(); break; }
       case 'tool': tab = 'tools'; tool = b.dataset.v; if (tool === 'frag') chat = []; render(); break; // Frag nach startet immer leer
       case 'kadd': { const n = $('#k-n').value.trim(), t = $('#k-t').value.trim(), a = $('#k-a').value; if (!n || !/^[+0-9 ()/.-]{3,30}$/.test(t)) { toast('Bitte Name und gültige Nummer eingeben.'); break; } state.kontakte = (state.kontakte || []).concat({ id: uid(), art: a, name: n.slice(0, 60), tel: t }); save(); render(); toast('Gespeichert'); break; }
       case 'kdel': if (confirm('Nummer löschen?')) { state.kontakte = state.kontakte.filter((k) => k.id !== id); save(); render(); } break;
