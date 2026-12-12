@@ -38,4 +38,17 @@ t('Abgleich: zweimal laden ändert nichts', () => { const m = mama0(), p = holen
 t('Abgleich: Geburtstermin ohne Stempel, Mama gilt', () => { const m = mama0(), p = leer('papa'); p.settings.et = '2027-07-07'; assert.strictEqual(holen(p, m).settings.et, '2027-06-01'); assert.strictEqual(holen(m, p).settings.et, '2027-06-01'); });
 t('Abgleich: Stempel bleibt neuer, auch wenn die andere Uhr vorgeht', () => { const s = leer('mama'); s.zeit['f|papa'] = 5000; aendern(s, 100, (x) => (x.fristen.papa = true)); assert.strictEqual(s.zeit['f|papa'], 5001); });
 t('Abgleich: fremde oder kaputte Einträge werden verworfen', () => { assert.throws(() => L.paketLesen({ app: 'babybauch', state: {} })); const o = L.paketLesen({ app: 'babybauch', art: 'abgleich', v: 1, von: 'mama', werte: { 't|"><x': { t: 'a', datum: '2027-01-01', zeit: '', notiz: '' }, 't|ok': { t: 'a', datum: '2027-01-01', zeit: '<img>', notiz: '' }, 'na|n1': 9, 'x|y': true, 's|et': 'morgen' }, zeit: {} }); assert.deepStrictEqual(o.werte, {}); });
+t('Abgleich: Nummern, Geburtsplan, Baby-Protokoll kommen an, Timer bleibt privat', () => {
+  const m = mama0(); const T = 1.8e12;
+  aendern(m, 100, (x) => { x.kontakte = [{ id: 'k1', art: 'kreisssaal', name: 'Kreißsaal LKH', tel: '+43 1 234' }]; x.plan = { nachhaut: true }; x.planNotiz = { gesund: 'Penicillin' }; x.babylog = [{ id: 'b1', typ: 'stillen', s: T, e: T + 6e5, seite: 'l', ml: 0, w: '' }, { id: 'b2', typ: 'windel', s: T + 7e5, e: 0, seite: '', ml: 0, w: 'nass' }]; x.babyAktiv = { typ: 'schlaf', s: T }; });
+  const p = holen(leer('papa'), m);
+  assert.strictEqual(p.kontakte[0].tel, '+43 1 234'); assert.ok(p.plan.nachhaut); assert.strictEqual(p.planNotiz.gesund, 'Penicillin');
+  assert.deepStrictEqual(p.babylog.map((x) => x.id), ['b2', 'b1']); assert.strictEqual(p.babyAktiv, undefined);
+});
+t('Abgleich: gelöschter Baby-Eintrag bleibt gelöscht', () => {
+  const T = 1.8e12, m = mama0(); aendern(m, 100, (x) => { x.babylog = [{ id: 'b1', typ: 'flasche', s: T, e: 0, seite: '', ml: 90, w: '' }]; });
+  const p = holen(leer('papa'), m); aendern(p, 200, (x) => { x.babylog = []; });
+  assert.strictEqual(holen(m, p).babylog.length, 0);
+});
+t('Abgleich: kaputte Nummer oder Baby-Eintrag wird verworfen', () => { const o = L.paketLesen({ app: 'babybauch', art: 'abgleich', v: 1, von: 'mama', werte: { 'k|x1': { art: 'kreisssaal', name: 'A', tel: 'javascript:1' }, 'b|x2': { typ: 'stillen', s: 5, e: 0, seite: '', ml: 0, w: '' }, 'gp|<b>': true }, zeit: {} }); assert.deepStrictEqual(o.werte, {}); });
 console.log(`\n${n} Tests bestanden`);

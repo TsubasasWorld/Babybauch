@@ -1,7 +1,7 @@
 /* Babybauch – Oberfläche. Alle Daten bleiben auf diesem Gerät (localStorage, Fotos in IndexedDB). */
 (function () {
   'use strict';
-  const L = window.Logik, D = window.Daten, B = window.Bot, W = window.Wissen || [], E = window.Essen;
+  const L = window.Logik, D = window.Daten, B = window.Bot, W = window.Wissen || [], E = window.Essen, P = window.Plan;
   let botIdx = null, chat = []; // Verlauf nur im Speicher, wird nicht gesichert
   const PLAIN = 'babybauch_v1', ENC = 'babybauch_enc_v1';
   const $ = (s, el = document) => el.querySelector(s);
@@ -50,6 +50,7 @@
     settings: { rolle: 'mama', et: null, baby: '', startKg: null, cm: null, zwillinge: false, geboren: null, lang: false },
     termine: [], ekp: {}, fristen: {}, haken: {}, eigeneItems: {}, gewicht: [], tagebuch: {},
     tritte: [], trittAktiv: null, wehen: [], namen: [], fragen: [], zeit: {}, abgleich: null,
+    kontakte: [], plan: {}, planNotiz: {}, babylog: [], babyAktiv: null,
   });
   let state = fresh();
   let cryptoKey = null, cryptoSalt = null;
@@ -185,6 +186,7 @@
     if (tab === 'tools' && tool === 'wehen' && state.wehen.some((w) => !w.e)) tick = setInterval(() => { const el = $('#wlive'); if (el) { const a = state.wehen.find((w) => !w.e); el.textContent = a ? L.fmtDauer((Date.now() - a.s) / 1000) : ''; } }, 500);
     if (tab === 'tools' && tool === 'tritte' && state.trittAktiv) tick = setInterval(() => { const el = $('#tlive'); if (el) el.textContent = L.fmtDauer((Date.now() - state.trittAktiv.s) / 1000); }, 1000);
     if (tab === 'tools' && tool === 'fotos') ladeFotos();
+    if (state.babyAktiv && $('#blive')) tick = setInterval(() => { const el = $('#blive'); if (el && state.babyAktiv) el.textContent = L.fmtDauer((Date.now() - state.babyAktiv.s) / 1000); }, 1000);
     if (tab === 'tools' && tool === 'rechner') bindRechner();
     window.scrollTo(0, 0);
   }
@@ -254,6 +256,7 @@
     const w = Math.floor(alt / 7), d = alt % 7;
     return `<div class="card hero"><div class="mark">${ic('heart', 'i xl')}</div><div class="status">${babyName()} ist da!</div>
       <div class="sub">geboren am ${fmt(g, 'jahr')} · ${alt === 0 ? 'heute' : `${w ? w + ' Wo. ' : ''}${d} Tag${d === 1 ? '' : 'e'} alt`}</div></div>
+      ${babyKnoepfe()}<button class="btn ghost full" data-act="tool" data-v="baby">Protokoll und Tagesübersicht ›</button>
       ${papa() ? vPapaFristen() : ''}
       <div class="card"><h2>${papa() ? 'Ihre Schutzfrist' : 'Schutzfrist'}</h2><p>Mutterschutz bis <b>${fmt(ms.ende, 'jahr')}</b> ${ms.ende >= L.todayStr() ? `(${rel(L.diff(L.todayStr(), ms.ende))})` : ''}</p>
       <p class="small muted">${state.settings.lang ? '12 Wochen (Früh-, Mehrlings- oder Kaiserschnittgeburt).' : '8 Wochen. Bei Früh-, Mehrlings- oder Kaiserschnittgeburt 12 Wochen: unter Mehr umstellen.'}</p></div>
@@ -344,7 +347,10 @@
 
   const TOOLS = [
     ['frag', 'chat', 'Frag nach', 'Antworten mit Quellen'],
+    ['nummern', 'phone', 'Wichtige Nummern', 'Kreißsaal, Hebamme, Ärztin'],
+    ['baby', 'heart', 'Baby-Tracker', 'Stillen, Fläschchen, Windeln, Schlaf'],
     ['essen', 'leaf', 'Essen & Nährstoffe', 'Was der Körper wann braucht'],
+    ['plan', 'pen', 'Geburtsplan', 'Wünsche für die Klinik'],
     ['termine', 'cal', 'Termine & Fristen', 'Eltern-Kind-Pass, Behördenwege'],
     ['tritte', 'feet', 'Tritte zählen', 'Bis 10 Bewegungen'],
     ['wehen', 'timer', 'Wehen-Timer', 'Dauer und Abstand'],
@@ -375,6 +381,10 @@
     if (id === 'rechner') return vRechner();
     if (id === 'frag') return vFrag();
     if (id === 'essen') return vEssen();
+    if (id === 'nummern') return vNummern();
+    if (id === 'plan') return vPlan();
+    if (id === 'planzeigen') return vPlanZeigen();
+    if (id === 'baby') return vBaby();
     if (D.listen[id]) return vListe(id);
     return '';
   }
@@ -485,6 +495,95 @@
         <div class="votes"><button data-act="vote" data-id="${n.id}" data-k="a"${fremd('a')}>Mama <span>${herz(n.a)}</span></button><button data-act="vote" data-id="${n.id}" data-k="b"${fremd('b')}>Papa <span>${herz(n.b)}</span></button><button class="x-sm" data-act="nmdel" data-id="${n.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div></div>`).join('')}`;
   }
 
+  /* ---------- Wichtige Nummern ---------- */
+  const KARTEN = { kreisssaal: 'Kreißsaal', hebamme: 'Hebamme', gyn: 'Gynäkologin', kinderarzt: 'Kinderärztin', sonst: 'Sonstige' };
+  const telHref = (t) => 'tel:' + String(t).replace(/[^+0-9]/g, '');
+  const kreisssaal = () => (state.kontakte || []).find((k) => k.art === 'kreisssaal');
+  function anrufKnoepfe(mitNotruf) {
+    const k = kreisssaal();
+    return `<div class="anruf">${k ? `<a class="btn" href="${telHref(k.tel)}">${ic('phone')} Kreißsaal anrufen</a>` : `<button class="btn sec" data-act="tool" data-v="nummern">${ic('phone')} Kreißsaal-Nummer eintragen</button>`}${mitNotruf ? `<a class="btn sec" href="tel:144">${ic('phone')} 144</a>` : ''}</div>`;
+  }
+  function vNummern() {
+    const ks = state.kontakte || [];
+    const zeile = (name, sub, tel, id) => `<div class="row"><div><b>${esc(name)}</b><div class="small muted">${esc(sub)} · ${esc(tel)}</div></div><div class="row-btns">${id ? `<button class="x-sm" data-act="kdel" data-id="${id}" aria-label="löschen">${ic('close', 'i sm')}</button>` : ''}<a class="btn sm" href="${telHref(tel)}" aria-label="${esc(name)} anrufen">${ic('phone')}</a></div></div>`;
+    return kopf('Wichtige Nummern') + `
+      ${kreisssaal() ? '' : '<div class="card tip small"><b>Trag die Nummer vom Kreißsaal eurer Klinik ein.</b> Dann ruft ihr im Ernstfall mit einem Tipp an, auch aus dem Fragebot. Die Nummer steht auf der Website der Klinik oder im Anmeldegespräch.</div>'}
+      <div class="card">${zeile('Rettung', 'Notruf', '144')}${zeile('Gesundheitsberatung', 'rund um die Uhr, Österreich', '1450')}</div>
+      ${ks.length ? `<div class="card">${Object.keys(KARTEN).flatMap((a) => ks.filter((k) => k.art === a).map((k) => zeile(k.name, KARTEN[a], k.tel, k.id))).join('')}</div>` : ''}
+      <div class="card"><h2>Nummer hinzufügen</h2>
+        <div class="field"><span class="fl">Wer?</span><select id="k-a">${Object.entries(KARTEN).map(([v, t]) => `<option value="${v}"${!kreisssaal() && v === 'kreisssaal' ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+        <div class="field"><span class="fl">Name</span><input type="text" id="k-n" maxlength="60" placeholder="z. B. Kreißsaal LKH, Hebamme Anna"></div>
+        <div class="field"><span class="fl">Telefonnummer</span><input type="tel" id="k-t" maxlength="30" placeholder="z. B. +43 1 234 5678"></div>
+        <button class="btn full" data-act="kadd">Speichern</button></div>
+      <p class="small muted center">Die Nummern kommen beim Abgleich auch aufs andere Handy.</p>`;
+  }
+
+  /* ---------- Geburtsplan ---------- */
+  function vPlan() {
+    const p = state.plan || {}, n = state.planNotiz || {}, anz = Object.values(p).filter(Boolean).length;
+    return kopf('Geburtsplan') + `<div class="card tip small">Kreuz an, was dir wichtig ist. Das ist kein Vertrag, sondern eine Gesprächsgrundlage: besprecht den Plan beim Anmeldegespräch in der Klinik oder mit der Hebamme. Manches hängt davon ab, wie die Geburt verläuft.</div>
+      ${P.gruppen.map((g) => `<h3>${esc(g.t)}</h3><div class="card">${g.o.map(([id, t]) => `<label class="row check"><input type="checkbox" data-act="gp" data-v="${id}" ${p[id] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('')}</div>`).join('')}
+      <h3>Notizen</h3><div class="card">${P.felder.map(([id, t, ph]) => `<div class="field"><span class="fl">${esc(t)}</span><textarea data-gn="${id}" rows="2" maxlength="1000" placeholder="${esc(ph)}">${esc(n[id] || '')}</textarea></div>`).join('')}</div>
+      <button class="btn full" data-act="tool" data-v="planzeigen">${ic('check')} Plan ansehen, drucken, teilen (${anz} Wünsche)</button>`;
+  }
+  function planText() {
+    const p = state.plan || {}, n = state.planNotiz || {}, s = st();
+    const kopfz = `Geburtsplan${state.settings.baby ? ' für ' + state.settings.baby : ''}\nErrechneter Termin: ${fmt(state.settings.et, 'jahr')}${state.settings.geboren ? '' : ` (heute SSW ${s.label})`}`;
+    const teile = P.gruppen.map((g) => ({ t: g.t, xs: g.o.filter(([id]) => p[id]).map(([, t]) => t) })).filter((g) => g.xs.length);
+    const notiz = P.felder.filter(([id]) => n[id]).map(([id, t]) => ({ t, v: n[id] }));
+    return { kopfz, teile, notiz };
+  }
+  function vPlanZeigen() {
+    const { kopfz, teile, notiz } = planText();
+    return `<div class="noprint">${kopf('Unser Geburtsplan')}</div><div class="card plan-blatt"><h2>${esc(kopfz.split('\n')[0])}</h2><p class="small muted">${esc(kopfz.split('\n')[1])}</p>
+      ${teile.length || notiz.length ? '' : '<p class="muted">Noch nichts angekreuzt.</p>'}
+      ${teile.map((g) => `<h3>${esc(g.t)}</h3><ul>${g.xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
+      ${notiz.map((x) => `<h3>${esc(x.t)}</h3><p>${esc(x.v)}</p>`).join('')}
+      <p class="small muted">Das sind unsere Wünsche. Wenn es medizinisch nötig ist, vertrauen wir auf euer Team und bitten darum, informiert zu werden.</p></div>
+      <div class="grid2 noprint"><button class="btn sec" data-act="plandruck">Drucken / PDF</button><button class="btn" data-act="planteilen">Teilen</button></div>`;
+  }
+
+  /* ---------- Baby-Tracker ---------- */
+  const BT = { stillen: 'Stillen', flasche: 'Fläschchen', windel: 'Windel', schlaf: 'Schlaf' };
+  const SEITE = { l: 'links', r: 'rechts', b: 'beide' };
+  const dauer = (ms) => { const m = Math.round(ms / 60000); return m < 60 ? `${m} Min.` : `${Math.floor(m / 60)} h ${m % 60} Min.`; };
+  const tagVon = (ms) => L.todayStr(new Date(ms));
+  function babyStand() {
+    const log = state.babylog || [], jetzt = Date.now(), t = L.todayStr();
+    const mahl = log.find((x) => x.typ === 'stillen' || x.typ === 'flasche');
+    const letzteSeite = (log.find((x) => x.typ === 'stillen' && x.seite) || {}).seite;
+    const heute = log.filter((x) => tagVon(x.s) === t);
+    return {
+      mahl, seiteNaechste: letzteSeite === 'l' ? 'r' : letzteSeite === 'r' ? 'l' : '',
+      seitVor: mahl ? jetzt - (mahl.e || mahl.s) : null,
+      mahlzeiten: heute.filter((x) => x.typ === 'stillen' || x.typ === 'flasche').length,
+      ml: heute.filter((x) => x.typ === 'flasche').reduce((a, x) => a + (x.ml || 0), 0),
+      nass: heute.filter((x) => x.typ === 'windel' && x.w !== 'voll').length, voll: heute.filter((x) => x.typ === 'windel' && x.w !== 'nass').length,
+      schlaf: heute.filter((x) => x.typ === 'schlaf' && x.e).reduce((a, x) => a + x.e - x.s, 0),
+    };
+  }
+  function babyKnoepfe() {
+    const a = state.babyAktiv, b = babyStand();
+    if (a) return `<div class="card baby-aktiv"><div class="kpi-l">${BT[a.typ]}${a.seite ? ' ' + SEITE[a.seite] : ''} läuft seit ${uhr(a.s)}</div><div class="kpi" id="blive">${L.fmtDauer((Date.now() - a.s) / 1000)}</div>
+      ${a.typ === 'stillen' ? `<div class="chips">${['l', 'r'].map((x) => `<button class="chip${a.seite === x ? ' on' : ''}" data-act="bseite" data-v="${x}">${SEITE[x]}</button>`).join('')}</div>` : ''}
+      <div class="grid2" style="margin-top:10px"><button class="btn" data-act="bstop">${ic('stop')} Fertig</button><button class="btn ghost" data-act="babbruch">Verwerfen</button></div></div>`;
+    return `<div class="card"><div class="small muted" style="margin-bottom:8px">${b.mahl ? `Letzte Mahlzeit vor <b>${dauer(b.seitVor)}</b> (${BT[b.mahl.typ]}${b.mahl.seite ? ', ' + SEITE[b.mahl.seite] : ''}${b.mahl.ml ? ', ' + b.mahl.ml + ' ml' : ''})${b.seiteNaechste ? ` · nächstes Mal <b>${SEITE[b.seiteNaechste]}</b>` : ''}` : 'Noch nichts eingetragen.'}</div>
+      <div class="grid2"><button class="btn${b.seiteNaechste === 'l' ? '' : ' sec'}" data-act="bstart" data-t="stillen" data-v="l">${ic('play')} Stillen links</button><button class="btn${b.seiteNaechste === 'r' ? '' : ' sec'}" data-act="bstart" data-t="stillen" data-v="r">${ic('play')} Stillen rechts</button></div>
+      <div class="grid2" style="margin-top:8px"><div class="field" style="margin:0"><input type="number" id="b-ml" inputmode="numeric" min="5" max="500" step="5" placeholder="ml"></div><button class="btn sec" data-act="bflasche">Fläschchen</button></div>
+      <div class="grid3" style="margin-top:8px"><button class="btn sec" data-act="bwindel" data-v="nass">Windel nass</button><button class="btn sec" data-act="bwindel" data-v="voll">Windel voll</button><button class="btn sec" data-act="bwindel" data-v="beides">beides</button></div>
+      <button class="btn sec full" style="margin-top:8px" data-act="bstart" data-t="schlaf" data-v="">${ic('play')} Schlaf startet</button></div>`;
+  }
+  function vBaby() {
+    const log = state.babylog || [], b = babyStand();
+    const tage = []; log.slice(0, 80).forEach((x) => { const d = tagVon(x.s); let g = tage.find((y) => y.d === d); if (!g) tage.push(g = { d, xs: [] }); g.xs.push(x); });
+    const zeile = (x) => `<div class="row"><div><b>${uhr(x.s)}${x.e ? '–' + uhr(x.e) : ''}</b> ${BT[x.typ]}${x.seite ? ' ' + SEITE[x.seite] : ''}${x.ml ? ' · ' + x.ml + ' ml' : ''}${x.w ? ' · ' + x.w : ''}${x.e ? ` <span class="small muted">(${dauer(x.e - x.s)})</span>` : ''}</div><button class="x-sm" data-act="bdel" data-id="${x.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div>`;
+    return kopf('Baby-Tracker') + (state.settings.geboren ? '' : '<div class="card tip small">Der Tracker ist für die Zeit nach der Geburt. Sobald ihr unter Mehr das Geburtsdatum eintragt, erscheint er auch auf der Startseite.</div>') + babyKnoepfe() + `
+      <div class="card"><h2>Heute</h2><div class="grid3 center"><div><div class="kpi">${b.mahlzeiten}</div><div class="small muted">Mahlzeiten${b.ml ? '<br>' + b.ml + ' ml' : ''}</div></div><div><div class="kpi">${b.nass}/${b.voll}</div><div class="small muted">Windeln nass/voll</div></div><div><div class="kpi">${b.schlaf ? dauer(b.schlaf).replace(' Min.', 'm') : '0'}</div><div class="small muted">Schlaf</div></div></div></div>
+      ${tage.map((g) => `<h3>${g.d === L.todayStr() ? 'Heute' : fmt(g.d)}</h3><div class="card">${g.xs.map(zeile).join('')}</div>`).join('')}
+      <p class="small muted center">Wird beim Abgleich mit dem anderen Handy geteilt. Bei Fragen zu Trinkmenge oder Gewicht: Hebamme oder Kinderärztin.</p>`;
+  }
+  function babyEintrag(x) { state.babylog = [Object.assign({ id: uid(), e: 0, seite: '', ml: 0, w: '' }, x)].concat(state.babylog || []).sort((a, b) => b.s - a.s); }
+
   /* ---------- Essen & Nährstoffe ---------- */
   const quellen = (q) => `<div class="small muted q">Quelle: ${q.map((x) => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join(' · ')}</div>`;
   function meineSupps() {
@@ -538,7 +637,7 @@
   function vFrag() {
     const verlauf = chat.map((c) => {
       const o = c.o;
-      const rot = o.notfall ? `<div class="bot-not">${ic('alert')} <div><b>Bei Blutung, Fruchtwasser, weniger Kindsbewegungen, starken Schmerzen oder Fieber: sofort Kreißsaal anrufen oder hinfahren. Notruf 144.</b><div class="small">Lieber einmal zu viel als zu spät, dafür ist der Kreißsaal da.</div></div></div>` : '';
+      const rot = o.notfall ? `<div class="bot-not">${ic('alert')} <div><b>Bei Blutung, Fruchtwasser, weniger Kindsbewegungen, starken Schmerzen oder Fieber: sofort Kreißsaal anrufen oder hinfahren. Notruf 144.</b><div class="small">Lieber einmal zu viel als zu spät, dafür ist der Kreißsaal da.</div>${anrufKnoepfe(true)}</div></div>` : '';
       const abs = o.abs ? absichtHtml(o.abs) : '';
       const haupt = o.ok ? eintragHtml(o.res[0].e) : (abs ? '' : `<div class="bot-a"><p>Dazu habe ich keine geprüfte Antwort. Frag am besten deine Ärztin oder Hebamme. Soll ich die Frage für den nächsten Termin notieren?</p><button class="btn ghost sm" data-act="botnotiz" data-v="${esc(o.frage)}">${ic('ask')} Zu „Fragen an die Ärztin“</button></div>`);
       const mehr = o.res.slice(o.ok ? 1 : 0, o.ok ? 4 : 3).filter((r) => r.s >= 1.2);
@@ -724,6 +823,19 @@
     switch (act) {
       case 'goto': tab = b.dataset.v === 'termine' ? 'tools' : b.dataset.v; tool = b.dataset.v === 'termine' ? 'termine' : null; render(); break;
       case 'tool': tab = 'tools'; tool = b.dataset.v; if (tool === 'frag') chat = []; render(); break; // Frag nach startet immer leer
+      case 'kadd': { const n = $('#k-n').value.trim(), t = $('#k-t').value.trim(), a = $('#k-a').value; if (!n || !/^[+0-9 ()/.-]{3,30}$/.test(t)) { toast('Bitte Name und gültige Nummer eingeben.'); break; } state.kontakte = (state.kontakte || []).concat({ id: uid(), art: a, name: n.slice(0, 60), tel: t }); save(); render(); toast('Gespeichert'); break; }
+      case 'kdel': if (confirm('Nummer löschen?')) { state.kontakte = state.kontakte.filter((k) => k.id !== id); save(); render(); } break;
+      case 'gp': { state.plan = state.plan || {}; if (b.checked) state.plan[b.dataset.v] = true; else delete state.plan[b.dataset.v]; save(); break; }
+      case 'plandruck': window.print(); break;
+      case 'planteilen': { const { kopfz, teile, notiz } = planText(); const txt = [kopfz, ...teile.map((g) => `\n${g.t}:\n${g.xs.map((x) => '• ' + x).join('\n')}`), ...notiz.map((x) => `\n${x.t}:\n${x.v}`)].join('\n');
+        if (navigator.share) { try { await navigator.share({ title: 'Geburtsplan', text: txt }); } catch (e) { /* abgebrochen */ } } else { try { await navigator.clipboard.writeText(txt); toast('Kopiert'); } catch (e) { toast('Teilen geht hier nicht'); } } break; }
+      case 'bstart': { const jetzt = Date.now(), a = state.babyAktiv; if (a) babyEintrag({ typ: a.typ, s: a.s, e: jetzt, seite: a.seite || '' }); state.babyAktiv = { typ: b.dataset.t, s: jetzt, seite: b.dataset.v || '' }; save(); render(); break; }
+      case 'bseite': if (state.babyAktiv) { state.babyAktiv.seite = b.dataset.v; save(); render(); } break;
+      case 'bstop': { const a = state.babyAktiv; if (a) { babyEintrag({ typ: a.typ, s: a.s, e: Math.max(Date.now(), a.s + 60000), seite: a.seite || '' }); state.babyAktiv = null; save(); render(); toast(BT[a.typ] + ' gespeichert'); } break; }
+      case 'babbruch': if (confirm('Laufenden Eintrag verwerfen?')) { state.babyAktiv = null; save(); render(); } break;
+      case 'bflasche': { const ml = Math.round(Number($('#b-ml').value)); if (!(ml >= 5 && ml <= 500)) { toast('Bitte Menge in ml eingeben (5 bis 500).'); break; } babyEintrag({ typ: 'flasche', s: Date.now(), ml }); save(); render(); toast(ml + ' ml gespeichert'); break; }
+      case 'bwindel': babyEintrag({ typ: 'windel', s: Date.now(), w: b.dataset.v }); save(); render(); toast('Windel gespeichert'); break;
+      case 'bdel': if (confirm('Eintrag löschen?')) { state.babylog = state.babylog.filter((x) => x.id !== id); save(); render(); } break;
       case 'essenset': state.settings[b.dataset.k] = b.dataset.v; save(); render(); break;
       case 'einnahme': { const t = L.todayStr(); if (!state.einnahme || state.einnahme.d !== t) state.einnahme = { d: t, ok: {} }; state.einnahme.ok[b.dataset.v] = b.checked; save(); render(); break; }
       case 'botneu': chat = []; render(); break;
@@ -783,6 +895,8 @@
     const act = map[e.target.id]; if (act) { const b = $(`[data-act="${act}"]`); if (b) b.click(); }
   });
   $('#view').addEventListener('change', async (e) => {
+    const gn = e.target.dataset && e.target.dataset.gn;
+    if (gn) { state.planNotiz = state.planNotiz || {}; const v = e.target.value.trim().slice(0, 1000); if (v) state.planNotiz[gn] = v; else delete state.planNotiz[gn]; save(); return; }
     if (e.target.id === 'fotoin' && e.target.files[0]) {
       try {
         const src = await bildVerkleinern(e.target.files[0]), t = L.todayStr();

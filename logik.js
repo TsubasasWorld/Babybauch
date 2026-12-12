@@ -89,7 +89,8 @@
   /* ---------- Abgleich zwischen zwei Handys ----------
      Geteilte Daten werden als flache Liste "Schlüssel → Wert" betrachtet; state.zeit merkt je Schlüssel die letzte Änderung.
      Fehlt ein Wert, hat aber einen Zeitstempel, wurde er gelöscht bzw. abgehakt zurückgenommen.
-     Privat (nie dabei): Tagebuch, Gewicht, Größe, Fotos, Tritte, Wehen, Rolle, PIN. */
+     Geteilt sind auch: wichtige Nummern, Geburtsplan, Baby-Protokoll (Stillen, Fläschchen, Windeln, Schlaf).
+     Privat (nie dabei): Tagebuch, Gewicht, Größe, Fotos, Tritte, Wehen, Rolle, PIN, laufender Baby-Timer. */
   const ECK = ['et', 'baby', 'geboren', 'zwillinge', 'lang'];
   function flach(state) {
     const w = {}, set = (k, v) => { if (v) w[k] = v; };
@@ -101,6 +102,10 @@
     Object.entries(state.haken).forEach(([l, h]) => Object.entries(h).forEach(([item, v]) => set(`h|${l}|${item}`, !!v)));
     Object.entries(state.eigeneItems).forEach(([l, xs]) => xs.forEach((item) => set(`i|${l}|${item}`, true)));
     state.fragen.forEach((x) => { set('q|' + x.id, x.t); set('qd|' + x.id, !!x.done); });
+    (state.kontakte || []).forEach((x) => set('k|' + x.id, { art: x.art, name: x.name, tel: x.tel }));
+    Object.entries(state.plan || {}).forEach(([id, v]) => set('gp|' + id, !!v));
+    Object.entries(state.planNotiz || {}).forEach(([id, v]) => set('gn|' + id, v));
+    (state.babylog || []).forEach((x) => set('b|' + x.id, { typ: x.typ, s: x.s, e: x.e || 0, seite: x.seite || '', ml: x.ml || 0, w: x.w || '' }));
     return w;
   }
   const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -115,6 +120,8 @@
   /* Eine fremde Datei darf nur bekannte Formen enthalten. */
   const ID = /^[a-z0-9]{1,20}$/i, DATUM = /^\d{4}-\d{2}-\d{2}$/, ZEIT = /^(\d{2}:\d{2})?$/;
   const text = (v) => typeof v === 'string' && v.length > 0 && v.length <= 500;
+  const TEL = /^[+0-9 ()/.-]{3,30}$/, KART = ['kreisssaal', 'hebamme', 'gyn', 'kinderarzt', 'sonst'], BTYP = ['stillen', 'flasche', 'windel', 'schlaf'];
+  const zeitpunkt = (n) => Number.isFinite(n) && n > 1e12 && n < 4e12;
   function gueltig(k, v) {
     const [p, a, ...rest] = k.split('|');
     if (p === 's') return a === 'et' || a === 'geboren' ? DATUM.test(v) : a === 'baby' ? text(v) : (a === 'zwillinge' || a === 'lang') && v === true;
@@ -124,8 +131,11 @@
     if (p === 'n') return !!v && text(v.n) && ['w', 'm', '?'].includes(v.g);
     if (p === 'na' || p === 'nb') return v === 1 || v === 2 || v === 3;
     if (p === 'q') return text(v);
+    if (p === 'k') return !!v && KART.includes(v.art) && text(v.name) && v.name.length <= 60 && typeof v.tel === 'string' && TEL.test(v.tel);
+    if (p === 'gn') return text(v) && v.length <= 1000;
+    if (p === 'b') return !!v && BTYP.includes(v.typ) && zeitpunkt(v.s) && (v.e === 0 || (zeitpunkt(v.e) && v.e >= v.s && v.e - v.s < 864e5)) && ['', 'l', 'r', 'b'].includes(v.seite) && Number.isInteger(v.ml) && v.ml >= 0 && v.ml <= 500 && ['', 'nass', 'voll', 'beides'].includes(v.w);
     if (p === 'ed') return DATUM.test(v);
-    return (p === 'ex' || p === 'qd' || p === 'f') && v === true;
+    return (p === 'ex' || p === 'qd' || p === 'f' || p === 'gp') && v === true;
   }
   function paket(state, jetzt) {
     return { app: 'babybauch', art: 'abgleich', v: 1, von: state.settings.rolle || 'mama', erstellt: jetzt, werte: flach(state), zeit: state.zeit || {} };
@@ -143,6 +153,7 @@
     ['n', ['n', 'na', 'nb'], (v) => v.n.trim().toLowerCase()],
     ['t', ['t'], (v) => `${v.t.trim().toLowerCase()}|${v.datum}|${v.zeit}`],
     ['q', ['q', 'qd'], (v) => v.trim().toLowerCase()],
+    ['k', ['k'], (v) => `${v.art}|${v.tel.replace(/\D/g, '')}`],
   ];
   function doppelte(a, b) {
     const x = { von: a.von, werte: Object.assign({}, a.werte), zeit: Object.assign({}, a.zeit) };
@@ -191,11 +202,13 @@
       et: w['s|et'] || state.settings.et, baby: w['s|baby'] || '', geboren: w['s|geboren'] || null,
       zwillinge: !!w['s|zwillinge'], lang: !!w['s|lang'],
     });
-    const ekp = {}, fristen = {}, haken = {}, eigeneItems = {};
+    const ekp = {}, fristen = {}, haken = {}, eigeneItems = {}, plan = {}, planNotiz = {};
     Object.keys(w).forEach((k) => {
       const [p, a, ...rest] = k.split('|'), item = rest.join('|');
       if (p === 'ed' || p === 'ex') { ekp[a] = ekp[a] || {}; ekp[a][p === 'ed' ? 'datum' : 'done'] = w[k]; }
       if (p === 'f') fristen[a] = true;
+      if (p === 'gp') plan[a] = true;
+      if (p === 'gn') planNotiz[a] = w[k];
       if (p === 'h') { haken[a] = haken[a] || {}; haken[a][item] = true; }
     });
     Object.entries(state.eigeneItems).forEach(([l, xs]) => { eigeneItems[l] = xs.filter((i) => w[`i|${l}|${i}`]); });
@@ -204,7 +217,9 @@
       eigeneItems[l] = eigeneItems[l] || []; if (!eigeneItems[l].includes(item)) eigeneItems[l].push(item);
     });
     return Object.assign({}, state, {
-      settings, ekp, fristen, haken, eigeneItems, zeit: m.zeit,
+      settings, ekp, fristen, haken, eigeneItems, plan, planNotiz, zeit: m.zeit,
+      kontakte: ids('k', state.kontakte || []).map((id) => Object.assign({ id }, w['k|' + id])),
+      babylog: ids('b', state.babylog || []).map((id) => Object.assign({ id }, w['b|' + id])).sort((x, y) => y.s - x.s),
       termine: ids('t', state.termine).map((id) => Object.assign({ id }, w['t|' + id])),
       namen: ids('n', state.namen).map((id) => Object.assign({ id }, w['n|' + id], { a: w['na|' + id] || 0, b: w['nb|' + id] || 0 })),
       fragen: ids('q', state.fragen).map((id) => ({ id, t: w['q|' + id], done: !!w['qd|' + id] })),
