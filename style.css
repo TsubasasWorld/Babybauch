@@ -289,3 +289,5 @@ input[type=date]::-webkit-date-and-time-value, input[type=time]::-webkit-date-an
 .field, label.field { min-width: 0; }
 .btn.los { font-size: 1.15rem; padding: 16px; margin-bottom: 12px; }
 .warnbox { border-left: 3px solid var(--warn); }
+.hilft textarea { margin-top: 8px; }
+.hilft p { margin: 6px 0 0; }

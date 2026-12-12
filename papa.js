@@ -18,6 +18,8 @@
     praek: { t: 'Apotheken Umschau: Präeklampsie und HELLP', u: 'https://www.apotheken-umschau.de/familie/schwangerschaft/beschwerden/praeeklampsie-eklampsie-und-hellp-syndrom-790359.html' },
     paulson: { t: 'Paulson & Bazemore, JAMA 2010: Depression bei Vätern (Metaanalyse)', u: 'https://pubmed.ncbi.nlm.nih.gov/20483973/' },
     krise: { t: 'gesundheit.gv.at: Krisentelefonnummern', u: 'https://www.gesundheit.gv.at/leben/suizidpraevention/betroffene/krisentelefonnummern.html' },
+    schlaf: { t: 'gesundheit.gv.at: Baby schläft nicht (sicherer Schlaf)', u: 'https://www.gesundheit.gv.at/leben/eltern/kleinkind/baby-schlaeft-nicht.html' },
+    karenz: { t: 'Sozialministerium: Elternkarenz', u: 'https://www.sozialministerium.gv.at/Themen/Arbeit/Arbeitsrecht/Karenz-und-Teilzeit/Elternkarenz.html' },
     fh: { t: 'Sozialministerium: Frühe Hilfen', u: 'https://www.sozialministerium.gv.at/Themen/Gesundheit/Eltern-und-Kind/Fr%C3%BChe-Hilfen.html' },
   };
 
@@ -42,7 +44,9 @@
   const aufgaben = [
     { id: 'hebamme', t: 'Wochenbett-Hebamme suchen', ab: 12, txt: 'Gemeinsam früh eine Hebamme für die Zeit nach der Geburt suchen, Hausbesuche zahlt die Kasse.' },
     { id: 'vater', t: 'Vaterschaft anerkennen (wenn nicht verheiratet)', ab: 20, txt: 'Persönlich am Standesamt, schon vor der Geburt möglich. Danach geht auch die gemeinsame Obsorge.' },
+    { id: 'karenz', t: 'Karenz gemeinsam planen', ab: 20, txt: 'Wer bleibt wann daheim? Karenz kann zweimal geteilt werden, jeder Teil dauert mindestens 2 Monate.', q: 'karenz' },
     { id: 'fzb', t: 'Familienzeitbonus klären', ab: 24, txt: 'Voraussetzungen: 182 Tage erwerbstätig davor und gemeinsamer Hauptwohnsitz.' },
+    { id: 'kurs', t: 'Geburtsvorbereitungskurs zu zweit', ab: 24, txt: 'Viele Kliniken und Hebammen bieten Paarkurse an. Früh anmelden, die Plätze sind oft schnell weg.' },
     { id: 'papamonat', t: 'Papamonat beim Arbeitgeber ankündigen', ab: 26, txt: 'Spätestens 3 Monate vor dem Geburtstermin, am besten schriftlich.' },
     { id: 'unterlagen', t: 'Unterlagen bündeln', ab: 30, txt: 'Geburtsurkunden, Ausweise, Meldezettel, Heiratsurkunde oder Vaterschaftsanerkennung. Im Spital nach dem Babypoint fragen.' },
     { id: 'name', t: 'Vornamen festlegen', ab: 30, txt: 'Ohne Vornamen gibt es keine Geburtsurkunde.' },
@@ -50,9 +54,13 @@
     { id: 'airbag', t: 'Beifahrer-Airbag-Schalter finden', ab: 30, txt: 'Am besten fährt die Schale hinten. Vorne nur rückwärts mit abgeschaltetem Airbag.' },
     { id: 'probe', t: 'Weg zur Klinik probefahren', ab: 34, txt: 'Auch nachts, Parkplatz und Eingang zum Kreißsaal anschauen. Adresse unter „Es geht los“ eintragen.' },
     { id: 'nummern', t: 'Nummern speichern', ab: 34, txt: 'Kreißsaal, Hebamme, 144 und 1450. Unter Wichtige Nummern eintragen.' },
+    { id: 'kinderarzt', t: 'Kinderärztin suchen', ab: 34, txt: 'Eine Praxis in der Nähe aussuchen, die neue Babys nimmt. Nummer unter Wichtige Nummern eintragen.' },
+    { id: 'schlaf', t: 'Schlafplatz fürs Baby sicher machen', ab: 34, txt: 'Eigenes Bett im Elternschlafzimmer, Rückenlage ohne Polster, Schlafsack statt Decke, 16 bis 18 Grad, rauchfreie Wohnung.', q: 'schlaf' },
     { id: 'tank', t: 'Auto bereit halten', ab: 36, txt: 'Tank voll, Babyschale eingebaut, Tasche griffbereit.' },
     { id: 'vorkochen', t: 'Essen vorkochen und einfrieren', ab: 36, txt: 'Für die ersten 2 Wochen. Das spart Nerven, wenn ihr kaum schlaft.' },
   ];
+
+  aufgaben.forEach((x) => { if (x.q) x.q = Q[x.q]; });
 
   const behoerden = [
     { t: 'Geburt wird gemeldet', txt: 'Das macht das Spital ans Standesamt, innerhalb einer Woche.' },

@@ -260,6 +260,8 @@
     return `<div class="card hero"><div class="mark">${ic('heart', 'i xl')}</div><div class="status">${babyName()} ist da!</div>
       <div class="sub">geboren am ${fmt(g, 'jahr')} · ${alt === 0 ? 'heute' : `${w ? w + ' Wo. ' : ''}${d} Tag${d === 1 ? '' : 'e'} alt`}</div></div>
       ${babyKnoepfe()}<button class="btn ghost full" data-act="tool" data-v="baby">Protokoll und Tagesübersicht ›</button>
+      ${alt <= 56 ? `<div class="card row" data-act="tool" data-v="wochenbett"><div>${ic('home')} <b>Wochenbett: Woche ${w + 1} von etwa 8</b><div class="small muted">${papa() ? 'Warnzeichen bei ihr, und wie es dir geht' : 'Was normal ist, Warnzeichen, Hebammenbesuche'}</div></div><span class="muted">›</span></div>` : ''}
+      ${papa() ? hilftKarte() : ''}
       ${papa() ? vPapaFristen() : ''}
       <div class="card"><h2>${papa() ? 'Ihre Schutzfrist' : 'Schutzfrist'}</h2><p>Mutterschutz bis <b>${fmt(ms.ende, 'jahr')}</b> ${ms.ende >= L.todayStr() ? `(${rel(L.diff(L.todayStr(), ms.ende))})` : ''}</p>
       <p class="small muted">${state.settings.lang ? '12 Wochen (Früh-, Mehrlings- oder Kaiserschnittgeburt).' : '8 Wochen. Bei Früh-, Mehrlings- oder Kaiserschnittgeburt 12 Wochen: unter Mehr umstellen.'}</p></div>
@@ -285,6 +287,11 @@
   const papaKarte = (titel, text, mehr) => `<div class="card papa-haupt"${mehr ? ' data-act="goto" data-v="woche"' : ''}><div class="kopf"><span class="rund">${ic('heart')}</span><h2>${titel}</h2></div><p>${esc(text)}</p>${mehr ? '<div class="mehr">Zur ganzen Woche ›</div>' : ''}</div>`;
   const fristWann = (f, d) => `${f.nach != null && !state.settings.geboren ? 'nach der Geburt, ' : ''}${f.richtwert ? 'am besten bis' : f.nach != null && !state.settings.geboren ? 'ca.' : 'bis'} ${fmt(d, 'kurz')}`;
 
+  function hilftKarte() {
+    const t = ((state.planNotiz || {}).mhilft || '').trim();
+    if (papa()) return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Was ihr gerade hilft</div>${t ? `<p>${esc(t)}</p>` : '<p class="small muted">Noch nichts eingetragen. Sie kann es in ihrer App auf der Startseite schreiben, du siehst es nach dem Abgleich.</p>'}</div>`;
+    return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Was dir gerade hilft</div><textarea data-gn="mhilft" rows="2" maxlength="1000" placeholder="z. B. Fußmassage am Abend, Salzstangerl gegen Übelkeit, Ruhe nach der Arbeit">${esc(t)}</textarea><p class="small muted">Dein Partner sieht das nach dem nächsten Abgleich.</p></div>`;
+  }
   function vHeutePapa() {
     const s = st(), w = s.weeks >= 4 ? D.woche(s.weeks) : null, t = L.todayStr(), ms = L.mutterschutz(state.settings.et);
     const leftTxt = s.left > 0 ? `noch ${s.left} Tage` : s.left === 0 ? 'Geburtstermin ist heute!' : `${-s.left} Tage über dem Termin`;
@@ -295,6 +302,7 @@
         <div><div class="status">${leftTxt}</div><div class="sub">${tri} Drittel · ${s.ssw}. Woche</div><div class="sub">Termin ${fmt(state.settings.et, 'jahr')}</div></div></div>
       ${s.weeks >= 36 ? `<button class="btn full los" data-act="tool" data-v="einsatz">${ic('car')} Es geht los</button>` : ''}
       ${papaKarte('Für dich diese Woche', x.partner, true)}
+      ${hilftKarte()}
       ${(() => { const h = state.haken.paufg || {}, o = PA.aufgaben.filter((y) => !h[y.id] && (y.ab == null || y.ab <= s.weeks)); return o.length ? `<div class="card row" data-act="tool" data-v="paufg"><div>${ic('list')} <b>Deine nächste Aufgabe</b><div class="small muted">${esc(o[0].t)}${o.length > 1 ? ` · noch ${o.length - 1} weitere` : ''}</div></div><span class="muted">›</span></div>` : ''; })()}
       <div class="kacheln">${kachel('termine', 'cal', 'Termine')}${s.weeks >= 36 ? kachel('wehen', 'timer', 'Wehen') : kachel('tasche', 'bag', 'Kliniktasche')}${kachel('frag', 'chat', 'Frag nach')}</div>
       <div class="card duo" data-act="goto" data-v="woche">
@@ -327,6 +335,7 @@
       ${vNaechste()}
       ${t < ms.start ? `<div class="card"><div class="kpi-l">Mutterschutz ab</div><div class="kpi">${fmt(ms.start, 'jahr')}</div><div class="small muted">${rel(L.diff(t, ms.start))}</div></div>` :
         `<div class="card tip"><b>Mutterschutz läuft</b> seit ${fmt(ms.start, 'jahr')}. Jetzt zählt nur noch Ausruhen.</div>`}
+      ${!papa() && state.abgleich ? hilftKarte() : ''}
       ${(() => { const ms = meineSupps().taeglich, ok = einnahmeHeute(), n = ms.filter((x) => ok[x.id]).length; return ms.length ? `<div class="card row" data-act="tool" data-v="essen"><div>${ic(n === ms.length ? 'check' : 'leaf')} <b>Nährstoffe heute: ${n} von ${ms.length}</b><div class="small muted">${esc(ms.map((x) => x.t).join(', '))} · Essen & Nährstoffe</div></div><span class="muted">›</span></div>` : ''; })()}
       ${s.left <= 0 ? '' : `<div class="card row" data-act="tool" data-v="frag"><div>${ic('chat')} <b>Frag nach</b><div class="small muted">z. B. „Darf ich Sushi essen?“ oder „Wann Papamonat anmelden?“</div></div><span class="muted">›</span></div>
       <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`}`;
@@ -530,7 +539,7 @@
     const gruppe = (t, xs) => xs.length ? `<h3>${t}</h3><div class="card">${xs.map((x) => hakenZeile('paufg', x.id, x.t, (x.ab != null ? 'ab SSW ' + x.ab + ' · ' : '') + x.txt)).join('')}</div>` : '';
     const offen = A.filter((x) => !h[x.id]);
     return kopf('Papa-Aufgaben') + `<div class="card"><div class="kpi-l">Erledigt</div><div class="kpi">${n} / ${A.length}</div><div class="bar"><i style="width:${(n / A.length) * 100}%"></i></div></div>
-      ${gruppe('Jetzt dran', offen.filter((x) => x.ab == null || x.ab <= w))}${gruppe('Später', offen.filter((x) => x.ab != null && x.ab > w))}${gruppe('Erledigt', A.filter((x) => h[x.id]))}
+      ${gruppe('Jetzt dran', offen.filter((x) => x.ab == null || x.ab <= w))}${gruppe('Später', offen.filter((x) => x.ab != null && x.ab > w))}${gruppe('Erledigt', A.filter((x) => h[x.id]))}${quellen(A.filter((x) => x.q).map((x) => x.q))}
       <h3>Nach der Geburt</h3><div class="card">${PA.behoerden.map((x, i) => `<div class="row"><div><b>${i + 1}. ${esc(x.t)}</b><div class="small muted">${esc(x.txt)}</div></div></div>`).join('')}${quellen(PA.behoerdenQ)}<button class="btn ghost full" data-act="tool" data-v="termine" style="margin-top:8px">${ic('cal')} Fristen mit Datum</button></div>`;
   }
   function vWochenbett() {
@@ -754,7 +763,7 @@
       <h3>Abgleich mit dem zweiten Handy</h3><div class="card">
         <p class="small"><b>1.</b> Hier „Senden“ und die Datei dem anderen schicken. <b>2.</b> Dort „Laden“. <b>3.</b> Dann umgekehrt.</p>
         <div class="quick" style="margin:0"><button class="btn sec" data-act="senden">${ic('export')} Senden</button><label class="btn sec">${DATEIFELD}${ic('import')} Laden</label></div>
-        <p class="small muted" style="margin:12px 0 0">Gemeinsam: Geburtstermin und Spitzname, Termine, Eltern-Kind-Pass, Fristen, Namen, Checklisten, Fragen. <b>Privat bleiben</b> Tagebuch, Gewicht, Fotos, Tritte und Wehen. Die Datei ist nicht verschlüsselt.${state.abgleich ? `<br>Zuletzt geladen: ${fmt(state.abgleich, 'jahr')}` : ''}</p></div>
+        <p class="small muted" style="margin:12px 0 0">Gemeinsam: Geburtstermin und Spitzname, Termine, Eltern-Kind-Pass, Fristen, Namen, Checklisten, Fragen, Nummern, Geburtsplan, Baby-Protokoll, „Was dir gerade hilft“. <b>Privat bleiben</b> Tagebuch, Gewicht, Fotos, Tritte und Wehen. Die Datei ist nicht verschlüsselt.${state.abgleich ? `<br>Zuletzt geladen: ${fmt(state.abgleich, 'jahr')}` : ''}</p></div>
       <h3>Warnzeichen: sofort Ärztin oder Kreißsaal anrufen</h3><div class="card">${D.warnzeichen.map(([, t, sub]) => `<div class="row warn"><span class="wdot"></span><div><b>${t}</b>${sub ? `<div class="small muted">${sub}</div>` : ''}</div></div>`).join('')}
         <div class="quick" style="margin:12px 0 0"><a class="btn p" href="tel:144">${ic('phone')} Notruf 144</a><a class="btn sec" href="tel:1450">${ic('phone')} Gesundheitsnummer 1450</a></div></div>
       <h3>Schwangerschaft</h3><div class="card">
