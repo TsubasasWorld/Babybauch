@@ -51,4 +51,5 @@ t('Abgleich: gelöschter Baby-Eintrag bleibt gelöscht', () => {
   assert.strictEqual(holen(m, p).babylog.length, 0);
 });
 t('Abgleich: kaputte Nummer oder Baby-Eintrag wird verworfen', () => { const o = L.paketLesen({ app: 'babybauch', art: 'abgleich', v: 1, von: 'mama', werte: { 'k|x1': { art: 'kreisssaal', name: 'A', tel: 'javascript:1' }, 'b|x2': { typ: 'stillen', s: 5, e: 0, seite: '', ml: 0, w: '' }, 'gp|<b>': true }, zeit: {} }); assert.deepStrictEqual(o.werte, {}); });
+t('Abgleich: Papa-Listen und Einsatz-Notizen gehen mit, fremde Listen nicht', () => { const o = L.paketLesen({ app: 'babybauch', art: 'abgleich', v: 1, von: 'papa', werte: { 'h|losgeht|Kliniktasche': true, 'h|paufg|schale': true, 'h|wbett|Essen': true, 'h|boese|x': true, 'gn|eadr': 'Klinikstr. 1' }, zeit: {} }); assert.deepStrictEqual(Object.keys(o.werte).sort(), ['gn|eadr', 'h|losgeht|Kliniktasche', 'h|paufg|schale', 'h|wbett|Essen']); });
 console.log(`\n${n} Tests bestanden`);

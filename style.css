@@ -287,3 +287,5 @@ textarea { width: 100%; }
 input[type=date], input[type=time], input[type=datetime-local] { -webkit-appearance: none; appearance: none; display: block; width: 100%; min-width: 0; max-width: 100%; min-height: 46px; }
 input[type=date]::-webkit-date-and-time-value, input[type=time]::-webkit-date-and-time-value { text-align: left; margin: 0; }
 .field, label.field { min-width: 0; }
+.btn.los { font-size: 1.15rem; padding: 16px; margin-bottom: 12px; }
+.warnbox { border-left: 3px solid var(--warn); }

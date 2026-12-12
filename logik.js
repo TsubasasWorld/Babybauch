@@ -125,7 +125,7 @@
   function gueltig(k, v) {
     const [p, a, ...rest] = k.split('|');
     if (p === 's') return a === 'et' || a === 'geboren' ? DATUM.test(v) : a === 'baby' ? text(v) : (a === 'zwillinge' || a === 'lang') && v === true;
-    if (p === 'h' || p === 'i') return (a === 'tasche' || a === 'erst') && text(rest.join('|')) && v === true;
+    if (p === 'h' || p === 'i') return ['tasche', 'erst', 'losgeht', 'paufg', 'wbett'].includes(a) && text(rest.join('|')) && v === true;
     if (!ID.test(a || '') || rest.length) return false;
     if (p === 't') return !!v && text(v.t) && DATUM.test(v.datum) && typeof v.zeit === 'string' && ZEIT.test(v.zeit) && typeof v.notiz === 'string';
     if (p === 'n') return !!v && text(v.n) && ['w', 'm', '?'].includes(v.g);

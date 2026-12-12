@@ -1,7 +1,7 @@
 /* Babybauch – Oberfläche. Alle Daten bleiben auf diesem Gerät (localStorage, Fotos in IndexedDB). */
 (function () {
   'use strict';
-  const L = window.Logik, D = window.Daten, B = window.Bot, W = window.Wissen || [], E = window.Essen, P = window.Plan, PR = window.Praep;
+  const L = window.Logik, D = window.Daten, B = window.Bot, W = window.Wissen || [], E = window.Essen, P = window.Plan, PR = window.Praep, PA = window.Papa;
   let botIdx = null, chat = []; // Verlauf nur im Speicher, wird nicht gesichert
   const PLAIN = 'babybauch_v1', ENC = 'babybauch_enc_v1';
   const $ = (s, el = document) => el.querySelector(s);
@@ -38,6 +38,9 @@
     import: '<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-4"/>',
     chat: '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.5v-3.5h0a2 2 0 0 1-1.5-2z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/>',
     leaf: '<path d="M5 19c0-8 5-13.5 14-14-.5 9-6 14-14 14z"/><path d="M5 19 13 11"/>',
+    car: '<path d="M5 16.5V12l2-5h10l2 5v4.5"/><path d="M4 12h16v4.5H4z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/>',
+    list: '<path d="M9 6.5h10M9 12h10M9 17.5h10"/><path d="M4.5 6.5l1 1 2-2M4.5 12l1 1 2-2M4.5 17.5l1 1 2-2"/>',
+    home: '<path d="M4.5 11 12 4.5l7.5 6.5"/><path d="M6.5 9.5v9.5h11V9.5"/><path d="M10 19v-5h4v5"/>',
     export: '<path d="M12 4v11M7.5 8.5 12 4l4.5 4.5M5 14.5v4a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-4"/>',
   };
   const ic = (k, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
@@ -290,7 +293,9 @@
     const kachel = (v, icn, label) => `<button class="kachel" data-act="tool" data-v="${v}">${ic(icn, 'i lg')}<span>${label}</span></button>`;
     return `<div class="card papa-kopf"><div class="ring klein">${ring(s.pct)}<div class="c"><div class="big">${s.label}</div><div class="lbl">SSW</div></div></div>
         <div><div class="status">${leftTxt}</div><div class="sub">${tri} Drittel · ${s.ssw}. Woche</div><div class="sub">Termin ${fmt(state.settings.et, 'jahr')}</div></div></div>
+      ${s.weeks >= 36 ? `<button class="btn full los" data-act="tool" data-v="einsatz">${ic('car')} Es geht los</button>` : ''}
       ${papaKarte('Für dich diese Woche', x.partner, true)}
+      ${(() => { const h = state.haken.paufg || {}, o = PA.aufgaben.filter((y) => !h[y.id] && (y.ab == null || y.ab <= s.weeks)); return o.length ? `<div class="card row" data-act="tool" data-v="paufg"><div>${ic('list')} <b>Deine nächste Aufgabe</b><div class="small muted">${esc(o[0].t)}${o.length > 1 ? ` · noch ${o.length - 1} weitere` : ''}</div></div><span class="muted">›</span></div>` : ''; })()}
       <div class="kacheln">${kachel('termine', 'cal', 'Termine')}${s.weeks >= 36 ? kachel('wehen', 'timer', 'Wehen') : kachel('tasche', 'bag', 'Kliniktasche')}${kachel('frag', 'chat', 'Frag nach')}</div>
       <div class="card duo" data-act="goto" data-v="woche">
         <div class="teil"><div class="bild">${ic('heart', 'i lg')}</div><div><div class="kpi-l">Bei ihr gerade</div><div>${esc(x.mama)}</div></div></div>
@@ -348,6 +353,9 @@
   const TOOLS = [
     ['frag', 'chat', 'Frag nach', 'Antworten mit Quellen'],
     ['nummern', 'phone', 'Wichtige Nummern', 'Kreißsaal, Hebamme, Ärztin'],
+    ['einsatz', 'car', 'Es geht los', 'Anruf, Route, Checkliste'],
+    ['paufg', 'list', 'Papa-Aufgaben', 'Was vor der Geburt zu tun ist'],
+    ['wochenbett', 'home', 'Wochenbett', 'Die ersten 6 Wochen'],
     ['baby', 'heart', 'Baby-Tracker', 'Stillen, Fläschchen, Windeln, Schlaf'],
     ['essen', 'leaf', 'Essen & Nährstoffe', 'Was der Körper wann braucht'],
     ['plan', 'pen', 'Geburtsplan', 'Wünsche für die Klinik'],
@@ -385,6 +393,9 @@
     if (id === 'plan') return vPlan();
     if (id === 'planzeigen') return vPlanZeigen();
     if (id === 'baby') return vBaby();
+    if (id === 'einsatz') return vEinsatz();
+    if (id === 'paufg') return vPapaAufg();
+    if (id === 'wochenbett') return vWochenbett();
     if (D.listen[id]) return vListe(id);
     return '';
   }
@@ -502,6 +513,33 @@
   function anrufKnoepfe(mitNotruf) {
     const k = kreisssaal();
     return `<div class="anruf">${k ? `<a class="btn" href="${telHref(k.tel)}">${ic('phone')} Kreißsaal anrufen</a>` : `<button class="btn sec" data-act="tool" data-v="nummern">${ic('phone')} Kreißsaal-Nummer eintragen</button>`}${mitNotruf ? `<a class="btn sec" href="tel:144">${ic('phone')} 144</a>` : ''}</div>`;
+  }
+  const hakenZeile = (l, id, t, sub) => { const h = (state.haken[l] || {})[id]; return `<div class="row check"><input type="checkbox" data-act="haken" data-l="${l}" data-v="${esc(id)}" ${h ? 'checked' : ''} aria-label="erledigt"><span class="${h ? 'done' : ''}"><b>${esc(t)}</b>${sub ? `<div class="small muted">${esc(sub)}</div>` : ''}</span></div>`; };
+  const notizFeld = ([id, t, ph]) => `<div class="field"><span class="fl">${esc(t)}</span><textarea data-gn="${id}" rows="2" maxlength="1000" placeholder="${esc(ph)}">${esc((state.planNotiz || {})[id] || '')}</textarea></div>`;
+  function vEinsatz() {
+    const n = state.planNotiz || {}, adr = (n.eadr || '').trim(), E2 = PA.einsatz;
+    const route = adr ? `<a class="btn sec" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(adr)}" target="_blank" rel="noopener">${ic('car')} Route zur Klinik</a>` : '';
+    return kopf('Es geht los') + `<div class="card tip"><b>Ruhig bleiben.</b> ${esc(E2.ruhe)}</div>
+      ${anrufKnoepfe(true)}${route ? `<div class="anruf">${route}<button class="btn sec" data-act="tool" data-v="wehen">${ic('timer')} Wehen-Timer</button></div>` : `<div class="anruf"><button class="btn sec" data-act="tool" data-v="wehen">${ic('timer')} Wehen-Timer</button></div>`}
+      <h3>Wann in die Klinik?</h3><div class="card"><ul class="small">${E2.wann.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${quellen(E2.q)}</div>
+      <h3>Mitnehmen</h3><div class="card">${E2.mit.map((x) => hakenZeile('losgeht', x, x)).join('')}<button class="btn ghost full" data-act="tool" data-v="tasche" style="margin-top:8px">${ic('bag')} Ganze Kliniktasche</button></div>
+      <h3>Vorher eintragen</h3><div class="card">${E2.notizen.map(notizFeld).join('')}<p class="small muted">Wird beim Abgleich aufs andere Handy übertragen.</p></div>`;
+  }
+  function vPapaAufg() {
+    const w = st().weeks, h = state.haken.paufg || {}, A = PA.aufgaben, n = A.filter((x) => h[x.id]).length;
+    const gruppe = (t, xs) => xs.length ? `<h3>${t}</h3><div class="card">${xs.map((x) => hakenZeile('paufg', x.id, x.t, (x.ab != null ? 'ab SSW ' + x.ab + ' · ' : '') + x.txt)).join('')}</div>` : '';
+    const offen = A.filter((x) => !h[x.id]);
+    return kopf('Papa-Aufgaben') + `<div class="card"><div class="kpi-l">Erledigt</div><div class="kpi">${n} / ${A.length}</div><div class="bar"><i style="width:${(n / A.length) * 100}%"></i></div></div>
+      ${gruppe('Jetzt dran', offen.filter((x) => x.ab == null || x.ab <= w))}${gruppe('Später', offen.filter((x) => x.ab != null && x.ab > w))}${gruppe('Erledigt', A.filter((x) => h[x.id]))}
+      <h3>Nach der Geburt</h3><div class="card">${PA.behoerden.map((x, i) => `<div class="row"><div><b>${i + 1}. ${esc(x.t)}</b><div class="small muted">${esc(x.txt)}</div></div></div>`).join('')}${quellen(PA.behoerdenQ)}<button class="btn ghost full" data-act="tool" data-v="termine" style="margin-top:8px">${ic('cal')} Fristen mit Datum</button></div>`;
+  }
+  function vWochenbett() {
+    const W2 = PA.wochenbett;
+    return kopf('Wochenbett') + `<div class="card tip">${esc(W2.intro)}</div>
+      <h3>Vorbereiten</h3><div class="card">${W2.vorbereiten.map((x) => hakenZeile('wbett', x, x)).join('')}</div>
+      ${W2.abschnitte.map((s) => `<h3>${esc(s.t)}</h3><div class="card"><ul class="small">${s.punkte.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${quellen(s.q)}</div>`).join('')}
+      <h3>Sofort Hilfe holen, wenn sie …</h3><div class="card warnbox"><ul class="small">${W2.warnSie.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${anrufKnoepfe(true)}${quellen(W2.warnSieQ)}</div>
+      <h3>Und du?</h3><div class="card"><p class="small">${esc(W2.papaText)}</p><ul class="small">${W2.papaZeichen.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="anruf">${W2.hilfe.map(([t, nr]) => `<a class="btn sec" href="tel:${nr.replace(/\s/g, '')}">${ic('phone')} ${esc(t)} ${esc(nr)}</a>`).join('')}</div>${quellen(W2.papaQ)}</div>`;
   }
   function vNummern() {
     const ks = state.kontakte || [];
