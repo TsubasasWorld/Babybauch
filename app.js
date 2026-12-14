@@ -800,7 +800,8 @@
 
   /* ---------- Live-Abgleich übers Internet (sync.js, Firebase) ---------- */
   const SY_TXT = { aus: '', bereit: 'Verbinde …', laeuft: 'Gleiche ab …', ok: 'Aktuell', offline: 'Offline, gleicht ab, sobald Internet da ist', fehler: 'Fehler' };
-  function syStatus() { const s = SY.status(); return (SY_TXT[s.art] || '') + (s.art === 'ok' && s.zuletzt ? ` (zuletzt ${uhr(s.zuletzt)})` : '') + (s.text ? ': ' + esc(s.text) : ''); }
+  function syStatus() { const s = SY.status(); return (SY_TXT[s.art] || '') + (s.art === 'ok' && s.zuletzt ? ` (zuletzt ${uhr(s.zuletzt)})` : '') + (s.text ? ': ' + esc(s.text) : '')
+    + (s.kaputt ? '<br><button class="btn ghost sm" data-act="sy-ersetzen" style="margin-top:8px">Server-Stand durch meinen ersetzen</button>' : ''); }
   function syKarte() {
     if (!SY || !SY.eingerichtet()) return '';
     const code = SY.code();
@@ -1001,6 +1002,7 @@
         if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(c).then(() => toast('Code kopiert'), () => {}); break; }
       case 'sy-jetzt': { b.disabled = true; const n = await SY.runde(), s = SY.status();
         toast(s.art === 'ok' ? (n ? `${n} Änderung${n === 1 ? '' : 'en'} übernommen` : 'Alles aktuell') : 'Nicht geklappt: ' + (s.text || 'keine Verbindung')); render(); break; }
+      case 'sy-ersetzen': if (confirm('Die Daten am Server passen nicht zu eurem Code (beschädigt oder überschrieben). Mit dem Stand von diesem Handy ersetzen?')) { b.disabled = true; await SY.ersetzen(); toast(SY.status().art === 'ok' ? 'Server-Stand ersetzt' : 'Nicht geklappt: ' + (SY.status().text || 'keine Verbindung')); render(); } break;
       case 'sy-aus': if (confirm('Live-Abgleich auf diesem Handy beenden? Die Daten bleiben hier, sie werden nur nicht mehr abgeglichen.')) { SY.trennen(); render(); } break;
       case 'wipe': if (confirm('Wirklich ALLES löschen (inkl. Fotos)? Das geht nicht rückgängig.')) { if (SY) SY.trennen(); localStorage.removeItem(ENC); localStorage.removeItem(PLAIN); try { indexedDB.deleteDatabase('babybauch'); } catch (e) { /* egal */ } location.reload(); } break;
     }
@@ -1041,7 +1043,7 @@
       try {
         const o = JSON.parse(await e.target.files[0].text());
         if (o.app !== 'babybauch' || !o.state) throw new Error('Kein Babybauch-Backup');
-        if (!confirm('Backup laden? Die aktuellen Daten werden ersetzt.')) return;
+        if (!confirm('Backup laden? Die aktuellen Daten werden ersetzt.' + (SY && SY.code() ? ' Gemeinsame Daten, die das andere Handy inzwischen geändert hat, kommen danach wieder vom Live-Abgleich.' : ''))) return;
         state = normalize(o.state); merken(); await save();
         for (const f of o.fotos || []) await fotoPut(f);
         toast('Backup geladen'); render();
@@ -1057,6 +1059,7 @@
   if (window.BabySync) SY = BabySync.create({
     bereit: () => $('#lock').hidden,
     lokal: () => ($('#lock').hidden ? L.paket(state, L.todayStr()) : null),
+    lesen: (o) => L.paketLesen(o),
     rolle: () => state.settings.rolle || 'mama',
     mischen: (o) => {
       if (!$('#lock').hidden) return 0;

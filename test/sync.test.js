@@ -15,14 +15,16 @@ function fakeFirebase() {
     assert.strictEqual(id.length, 64, 'Dokument-ID ist ein Hash');
     if (m === 'GET') return docs[id] ? antwort(200, { fields: docs[id].fields, updateTime: docs[id].zeit }) : antwort(404, {});
     if (m === 'PATCH') {
-      if (q.get('currentDocument.exists') === 'false' && docs[id]) return antwort(400, { error: { status: 'FAILED_PRECONDITION' } });
+      if (fb.kaputtSchreiben) return antwort(400, { error: { status: 'INVALID_ARGUMENT' } });
+      if (q.get('currentDocument.exists') === 'false' && docs[id]) return antwort(409, { error: { status: 'ALREADY_EXISTS' } });
       if (q.get('currentDocument.updateTime') && (!docs[id] || docs[id].zeit !== q.get('currentDocument.updateTime'))) return antwort(400, { error: { status: 'FAILED_PRECONDITION' } });
       const body = JSON.parse(o.body); docs[id] = { fields: body.fields, zeit: 'T' + (++uhr) };
       return antwort(200, {});
     }
     throw new Error('unbekannt ' + m);
   }
-  return { fetch, docs, log };
+  const fb = { fetch, docs, log, kaputtSchreiben: false };
+  return fb;
 }
 const leer = (rolle) => ({ settings: { rolle, et: null, baby: '', geboren: null, zwillinge: false, lang: false, startKg: null, cm: null }, termine: [], ekp: {}, fristen: {}, haken: {}, eigeneItems: {}, gewicht: [], tagebuch: {}, tritte: [], wehen: [], namen: [], fragen: [], zeit: {}, kontakte: [], plan: {}, planNotiz: {}, babylog: [] });
 let jetzt = 1e12;
@@ -94,6 +96,41 @@ t('Trennen löscht den Code am Handy', async () => {
   const fb = fakeFirebase(), m = handy(fb, 'mama');
   m.aendern((s) => { s.settings.et = '2027-08-13'; }); await m.sync.neu(); m.sync.trennen();
   assert.strictEqual(m.sync.aktiv(), false); assert.strictEqual(m.mem.code, undefined);
+});
+
+t('Code mit 0/O/1/I: verständliche Meldung', async () => {
+  assert.ok(/0, O, 1 und I/.test(S.codeFehler('ABCD-EFGH-JKLM-NPQ0'))); assert.ok(/eingegeben sind 8/.test(S.codeFehler('ABCD-EFGH'))); assert.strictEqual(S.codeFehler(S.neuerCode()), '');
+});
+t('Während verbinden läuft keine Runde mit ungeprüftem Code', async () => {
+  const fb = fakeFirebase(), m = handy(fb, 'mama'), p = handy(fb, 'papa');
+  m.aendern((s) => { s.settings.et = '2027-08-13'; }); await m.sync.neu(); m.sync.stop();
+  p.aendern((s) => { s.fragen.push({ id: 'x', t: 'Papa vorher', done: false }); });
+  const falsch = S.neuerCode(); const v = p.sync.verbinden(falsch); const r = p.sync.runde();
+  await assert.rejects(v, /noch nichts/); await r;
+  assert.strictEqual(Object.keys(fb.docs).length, 1, 'kein Dokument unter falschem Code angelegt'); assert.strictEqual(p.sync.aktiv(), false);
+});
+t('Anderer 400-Fehler ist kein Konflikt (keine 5 Wiederholungen, klare Meldung)', async () => {
+  const fb = fakeFirebase(), m = handy(fb, 'mama');
+  m.aendern((s) => { s.settings.et = '2027-08-13'; }); await m.sync.neu(); m.sync.stop();
+  await m.sync.runde(); fb.kaputtSchreiben = true; const vorher = fb.log.length;
+  m.aendern((s) => { s.fragen.push({ id: 'y', t: 'neu', done: false }); }); await m.sync.runde();
+  assert.strictEqual(fb.log.slice(vorher).filter((x) => x.startsWith('PATCH')).length, 1);
+  assert.strictEqual(m.sync.status().art, 'fehler'); assert.ok(/INVALID_ARGUMENT/.test(m.sync.status().text));
+});
+t('Kaputter Server-Stand: Fehler mit Ersetzen-Möglichkeit, danach wieder ok', async () => {
+  const fb = fakeFirebase(), m = handy(fb, 'mama'), p = handy(fb, 'papa');
+  m.aendern((s) => { s.settings.et = '2027-08-13'; }); const code = await m.sync.neu(); await p.sync.verbinden(code); m.sync.stop(); p.sync.stop();
+  const id = Object.keys(fb.docs)[0]; fb.docs[id].fields.d.stringValue = '{"v":1,"iv":"AAAAAAAAAAAAAAAA","ct":"AAAA"}';
+  await m.sync.runde(); assert.strictEqual(m.sync.status().kaputt, true); assert.strictEqual(m.state.settings.et, '2027-08-13', 'lokal bleibt alles');
+  await m.sync.ersetzen(); assert.strictEqual(m.sync.status().art, 'ok');
+  await p.sync.runde(); assert.strictEqual(p.sync.status().art, 'ok'); assert.strictEqual(p.state.settings.et, '2027-08-13');
+});
+t('Trennen während einer Runde: kein Fehler, nichts hochgeladen', async () => {
+  const fb = fakeFirebase(), m = handy(fb, 'mama');
+  m.aendern((s) => { s.settings.et = '2027-08-13'; }); await m.sync.neu(); m.sync.stop();
+  m.aendern((s) => { s.fragen.push({ id: 'z', t: 'nach dem Trennen', done: false }); });
+  const r = m.sync.runde(); m.sync.trennen(); await r;
+  assert.strictEqual(m.sync.status().art, 'aus'); assert.ok(!JSON.stringify(fb.docs).includes('nach dem Trennen'));
 });
 
 (async () => {

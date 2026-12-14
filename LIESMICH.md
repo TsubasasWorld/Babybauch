@@ -44,5 +44,6 @@ Kein Medizinprodukt. Größen sind Durchschnittswerte. Eltern-Kind-Pass-Fenster 
 - `sync.js`: gleicht die gemeinsamen Daten automatisch über Firebase ab (gratis Spark-Tarif, Firestore REST + anonyme Anmeldung, kein SDK). Alle 10 s und nach jeder Änderung, solange die App offen ist.
 - **Ende-zu-Ende verschlüsselt:** Aus dem 16-stelligen Familien-Code entstehen Dokument-ID (SHA-256) und AES-256-Schlüssel (PBKDF2). Firebase sieht nur Zeichensalat. Geteilt wird dasselbe Paket wie beim Datei-Abgleich (`L.paket`), zusammengeführt mit `L.abgleichen`; gleichzeitiges Schreiben über `updateTime`-Vorbedingung.
 - Bedienung: Mehr → Live-Abgleich → auf einem Handy „Code erstellen“, am anderen „Code eingeben“ (auch schon bei der Einrichtung).
-- Einrichtung: Firebase-Projekt, Authentication → Anonym aktivieren, Firestore anlegen, Regeln aus `firestore.rules`, dann `apiKey` und `projectId` in `sync.js` (CONFIG) eintragen. Ohne Eintrag ist die Funktion unsichtbar.
+- Einrichtung: Firebase-Projekt, Authentication → Anonym aktivieren, Firestore anlegen, Regeln aus `firestore.rules`, dann `apiKey` und `projectId` in `sync.js` (CONFIG) eintragen. Ohne Eintrag ist die Funktion unsichtbar. Empfohlen: in der Google Cloud Console den API-Key per HTTP-Referrer auf `tsubasasworld.github.io/*` beschränken.
+- Wenn die Daten am Server nicht zum Code passen (beschädigt/überschrieben), bietet Mehr → Live-Abgleich „Server-Stand durch meinen ersetzen“ an.
 - Test: `node test/sync.test.js` (zwei Handys gegen nachgebautes Firebase).
