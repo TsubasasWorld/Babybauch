@@ -58,6 +58,7 @@
   let state = fresh();
   let cryptoKey = null, cryptoSalt = null;
   let tab = 'heute', tool = null, wocheSel = null, tick = null;
+  let SY = null, spaeter = false;   // Live-Abgleich (sync.js), spaeter = Neuzeichnen wartet, bis nicht mehr getippt wird
 
   /* ---------- Speichern / Verschlüsseln (wie Zyklus-App) ---------- */
   const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
@@ -83,8 +84,9 @@
   let stand = {};
   const merken = () => { stand = L.flach(state); };
   const papa = () => state.settings.rolle === 'papa';
-  function save() {
+  function save(still) {
     const jetzt = L.flach(state); L.stempeln(state.zeit, stand, jetzt, Date.now()); stand = jetzt;
+    if (!still && SY) SY.geaendert();
     saveChain = saveChain.then(async () => {
       try {
         if (cryptoKey) { localStorage.setItem(ENC, await encrypt(state)); localStorage.removeItem(PLAIN); }
@@ -212,7 +214,8 @@
       <div id="ob-r" class="tip card" hidden></div>
       <button class="btn full" id="ob-go">Los geht's</button></div>
       <div class="card"><h2>Das andere Handy hat schon alles?</h2><p class="small">Dann lade die Abgleich-Datei. Termin und gemeinsame Listen kommen mit.</p>
-        <label class="btn sec full">${DATEIFELD}${ic('import')} Abgleich-Datei laden</label></div>
+        <label class="btn sec full">${DATEIFELD}${ic('import')} Abgleich-Datei laden</label>
+        ${SY && SY.eingerichtet() ? `<button class="btn sec full" data-act="sy-join" style="margin-top:8px">${ic('heart')} Familien-Code eingeben (Live-Abgleich)</button>` : ''}</div>
       <p class="small muted center">Kein Medizinprodukt. Den Termin aus dem Eltern-Kind-Pass kannst du später jederzeit eintragen.</p>`;
   }
   function bindOnboarding() {
@@ -768,7 +771,8 @@
     const s = state.settings;
     return `<h1>Mehr</h1>
       <h3>Wer nutzt dieses Handy?</h3><div class="card">${rolleChips('s-ro')}</div>
-      <h3>Abgleich mit dem zweiten Handy</h3><div class="card">
+      ${syKarte()}
+      <h3>${SY && SY.code() ? 'Abgleich per Datei (ohne Internet)' : 'Abgleich mit dem zweiten Handy'}</h3><div class="card">
         <p class="small"><b>1.</b> Hier „Senden“ und die Datei dem anderen schicken. <b>2.</b> Dort „Laden“. <b>3.</b> Dann umgekehrt.</p>
         <div class="quick" style="margin:0"><button class="btn sec" data-act="senden">${ic('export')} Senden</button><label class="btn sec">${DATEIFELD}${ic('import')} Laden</label></div>
         <p class="small muted" style="margin:12px 0 0">Gemeinsam: Geburtstermin und Spitzname, Termine, Eltern-Kind-Pass, Fristen, Namen, Checklisten, Fragen, Nummern, Geburtsplan, Baby-Protokoll, „Was dir gerade hilft“. <b>Privat bleiben</b> Tagebuch, Gewicht, Fotos, Tritte und Wehen. Die Datei ist nicht verschlüsselt.${state.abgleich ? `<br>Zuletzt geladen: ${fmt(state.abgleich, 'jahr')}` : ''}</p></div>
@@ -790,8 +794,37 @@
           : `<button class="btn sec full" data-act="pinOn">${ic('lock')} PIN festlegen</button>`) : ''}
         <div class="quick" style="margin:12px 0 0"><button class="btn ghost" data-act="backup">Backup speichern</button><label class="btn ghost"><input type="file" accept=".json,application/json" id="restore" hidden>Backup laden</label></div>
         <button class="btn danger full" data-act="wipe" style="margin-top:12px">Alles löschen</button>
-        <p class="small muted" style="margin-top:12px">Kein Konto, kein Server, keine Werbung. Alles liegt nur in diesem Browser. Beim Handywechsel: Backup speichern und am neuen Handy laden.</p></div>
+        <p class="small muted" style="margin-top:12px">${SY && SY.code() ? 'Kein Konto, keine Werbung. Gemeinsame Daten gehen verschlüsselt über den Live-Abgleich, alles andere liegt nur in diesem Browser.' : 'Kein Konto, kein Server, keine Werbung. Alles liegt nur in diesem Browser.'} Beim Handywechsel: Backup speichern und am neuen Handy laden.</p></div>
       <p class="small muted center">Babybauch ist kein Medizinprodukt und ersetzt keine Beratung durch Ärztin oder Hebamme. Größen sind Durchschnittswerte.</p>`;
+  }
+
+  /* ---------- Live-Abgleich übers Internet (sync.js, Firebase) ---------- */
+  const SY_TXT = { aus: '', bereit: 'Verbinde …', laeuft: 'Gleiche ab …', ok: 'Aktuell', offline: 'Offline, gleicht ab, sobald Internet da ist', fehler: 'Fehler' };
+  function syStatus() { const s = SY.status(); return (SY_TXT[s.art] || '') + (s.art === 'ok' && s.zuletzt ? ` (zuletzt ${uhr(s.zuletzt)})` : '') + (s.text ? ': ' + esc(s.text) : ''); }
+  function syKarte() {
+    if (!SY || !SY.eingerichtet()) return '';
+    const code = SY.code();
+    return `<h3>Live-Abgleich übers Internet</h3><div class="card">
+      ${code ? `<p class="small">${ic('lock')} Verbunden. Änderungen sind nach ein paar Sekunden auf dem anderen Handy.</p>
+        <div class="field"><span class="fl">Familien-Code</span><input type="text" readonly value="${code}" style="font-family:monospace;letter-spacing:1px"></div>
+        <p class="small muted" id="sy-st">${syStatus()}</p>
+        <div class="quick" style="margin:0"><button class="btn sec" data-act="sy-teilen">${ic('export')} Code teilen</button><button class="btn sec" data-act="sy-jetzt">Jetzt abgleichen</button></div>
+        <button class="btn ghost full" data-act="sy-aus" style="margin-top:8px">Live-Abgleich beenden</button>`
+      : `<p class="small"><b>1.</b> Auf <b>einem</b> Handy „Code erstellen“. <b>2.</b> Am anderen Handy „Code eingeben“. Danach gleicht sich alles von selbst ab.</p>
+        <div class="quick" style="margin:0"><button class="btn sec" data-act="sy-neu">Code erstellen</button><button class="btn sec" data-act="sy-join">Code eingeben</button></div>`}
+      <p class="small muted" style="margin:12px 0 0">Ende-zu-Ende verschlüsselt mit eurem Familien-Code: Der Server (Google Firebase) sieht nur Zeichensalat. Wer den Code hat, kann mitlesen, also nur dem Partner geben. Geteilt wird dasselbe wie beim Datei-Abgleich, <b>privat bleiben</b> Tagebuch, Gewicht, Fotos, Tritte und Wehen.</p></div>`;
+  }
+  function syJoinSheet() {
+    sheet('Familien-Code eingeben', `<p class="small">Den Code findest du am anderen Handy unter Mehr → Live-Abgleich.</p>
+      <div class="field"><span class="fl">Code (16 Zeichen)</span><input type="text" id="sy-code" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCD-EFGH-JKLM-NPQR" style="font-family:monospace"></div>
+      <div class="err" id="sy-err"></div><button class="btn full" id="sy-ok">Verbinden</button>`);
+    $('#sy-ok').onclick = async () => {
+      const ob = $('#ob-ro .chip.on'); if (!state.settings.et && ob) state.settings.rolle = ob.dataset.v;
+      $('#sy-ok').disabled = true; $('#sy-err').textContent = '';
+      try { const n = await SY.verbinden($('#sy-code').value); closeSheet(); spaeter = false; render(); toast(n ? `Verbunden: ${n} Angabe${n === 1 ? "" : "n"} übernommen.` : 'Verbunden.'); }
+      catch (e) { $('#sy-err').textContent = e.message; $('#sy-ok').disabled = false; }
+    };
+    setTimeout(() => $('#sy-code').focus(), 50);
   }
 
   /* ---------- Fotos ---------- */
@@ -871,7 +904,7 @@
     lk.hidden = false; $('#view').innerHTML = ''; $('#tabs').hidden = true;
     const go = async () => {
       $('#unok').disabled = true;
-      try { state = normalize(await decrypt(localStorage.getItem(ENC), $('#unpin').value)); merken(); lk.hidden = true; lk.innerHTML = ''; render(); }
+      try { state = normalize(await decrypt(localStorage.getItem(ENC), $('#unpin').value)); merken(); lk.hidden = true; lk.innerHTML = ''; render(); if (SY) SY.runde(); }
       catch (e) { $('#unerr').textContent = 'Falsche PIN.'; $('#unok').disabled = false; $('#unpin').select(); }
     };
     $('#unok').onclick = go; $('#unpin').onkeydown = (e) => { if (e.key === 'Enter') go(); };
@@ -961,7 +994,15 @@
         let fotos = []; try { fotos = await fotosAlle(); } catch (e) { /* ohne Fotos */ }
         download(`babybauch-backup-${L.todayStr()}.json`, JSON.stringify({ app: 'babybauch', state, fotos }), 'application/json'); break;
       }
-      case 'wipe': if (confirm('Wirklich ALLES löschen (inkl. Fotos)? Das geht nicht rückgängig.')) { localStorage.removeItem(ENC); localStorage.removeItem(PLAIN); try { indexedDB.deleteDatabase('babybauch'); } catch (e) { /* egal */ } location.reload(); } break;
+      case 'sy-neu': if (!confirm('Neuen Familien-Code erstellen? Nur auf EINEM Handy machen, am anderen dann eingeben.')) break;
+        b.disabled = true; try { await SY.neu(); toast('Code erstellt. Jetzt am anderen Handy eingeben.'); } catch (e) { toast('Nicht geklappt: ' + e.message); } render(); break;
+      case 'sy-join': syJoinSheet(); break;
+      case 'sy-teilen': { const c = SY.code(), txt = `Babybauch Familien-Code: ${c}\nIn der App unter Mehr → Live-Abgleich → Code eingeben.`;
+        if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(c).then(() => toast('Code kopiert'), () => {}); break; }
+      case 'sy-jetzt': { b.disabled = true; const n = await SY.runde(), s = SY.status();
+        toast(s.art === 'ok' ? (n ? `${n} Änderung${n === 1 ? '' : 'en'} übernommen` : 'Alles aktuell') : 'Nicht geklappt: ' + (s.text || 'keine Verbindung')); render(); break; }
+      case 'sy-aus': if (confirm('Live-Abgleich auf diesem Handy beenden? Die Daten bleiben hier, sie werden nur nicht mehr abgeglichen.')) { SY.trennen(); render(); } break;
+      case 'wipe': if (confirm('Wirklich ALLES löschen (inkl. Fotos)? Das geht nicht rückgängig.')) { if (SY) SY.trennen(); localStorage.removeItem(ENC); localStorage.removeItem(PLAIN); try { indexedDB.deleteDatabase('babybauch'); } catch (e) { /* egal */ } location.reload(); } break;
     }
   });
   $('#view').addEventListener('keydown', (e) => {
@@ -1009,9 +1050,25 @@
   });
 
   /* ---------- Start ---------- */
+  // Live-Abgleich: fremde Änderungen einarbeiten; Neuzeichnen wartet, solange jemand tippt oder ein Fenster offen ist
+  const tippt = () => { const a = document.activeElement; return !$('#sheet').hidden || !!(a && a.closest && a.closest('#view') && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !/^(checkbox|radio|button|file)$/.test(a.type)); };
+  function sanft() { if (tippt()) { spaeter = true; return; } spaeter = false; const y = window.scrollY; render(); window.scrollTo(0, y); }
+  setInterval(() => { if (spaeter && !tippt() && $('#lock').hidden) sanft(); }, 1500);
+  if (window.BabySync) SY = BabySync.create({
+    bereit: () => $('#lock').hidden,
+    lokal: () => ($('#lock').hidden ? L.paket(state, L.todayStr()) : null),
+    rolle: () => state.settings.rolle || 'mama',
+    mischen: (o) => {
+      if (!$('#lock').hidden) return 0;
+      const r = L.abgleichen(state, L.paketLesen(o)); if (!r.neu) return 0;
+      state = r.state; state.abgleich = L.todayStr(); merken(); save(true); sanft(); return r.neu;
+    },
+    melde: () => { const el = $('#sy-st'); if (el) el.innerHTML = syStatus(); },
+  });
   let lastDay = L.todayStr();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && L.todayStr() !== lastDay && $('#lock').hidden) { lastDay = L.todayStr(); render(); } });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
   if (localStorage.getItem(ENC)) showLock();
   else { try { state = normalize(JSON.parse(localStorage.getItem(PLAIN))); } catch (e) { state = fresh(); } merken(); render(); }
+  if (SY) SY.starten();
 })();

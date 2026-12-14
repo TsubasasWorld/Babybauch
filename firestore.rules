@@ -1,0 +1,16 @@
+rules_version = '2';
+// Babybauch Live-Abgleich: in der Firebase-Konsole unter Firestore → Regeln einfügen und veröffentlichen.
+// Jede Familie hat genau ein Dokument; die ID ist ein SHA-256-Hash des Familien-Codes (nicht erratbar),
+// der Inhalt ist mit dem Code verschlüsselt. Auflisten ist verboten, Löschen auch.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /familien/{id} {
+      allow get: if request.auth != null && id.size() == 64;
+      allow create, update: if request.auth != null && id.size() == 64
+        && request.resource.data.keys().hasOnly(['d', 't', 'von'])
+        && request.resource.data.d is string && request.resource.data.d.size() < 900000;
+      allow list, delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

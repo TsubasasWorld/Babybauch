@@ -1,6 +1,6 @@
 # Babybauch – Schwangerschaft Woche für Woche
 
-Private Web-App (PWA) für die Schwangerschaft. Läuft im Handy-Browser, lässt sich auf den Startbildschirm legen, funktioniert offline. **Alle Daten bleiben auf dem Handy.** Kein Konto, kein Server, keine Werbung.
+Private Web-App (PWA) für die Schwangerschaft. Läuft im Handy-Browser, lässt sich auf den Startbildschirm legen, funktioniert offline. **Alle Daten bleiben auf dem Handy.** Kein Konto, keine Werbung. Ohne Server, außer ihr schaltet den verschlüsselten Live-Abgleich ein.
 
 ## Funktionen
 
@@ -39,3 +39,10 @@ Kein Medizinprodukt. Größen sind Durchschnittswerte. Eltern-Kind-Pass-Fenster 
 - Geburtsplan: Wünsche aus `plan.js` ankreuzen, Notizen, Ansicht zum Drucken (PDF) oder Teilen.
 - Baby-Tracker: Stillen mit Timer und Seite, Fläschchen (ml), Windeln, Schlaf; nach der Geburt auf der Startseite.
 - Alle drei werden beim Abgleich geteilt (Schlüssel k|, gp|, gn|, b|), der laufende Timer nicht.
+
+## Live-Abgleich übers Internet (14.12.2026, optional)
+- `sync.js`: gleicht die gemeinsamen Daten automatisch über Firebase ab (gratis Spark-Tarif, Firestore REST + anonyme Anmeldung, kein SDK). Alle 10 s und nach jeder Änderung, solange die App offen ist.
+- **Ende-zu-Ende verschlüsselt:** Aus dem 16-stelligen Familien-Code entstehen Dokument-ID (SHA-256) und AES-256-Schlüssel (PBKDF2). Firebase sieht nur Zeichensalat. Geteilt wird dasselbe Paket wie beim Datei-Abgleich (`L.paket`), zusammengeführt mit `L.abgleichen`; gleichzeitiges Schreiben über `updateTime`-Vorbedingung.
+- Bedienung: Mehr → Live-Abgleich → auf einem Handy „Code erstellen“, am anderen „Code eingeben“ (auch schon bei der Einrichtung).
+- Einrichtung: Firebase-Projekt, Authentication → Anonym aktivieren, Firestore anlegen, Regeln aus `firestore.rules`, dann `apiKey` und `projectId` in `sync.js` (CONFIG) eintragen. Ohne Eintrag ist die Funktion unsichtbar.
+- Test: `node test/sync.test.js` (zwei Handys gegen nachgebautes Firebase).
