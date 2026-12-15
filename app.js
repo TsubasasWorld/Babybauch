@@ -304,7 +304,7 @@
   function hilftKarte() {
     const t = ((state.planNotiz || {}).mhilft || '').trim();
     if (papa()) return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Was ihr gerade hilft</div>${t ? `<p>${esc(t)}</p>` : '<p class="small muted">Noch nichts eingetragen. Sie kann es in ihrer App auf der Startseite schreiben (Karte „Was dir gerade hilft“), du siehst es nach dem Abgleich.</p>'}</div>`;
-    return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Was dir gerade hilft</div><textarea data-gn="mhilft" rows="2" maxlength="1000" placeholder="z. B. Fußmassage am Abend, Salzstangerl gegen Übelkeit, Ruhe nach der Arbeit">${esc(t)}</textarea><p class="small muted">${SY && SY.code() ? 'Dein Partner sieht das in ein paar Sekunden.' : 'Dein Partner sieht das nach dem nächsten Abgleich.'}</p></div>`;
+    return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Sag's dem Papa: Was dir gerade hilft</div><textarea data-gn="mhilft" rows="2" maxlength="1000" placeholder="z. B. Fußmassage am Abend, Salzstangerl gegen Übelkeit, Ruhe nach der Arbeit">${esc(t)}</textarea>${SY && SY.code() ? '<p class="small muted">Dein Partner sieht das in ein paar Sekunden.</p>' : geteilt() ? '<p class="small muted">Dein Partner sieht das nach dem nächsten Abgleich.</p>' : '<p class="small muted">Damit er es sieht: unter Mehr den Live-Abgleich einschalten.</p><button class="btn sm sec" data-act="goto" data-v="mehr">Zum Live-Abgleich</button>'}</div>`;
   }
   /* ---------- Startseite: das Wichtigste auf einen Blick ---------- */
   const blickK = (act, v, icn, label, gross, klein, warn) => `<button class="blick-k${warn ? ' warn' : ''}" data-act="${act}" data-v="${v}"><span class="kpi-l">${ic(icn)} ${label}</span><b>${gross}</b>${klein ? `<span class="small muted">${klein}</span>` : ''}</button>`;
@@ -363,13 +363,13 @@
     return `<div class="card hero"><div class="ring">${ring(s.pct)}<div class="c"><div class="lbl">SSW</div><div class="big">${s.label}</div><div class="lbl">${s.ssw}. Woche</div></div></div>
       <div class="status">${leftTxt}</div><div class="sub">${tri} Drittel · ${s.monat}. Monat · Termin ${fmt(et, 'jahr')}</div></div>
       <div class="blick">${blickTermin()}${blickAufgaben()}${blickNaehrstoffe()}${blickMutterschutz()}</div>
+      ${hilftKarte()}
       ${w ? `<div class="card size" data-act="goto" data-v="woche"><div class="fruit">${groesse(w.cm)}</div><div><div class="kpi-l">${babyName()} ist so groß wie</div><div class="kpi">${esc(w.vgl)}</div>
         <div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div><p class="small woche-txt">${esc(w.baby)} <span class="muted">Mehr ›</span></p></div></div>` :
         `<div class="card"><h2>Ganz am Anfang</h2><p>${esc(D.fruehe.baby)}</p><p class="small">${esc(D.fruehe.tipp)}</p></div>`}
       <div class="quick">
         <button class="btn sec" data-act="tool" data-v="tagebuch">${tb ? ic('check') + ' Tagebuch heute' : ic('pen') + ' Wie geht\'s dir heute?'}</button>
         <button class="btn sec" data-act="tool" data-v="${s.weeks >= 36 ? 'wehen' : 'tritte'}">${s.weeks >= 36 ? ic('timer') + ' Wehen-Timer' : ic('feet') + ' Tritte zählen'}</button></div>
-      ${geteilt() ? hilftKarte() : ''}
       ${vNaechste(4, 1)}
       ${s.left <= 0 ? '' : `<div class="card row" data-act="tool" data-v="frag"><div>${ic('chat')} <b>Frag nach</b><div class="small muted">z. B. „Darf ich Sushi essen?“ oder „Wann Papamonat anmelden?“</div></div><span class="muted">›</span></div>
       <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`}`;
