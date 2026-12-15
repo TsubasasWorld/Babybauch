@@ -84,6 +84,8 @@
   let stand = {};
   const merken = () => { stand = L.flach(state); };
   const papa = () => state.settings.rolle === 'papa';
+  // Mit dem anderen Handy verbunden (Datei-Abgleich schon mal geladen oder Live-Abgleich aktiv)
+  const geteilt = () => !!(state.abgleich || (SY && SY.code()));
   function save(still) {
     const jetzt = L.flach(state); L.stempeln(state.zeit, stand, jetzt, Date.now()); stand = jetzt;
     if (!still && SY) SY.geaendert();
@@ -299,8 +301,8 @@
   }
   function hilftKarte() {
     const t = ((state.planNotiz || {}).mhilft || '').trim();
-    if (papa()) return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Was ihr gerade hilft</div>${t ? `<p>${esc(t)}</p>` : '<p class="small muted">Noch nichts eingetragen. Sie kann es in ihrer App auf der Startseite schreiben, du siehst es nach dem Abgleich.</p>'}</div>`;
-    return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Was dir gerade hilft</div><textarea data-gn="mhilft" rows="2" maxlength="1000" placeholder="z. B. Fußmassage am Abend, Salzstangerl gegen Übelkeit, Ruhe nach der Arbeit">${esc(t)}</textarea><p class="small muted">Dein Partner sieht das nach dem nächsten Abgleich.</p></div>`;
+    if (papa()) return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Was ihr gerade hilft</div>${t ? `<p>${esc(t)}</p>` : '<p class="small muted">Noch nichts eingetragen. Sie kann es in ihrer App auf der Startseite schreiben (Karte „Was dir gerade hilft“), du siehst es nach dem Abgleich.</p>'}</div>`;
+    return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Was dir gerade hilft</div><textarea data-gn="mhilft" rows="2" maxlength="1000" placeholder="z. B. Fußmassage am Abend, Salzstangerl gegen Übelkeit, Ruhe nach der Arbeit">${esc(t)}</textarea><p class="small muted">${SY && SY.code() ? 'Dein Partner sieht das in ein paar Sekunden.' : 'Dein Partner sieht das nach dem nächsten Abgleich.'}</p></div>`;
   }
   function vHeutePapa() {
     const s = st(), w = s.weeks >= 4 ? D.woche(s.weeks) : null, t = L.todayStr(), ms = L.mutterschutz(state.settings.et);
@@ -343,10 +345,10 @@
       <div class="quick">
         <button class="btn sec" data-act="tool" data-v="tagebuch">${tb ? ic('check') + ' Tagebuch heute' : ic('pen') + ' Wie geht\'s dir heute?'}</button>
         <button class="btn sec" data-act="tool" data-v="${s.weeks >= 36 ? 'wehen' : 'tritte'}">${s.weeks >= 36 ? ic('timer') + ' Wehen-Timer' : ic('feet') + ' Tritte zählen'}</button></div>
+      ${!papa() && geteilt() ? hilftKarte() : ''}
       ${vNaechste()}
       ${t < ms.start ? `<div class="card"><div class="kpi-l">Mutterschutz ab</div><div class="kpi">${fmt(ms.start, 'jahr')}</div><div class="small muted">${rel(L.diff(t, ms.start))}</div></div>` :
         `<div class="card tip"><b>Mutterschutz läuft</b> seit ${fmt(ms.start, 'jahr')}. Jetzt zählt nur noch Ausruhen.</div>`}
-      ${!papa() && state.abgleich ? hilftKarte() : ''}
       ${(() => { const ms = meineSupps().taeglich, ok = einnahmeHeute(), n = ms.filter((x) => ok[x.id]).length; return ms.length ? `<div class="card row" data-act="tool" data-v="essen"><div>${ic(n === ms.length ? 'check' : 'leaf')} <b>Nährstoffe heute: ${n} von ${ms.length}</b><div class="small muted">${esc(ms.map((x) => x.t).join(', '))} · Essen & Nährstoffe</div></div><span class="muted">›</span></div>` : ''; })()}
       ${s.left <= 0 ? '' : `<div class="card row" data-act="tool" data-v="frag"><div>${ic('chat')} <b>Frag nach</b><div class="small muted">z. B. „Darf ich Sushi essen?“ oder „Wann Papamonat anmelden?“</div></div><span class="muted">›</span></div>
       <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`}`;
@@ -517,11 +519,11 @@
   function vNamen() {
     const herz = (v) => '♥'.repeat(v || 0) + '♡'.repeat(3 - (v || 0));
     const list = state.namen.slice().sort((a, b) => (b.a || 0) + (b.b || 0) - (a.a || 0) - (a.b || 0));
-    const fremd = (k) => (state.abgleich && k !== (papa() ? 'b' : 'a') ? ' disabled' : '');
+    const fremd = (k) => (geteilt() && k !== (papa() ? 'b' : 'a') ? ' disabled' : '');
     return kopf('Namensliste') + `<div class="card"><div class="grid2" style="grid-template-columns:1fr auto;align-items:end"><div class="field" style="margin:0"><span class="fl">Name</span><input type="text" id="nm" maxlength="40"></div>
       <div class="chips" id="nm-g"><button class="chip on" data-v="?">offen</button><button class="chip" data-v="w">Mädchen</button><button class="chip" data-v="m">Bub</button></div></div>
       <button class="btn full" data-act="nmadd" style="margin-top:12px">Hinzufügen</button></div>
-      <p class="small muted">${state.abgleich ? 'Tippe auf deine Herzen (0–3). Die anderen kommen mit dem Abgleich.' : 'Jeder vergibt 0–3 Herzen (antippen).'} Oben stehen eure gemeinsamen Favoriten.</p>
+      <p class="small muted">${geteilt() ? 'Tippe auf deine Herzen (0–3). Die anderen kommen mit dem Abgleich.' : 'Jeder vergibt 0–3 Herzen (antippen).'} Oben stehen eure gemeinsamen Favoriten.</p>
       ${list.map((n) => `<div class="card name"><div><b>${esc(n.n)}</b> <span class="muted">${n.g === 'w' ? 'Mädchen' : n.g === 'm' ? 'Bub' : ''}</span></div>
         <div class="votes"><button data-act="vote" data-id="${n.id}" data-k="a"${fremd('a')}>Mama <span>${herz(n.a)}</span></button><button data-act="vote" data-id="${n.id}" data-k="b"${fremd('b')}>Papa <span>${herz(n.b)}</span></button><button class="x-sm" data-act="nmdel" data-id="${n.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div></div>`).join('')}`;
   }
