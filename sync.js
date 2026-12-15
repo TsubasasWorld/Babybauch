@@ -5,7 +5,7 @@
 (function (root) {
   'use strict';
   // Aus der Firebase-Konsole (Projekteinstellungen → Web-App). Der apiKey ist kein Geheimnis, Schutz kommt aus den Regeln + Verschlüsselung.
-  const CONFIG = { apiKey: '', projectId: '' };
+  const CONFIG = { apiKey: 'AIzaSyCQwuVN4SC-PDfDJWYbhIeBpb6ybDkno3w', projectId: 'babybauch-9425c' };
 
   const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // 32 Zeichen, ohne 0/O und 1/I
   const SPEICHER = 'babybauch_sync_v1';
