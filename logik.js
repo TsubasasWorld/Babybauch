@@ -89,7 +89,8 @@
   /* ---------- Abgleich zwischen zwei Handys ----------
      Geteilte Daten werden als flache Liste "Schlüssel → Wert" betrachtet; state.zeit merkt je Schlüssel die letzte Änderung.
      Fehlt ein Wert, hat aber einen Zeitstempel, wurde er gelöscht bzw. abgehakt zurückgenommen.
-     Geteilt sind auch: wichtige Nummern, Geburtsplan, Baby-Protokoll (Stillen, Fläschchen, Windeln, Schlaf).
+     Geteilt sind auch: wichtige Nummern, Geburtsplan, Baby-Protokoll (Stillen, Fläschchen, Windeln, Schlaf),
+     Reiter „Wir“: gemeinsame Aufgaben (a/ad), Momente (mo), „Vor dem Baby noch gemeinsam“ (Liste zweisam).
      Privat (nie dabei): Tagebuch, Gewicht, Größe, Fotos, Tritte, Wehen, Rolle, PIN, laufender Baby-Timer. */
   const ECK = ['et', 'baby', 'geboren', 'zwillinge', 'lang'];
   function flach(state) {
@@ -106,6 +107,8 @@
     Object.entries(state.plan || {}).forEach(([id, v]) => set('gp|' + id, !!v));
     Object.entries(state.planNotiz || {}).forEach(([id, v]) => set('gn|' + id, v));
     (state.babylog || []).forEach((x) => set('b|' + x.id, { typ: x.typ, s: x.s, e: x.e || 0, seite: x.seite || '', ml: x.ml || 0, w: x.w || '' }));
+    (state.aufgaben || []).forEach((x) => { set('a|' + x.id, { t: x.t, wer: x.wer || 'beide', bis: x.bis || '' }); set('ad|' + x.id, !!x.done); });
+    (state.momente || []).forEach((x) => set('mo|' + x.id, { t: x.t, d: x.d }));
     return w;
   }
   const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -125,7 +128,7 @@
   function gueltig(k, v) {
     const [p, a, ...rest] = k.split('|');
     if (p === 's') return a === 'et' || a === 'geboren' ? DATUM.test(v) : a === 'baby' ? text(v) : (a === 'zwillinge' || a === 'lang') && v === true;
-    if (p === 'h' || p === 'i') return ['tasche', 'erst', 'losgeht', 'paufg', 'wbett'].includes(a) && text(rest.join('|')) && v === true;
+    if (p === 'h' || p === 'i') return ['tasche', 'erst', 'losgeht', 'paufg', 'wbett', 'zweisam'].includes(a) && text(rest.join('|')) && v === true;
     if (!ID.test(a || '') || rest.length) return false;
     if (p === 't') return !!v && text(v.t) && DATUM.test(v.datum) && typeof v.zeit === 'string' && ZEIT.test(v.zeit) && typeof v.notiz === 'string';
     if (p === 'n') return !!v && text(v.n) && ['w', 'm', '?'].includes(v.g);
@@ -134,8 +137,10 @@
     if (p === 'k') return !!v && KART.includes(v.art) && text(v.name) && v.name.length <= 60 && typeof v.tel === 'string' && TEL.test(v.tel);
     if (p === 'gn') return text(v) && v.length <= 1000;
     if (p === 'b') return !!v && BTYP.includes(v.typ) && zeitpunkt(v.s) && (v.e === 0 || (zeitpunkt(v.e) && v.e >= v.s && v.e - v.s < 864e5)) && ['', 'l', 'r', 'b'].includes(v.seite) && Number.isInteger(v.ml) && v.ml >= 0 && v.ml <= 500 && ['', 'nass', 'voll', 'beides'].includes(v.w);
+    if (p === 'a') return !!v && text(v.t) && ['mama', 'papa', 'beide'].includes(v.wer) && typeof v.bis === 'string' && (v.bis === '' || DATUM.test(v.bis));
+    if (p === 'mo') return !!v && text(v.t) && DATUM.test(v.d);
     if (p === 'ed') return DATUM.test(v);
-    return (p === 'ex' || p === 'qd' || p === 'f' || p === 'gp') && v === true;
+    return (p === 'ex' || p === 'qd' || p === 'f' || p === 'gp' || p === 'ad') && v === true;
   }
   function paket(state, jetzt) {
     return { app: 'babybauch', art: 'abgleich', v: 1, von: state.settings.rolle || 'mama', erstellt: jetzt, werte: flach(state), zeit: state.zeit || {} };
@@ -154,6 +159,8 @@
     ['t', ['t'], (v) => `${v.t.trim().toLowerCase()}|${v.datum}|${v.zeit}`],
     ['q', ['q', 'qd'], (v) => v.trim().toLowerCase()],
     ['k', ['k'], (v) => `${v.art}|${v.tel.replace(/\D/g, '')}`],
+    ['a', ['a', 'ad'], (v) => v.t.trim().toLowerCase()],
+    ['mo', ['mo'], (v) => `${v.t.trim().toLowerCase()}|${v.d}`],
   ];
   function doppelte(a, b) {
     const x = { von: a.von, werte: Object.assign({}, a.werte), zeit: Object.assign({}, a.zeit) };
@@ -223,6 +230,8 @@
       termine: ids('t', state.termine).map((id) => Object.assign({ id }, w['t|' + id])),
       namen: ids('n', state.namen).map((id) => Object.assign({ id }, w['n|' + id], { a: w['na|' + id] || 0, b: w['nb|' + id] || 0 })),
       fragen: ids('q', state.fragen).map((id) => ({ id, t: w['q|' + id], done: !!w['qd|' + id] })),
+      aufgaben: ids('a', state.aufgaben || []).map((id) => Object.assign({ id }, w['a|' + id], { done: !!w['ad|' + id] })),
+      momente: ids('mo', state.momente || []).map((id) => Object.assign({ id }, w['mo|' + id])),
     });
   }
   /* Import: Datei (schon geprüft) mit den eigenen Daten verschmelzen. neu = Anzahl geänderter Angaben auf diesem Handy. */

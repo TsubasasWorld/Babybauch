@@ -47,3 +47,9 @@ Kein Medizinprodukt. Größen sind Durchschnittswerte. Eltern-Kind-Pass-Fenster 
 - Einrichtung: Firebase-Projekt, Authentication → Anonym aktivieren, Firestore anlegen, Regeln aus `firestore.rules`, dann `apiKey` und `projectId` in `sync.js` (CONFIG) eintragen. Ohne Eintrag ist die Funktion unsichtbar. Empfohlen: in der Google Cloud Console den API-Key per HTTP-Referrer auf `tsubasasworld.github.io/*` beschränken.
 - Wenn die Daten am Server nicht zum Code passen (beschädigt/überschrieben), bietet Mehr → Live-Abgleich „Server-Stand durch meinen ersetzen“ an.
 - Test: `node test/sync.test.js` (zwei Handys gegen nachgebautes Firebase).
+
+## Reiter „Wir“ und neue Startseite (15.12.2026)
+
+- Startseite: oben SSW und Resttage, darunter vier Kacheln auf einen Blick (als Nächstes, offene Aufgaben, Nährstoffe bzw. Fristen, Mutterschutz). Papa sieht statt Nährstoffen „Vor dem Baby noch“.
+- Reiter „Wir“: gemeinsame Aufgaben mit „wer“ (Mama, Papa, Beide) und optionalem Datum, Liste „Vor dem Baby noch gemeinsam“, Momente mit Datum und SSW, Abkürzungen zu Terminen, Namen, Fragen, Geburtsplan, Tasche, Erstausstattung, Nummern.
+- Alles im Reiter „Wir“ läuft über den Abgleich (Schlüssel a, ad, mo, Liste zweisam).

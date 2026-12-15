@@ -294,3 +294,13 @@ input[type=date]::-webkit-date-and-time-value, input[type=time]::-webkit-date-an
 .fuer-sie { border-left: 3px solid var(--accent); }
 .fuer-sie p { margin: 6px 0 10px; font-size: 1.05rem; }
 .fuer-sie.ok p { opacity: .7; }
+
+/* Startseite: Auf einen Blick */
+.blick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.blick-k { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; text-align: left; display: flex; flex-direction: column; gap: 3px; cursor: pointer; box-shadow: var(--shadow); color: inherit; font: inherit; min-height: 92px; min-width: 0; }
+.blick-k .kpi-l { display: flex; align-items: center; gap: 5px; }
+.blick-k .kpi-l .i { width: 16px; height: 16px; color: var(--accent); }
+.blick-k b { font: 600 1.05rem/1.25 var(--serif); overflow-wrap: anywhere; }
+.blick-k.warn b { color: var(--warn); }
+.size .woche-txt { margin: 8px 0 0; }
+details summary { cursor: pointer; padding: 6px 0; }

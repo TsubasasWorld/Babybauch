@@ -53,12 +53,12 @@
     settings: { rolle: 'mama', et: null, baby: '', startKg: null, cm: null, zwillinge: false, geboren: null, lang: false },
     termine: [], ekp: {}, fristen: {}, haken: {}, eigeneItems: {}, gewicht: [], tagebuch: {},
     tritte: [], trittAktiv: null, wehen: [], namen: [], fragen: [], zeit: {}, abgleich: null,
-    kontakte: [], plan: {}, planNotiz: {}, babylog: [], babyAktiv: null,
+    kontakte: [], plan: {}, planNotiz: {}, babylog: [], babyAktiv: null, aufgaben: [], momente: [],
   });
   let state = fresh();
   let cryptoKey = null, cryptoSalt = null;
   let tab = 'heute', tool = null, wocheSel = null, tick = null;
-  let SY = null, spaeter = false;   // Live-Abgleich (sync.js), spaeter = Neuzeichnen wartet, bis nicht mehr getippt wird
+  let SY = null, spaeter = false, zurueck = null, ansicht = '';   // zurueck: Reiter, aus dem ein Werkzeug geöffnet wurde   // Live-Abgleich (sync.js), spaeter = Neuzeichnen wartet, bis nicht mehr getippt wird
 
   /* ---------- Speichern / Verschlüsseln (wie Zyklus-App) ---------- */
   const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
@@ -188,6 +188,7 @@
     $('#tabs').hidden = false;
     if (tab === 'heute') v.innerHTML = vHeute();
     else if (tab === 'woche') v.innerHTML = vWoche();
+    else if (tab === 'wir') v.innerHTML = vWir();
     else if (tab === 'tools') v.innerHTML = tool ? vTool(tool) : vTools();
     else v.innerHTML = vMehr();
     if (tab === 'tools' && tool === 'wehen' && state.wehen.some((w) => !w.e)) tick = setInterval(() => { const el = $('#wlive'); if (el) { const a = state.wehen.find((w) => !w.e); el.textContent = a ? L.fmtDauer((Date.now() - a.s) / 1000) : ''; } }, 500);
@@ -195,7 +196,8 @@
     if (tab === 'tools' && tool === 'fotos') ladeFotos();
     if (state.babyAktiv && $('#blive')) tick = setInterval(() => { const el = $('#blive'); if (el && state.babyAktiv) el.textContent = L.fmtDauer((Date.now() - state.babyAktiv.s) / 1000); }, 1000);
     if (tab === 'tools' && tool === 'rechner') bindRechner();
-    window.scrollTo(0, 0);
+    // Nur bei neuer Ansicht nach oben springen, sonst (Abhaken, Eintragen) bleibt man, wo man ist
+    const neu = tab + '|' + (tool || ''); if (neu !== ansicht) { ansicht = neu; window.scrollTo(0, 0); }
   }
 
   const rolleChips = (id) => `<div class="chips" id="${id}"><button class="chip${papa() ? '' : ' on'}" data-v="mama">Ich bin die Mama</button><button class="chip${papa() ? ' on' : ''}" data-v="papa">Ich bin der Papa</button></div>`;
@@ -273,8 +275,8 @@
       ${vNaechste()}`;
   }
 
-  function vNaechste() {
-    const n = naechste(4);
+  function vNaechste(anzahl = 4, ab = 0) {
+    const n = naechste(anzahl + ab).slice(ab);
     if (!n.length) return '';
     return `<h3>Als Nächstes</h3><div class="card">${n.map((x) => `<div class="row" data-act="goto" data-v="termine"><div><b>${esc(x.txt)}</b><div class="small muted">${x.sub}</div></div><span class="muted">›</span></div>`).join('')}</div>`;
   }
@@ -304,55 +306,125 @@
     if (papa()) return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Was ihr gerade hilft</div>${t ? `<p>${esc(t)}</p>` : '<p class="small muted">Noch nichts eingetragen. Sie kann es in ihrer App auf der Startseite schreiben (Karte „Was dir gerade hilft“), du siehst es nach dem Abgleich.</p>'}</div>`;
     return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Was dir gerade hilft</div><textarea data-gn="mhilft" rows="2" maxlength="1000" placeholder="z. B. Fußmassage am Abend, Salzstangerl gegen Übelkeit, Ruhe nach der Arbeit">${esc(t)}</textarea><p class="small muted">${SY && SY.code() ? 'Dein Partner sieht das in ein paar Sekunden.' : 'Dein Partner sieht das nach dem nächsten Abgleich.'}</p></div>`;
   }
+  /* ---------- Startseite: das Wichtigste auf einen Blick ---------- */
+  const blickK = (act, v, icn, label, gross, klein, warn) => `<button class="blick-k${warn ? ' warn' : ''}" data-act="${act}" data-v="${v}"><span class="kpi-l">${ic(icn)} ${label}</span><b>${gross}</b>${klein ? `<span class="small muted">${klein}</span>` : ''}</button>`;
+  function blickTermin() {
+    const n = naechste(1)[0];
+    return n ? blickK('goto', 'termine', 'cal', 'Als Nächstes', esc(n.txt), n.sub, n.frist && n.d < L.todayStr()) : blickK('goto', 'termine', 'cal', 'Als Nächstes', 'Nichts geplant', 'Termin eintragen');
+  }
+  function blickAufgaben() {
+    const m = meineAufgaben(), ueber = m.filter((x) => x.bis && x.bis < L.todayStr()).length;
+    const pa = papa() ? PA.aufgaben.filter((y) => !(state.haken.paufg || {})[y.id] && (y.ab == null || y.ab <= st().weeks)).length : 0;
+    const n = m.length + pa;
+    return blickK('goto', 'wir', 'list', papa() ? 'Deine Aufgaben' : 'Unsere Aufgaben', n ? `${n} offen` : 'Alles erledigt', ueber ? `${ueber} überfällig` : m.length ? esc(m[0].t) : pa ? 'Papa-Aufgaben unter Werkzeuge' : 'im Reiter Wir', ueber > 0);
+  }
+  function blickMutterschutz() {
+    const ms = L.mutterschutz(state.settings.et), t = L.todayStr();
+    return t < ms.start ? blickK('goto', 'termine', 'home', papa() ? 'Ihr Mutterschutz' : 'Mutterschutz', fmt(ms.start, 'kurz'), rel(L.diff(t, ms.start))) : blickK('goto', 'termine', 'home', 'Mutterschutz', 'läuft', 'seit ' + fmt(ms.start, 'kurz'));
+  }
+  function blickNaehrstoffe() {
+    const ms = meineSupps().taeglich, ok = einnahmeHeute(), n = ms.filter((x) => ok[x.id]).length;
+    if (!ms.length) { const fr = state.fragen.filter((f) => !f.done).length; return blickK('tool', 'fragen', 'ask', 'Fragen an die Ärztin', fr ? fr + ' offen' : 'keine offen', 'für den nächsten Termin'); }
+    return blickK('tool', 'essen', n === ms.length ? 'check' : 'leaf', 'Nährstoffe heute', `${n} von ${ms.length}`, esc(ms.filter((x) => !ok[x.id]).map((x) => x.t).join(', ')) || 'alles genommen');
+  }
+  function blickZweisam() {
+    const h = state.haken.zweisam || {}, alle = ZWEISAM.concat(state.eigeneItems.zweisam || []), n = alle.filter((x) => !h[x]).length;
+    return blickK('goto', 'wir', 'heart', 'Vor dem Baby noch', n ? `${n} Ideen offen` : 'Alles gemacht', 'gemeinsam, im Reiter Wir');
+  }
+
   function vHeutePapa() {
-    const s = st(), w = s.weeks >= 4 ? D.woche(s.weeks) : null, t = L.todayStr(), ms = L.mutterschutz(state.settings.et);
+    const s = st(), w = s.weeks >= 4 ? D.woche(s.weeks) : null;
     const leftTxt = s.left > 0 ? `noch ${s.left} Tage` : s.left === 0 ? 'Geburtstermin ist heute!' : `${-s.left} Tage über dem Termin`;
     const x = w || D.fruehe;
     const tri = ['erstes', 'zweites', 'drittes'][s.tri - 1];
-    const kachel = (v, icn, label) => `<button class="kachel" data-act="tool" data-v="${v}">${ic(icn, 'i lg')}<span>${label}</span></button>`;
     return `<div class="card papa-kopf"><div class="ring klein">${ring(s.pct)}<div class="c"><div class="big">${s.label}</div><div class="lbl">SSW</div></div></div>
         <div><div class="status">${leftTxt}</div><div class="sub">${tri} Drittel · ${s.ssw}. Woche</div><div class="sub">Termin ${fmt(state.settings.et, 'jahr')}</div></div></div>
       ${s.weeks >= 36 ? `<button class="btn full los" data-act="tool" data-v="einsatz">${ic('car')} Es geht los</button>` : ''}
-      ${fuerSieKarte()}
-      ${papaKarte('Für dich diese Woche', x.partner, true)}
+      <div class="blick">${blickTermin()}${blickAufgaben()}${blickMutterschutz()}${blickZweisam()}</div>
       ${hilftKarte()}
-      ${(() => { const h = state.haken.paufg || {}, o = PA.aufgaben.filter((y) => !h[y.id] && (y.ab == null || y.ab <= s.weeks)); return o.length ? `<div class="card row" data-act="tool" data-v="paufg"><div>${ic('list')} <b>Deine nächste Aufgabe</b><div class="small muted">${esc(o[0].t)}${o.length > 1 ? ` · noch ${o.length - 1} weitere` : ''}</div></div><span class="muted">›</span></div>` : ''; })()}
-      <div class="kacheln">${kachel('termine', 'cal', 'Termine')}${s.weeks >= 36 ? kachel('wehen', 'timer', 'Wehen') : kachel('tasche', 'bag', 'Kliniktasche')}${kachel('frag', 'chat', 'Frag nach')}</div>
+      ${fuerSieKarte()}
       <div class="card duo" data-act="goto" data-v="woche">
         <div class="teil"><div class="bild">${ic('heart', 'i lg')}</div><div><div class="kpi-l">Bei ihr gerade</div><div>${esc(x.mama)}</div></div></div>
         ${w ? `<div class="teil"><div class="bild">${groesse(w.cm, 40)}</div><div><div class="kpi-l">${babyName()} ist so groß wie</div><div class="kpi">${esc(w.vgl)}</div><div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>` : ''}
       </div>
+      ${papaKarte('Für dich diese Woche', x.partner, true)}
       ${vPapaFristen()}
-      ${vNaechste()}
-      ${t < ms.start ? `<div class="card"><div class="kpi-l">Ihr Mutterschutz ab</div><div class="kpi">${fmt(ms.start, 'jahr')}</div><div class="small muted">${rel(L.diff(t, ms.start))}</div></div>` : ''}
+      ${vNaechste(4, 1)}
       <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`;
   }
 
   function vHeute() {
     if (state.settings.geboren) return vGeboren();
     if (papa()) return vHeutePapa();
-    const s = st(), w = s.weeks >= 4 ? D.woche(s.weeks) : null, et = state.settings.et;
-    const ms = L.mutterschutz(et), t = L.todayStr();
+    const s = st(), w = s.weeks >= 4 ? D.woche(s.weeks) : null, et = state.settings.et, t = L.todayStr();
     const tri = ['erstes', 'zweites', 'drittes'][s.tri - 1];
     const leftTxt = s.left > 0 ? `noch ${s.left} Tage` : s.left === 0 ? 'Geburtstermin ist heute!' : `${-s.left} Tage über dem Termin`;
     const tb = state.tagebuch[t];
     return `<div class="card hero"><div class="ring">${ring(s.pct)}<div class="c"><div class="lbl">SSW</div><div class="big">${s.label}</div><div class="lbl">${s.ssw}. Woche</div></div></div>
       <div class="status">${leftTxt}</div><div class="sub">${tri} Drittel · ${s.monat}. Monat · Termin ${fmt(et, 'jahr')}</div></div>
+      <div class="blick">${blickTermin()}${blickAufgaben()}${blickNaehrstoffe()}${blickMutterschutz()}</div>
       ${w ? `<div class="card size" data-act="goto" data-v="woche"><div class="fruit">${groesse(w.cm)}</div><div><div class="kpi-l">${babyName()} ist so groß wie</div><div class="kpi">${esc(w.vgl)}</div>
-        <div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>
-        <div class="card"><h2>Diese Woche</h2><p>${esc(w.baby)}</p><p class="small muted" style="margin:0">Mehr unter „Woche“ ›</p></div>` :
+        <div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div><p class="small woche-txt">${esc(w.baby)} <span class="muted">Mehr ›</span></p></div></div>` :
         `<div class="card"><h2>Ganz am Anfang</h2><p>${esc(D.fruehe.baby)}</p><p class="small">${esc(D.fruehe.tipp)}</p></div>`}
       <div class="quick">
         <button class="btn sec" data-act="tool" data-v="tagebuch">${tb ? ic('check') + ' Tagebuch heute' : ic('pen') + ' Wie geht\'s dir heute?'}</button>
         <button class="btn sec" data-act="tool" data-v="${s.weeks >= 36 ? 'wehen' : 'tritte'}">${s.weeks >= 36 ? ic('timer') + ' Wehen-Timer' : ic('feet') + ' Tritte zählen'}</button></div>
-      ${!papa() && geteilt() ? hilftKarte() : ''}
-      ${vNaechste()}
-      ${t < ms.start ? `<div class="card"><div class="kpi-l">Mutterschutz ab</div><div class="kpi">${fmt(ms.start, 'jahr')}</div><div class="small muted">${rel(L.diff(t, ms.start))}</div></div>` :
-        `<div class="card tip"><b>Mutterschutz läuft</b> seit ${fmt(ms.start, 'jahr')}. Jetzt zählt nur noch Ausruhen.</div>`}
-      ${(() => { const ms = meineSupps().taeglich, ok = einnahmeHeute(), n = ms.filter((x) => ok[x.id]).length; return ms.length ? `<div class="card row" data-act="tool" data-v="essen"><div>${ic(n === ms.length ? 'check' : 'leaf')} <b>Nährstoffe heute: ${n} von ${ms.length}</b><div class="small muted">${esc(ms.map((x) => x.t).join(', '))} · Essen & Nährstoffe</div></div><span class="muted">›</span></div>` : ''; })()}
+      ${geteilt() ? hilftKarte() : ''}
+      ${vNaechste(4, 1)}
       ${s.left <= 0 ? '' : `<div class="card row" data-act="tool" data-v="frag"><div>${ic('chat')} <b>Frag nach</b><div class="small muted">z. B. „Darf ich Sushi essen?“ oder „Wann Papamonat anmelden?“</div></div><span class="muted">›</span></div>
       <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`}`;
   }
+
+  /* ---------- Reiter „Wir“: alles, was ihr gemeinsam macht (geteilt über den Abgleich) ---------- */
+  const ZWEISAM = ['Babymoon oder ein Wochenende zu zweit', 'Babybauch-Fotoshooting', 'Noch einmal ins Kino oder auf ein Konzert', 'Schick essen gehen', 'Einen Brief an das Baby schreiben', 'Geburtsvorbereitungskurs zusammen besuchen', 'Kinderwagen gemeinsam ausprobieren', 'Route zum Spital einmal probefahren', 'Kinderzimmer gemeinsam einrichten', 'Ausschlafen und Frühstück im Bett', 'Freunde noch einmal groß einladen', 'Kliniktasche zusammen packen'];
+  const MOMENT_IDEEN = ['Positiver Test', 'Erster Ultraschall', 'Herzschlag gesehen', 'Familie erzählt', 'Erste Tritte gespürt', 'Geschlecht erfahren', 'Name gefunden', 'Kinderwagen gekauft'];
+  const WER = { mama: 'Mama', papa: 'Papa', beide: 'Beide' };
+  const ich = () => (papa() ? 'papa' : 'mama');
+  const nachBis = (a, b) => ((a.bis || '9') < (b.bis || '9') ? -1 : 1);
+  const meineAufgaben = () => (state.aufgaben || []).filter((x) => !x.done && (x.wer === ich() || x.wer === 'beide')).sort(nachBis);
+  function vWir() {
+    const t = L.todayStr(), live = SY && SY.code();
+    const alle = state.aufgaben || [], offen = alle.filter((x) => !x.done).sort(nachBis), erledigt = alle.filter((x) => x.done);
+    const aufgabe = (x) => `<div class="row check"><input type="checkbox" data-act="adone" data-id="${x.id}" ${x.done ? 'checked' : ''}><div style="flex:1;min-width:0"><span class="${x.done ? 'done' : ''}">${esc(x.t)}</span>
+      <div class="small muted"><span class="badge${x.wer === ich() ? '' : x.wer === 'beide' ? ' ok' : ' p'}">${WER[x.wer] || 'Beide'}</span>${x.bis ? ` · ${!x.done && x.bis < t ? '<span class="badge w">überfällig</span> ' : ''}bis ${fmt(x.bis, 'kurz')}` : ''}</div></div>
+      <button class="x-sm" data-act="adel" data-id="${x.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div>`;
+    const h = state.haken.zweisam || {}, eig = state.eigeneItems.zweisam || [], zs = ZWEISAM.concat(eig), zn = zs.filter((x) => h[x]).length;
+    const zitem = (x, own) => `<div class="row check"><input type="checkbox" data-act="haken" data-l="zweisam" data-v="${esc(x)}" ${h[x] ? 'checked' : ''}><span class="${h[x] ? 'done' : ''}">${esc(x)}</span>${own ? `<button class="x-sm" data-act="itemdel" data-l="zweisam" data-v="${esc(x)}" aria-label="löschen">${ic('close', 'i sm')}</button>` : ''}</div>`;
+    const mom = (state.momente || []).slice().sort((a, b) => (a.d < b.d ? 1 : -1));
+    const top = state.namen.slice().filter((n) => (n.a || 0) + (n.b || 0) > 0).sort((a, b) => (b.a || 0) + (b.b || 0) - (a.a || 0) - (a.b || 0)).slice(0, 3);
+    const fr = state.fragen.filter((f) => !f.done).length, n1 = naechste(1)[0];
+    const fort = (id) => { const L2 = D.listen[id], hh = state.haken[id] || {}, x = Object.values(L2.gruppen).flat().concat(state.eigeneItems[id] || []); return `${x.filter((y) => hh[y]).length} von ${x.length}`; };
+    const zeile = (v, icn, titel, sub) => `<div class="row" data-act="tool" data-v="${v}"><div>${ic(icn)} <b>${titel}</b><div class="small muted">${sub}</div></div><span class="muted">›</span></div>`;
+    const ssw = (d) => { const x = L.status(state.settings.et, d); return x.valid ? ' · SSW ' + x.label : ''; };
+    return `<h1>Wir</h1>
+      ${live ? `<p class="small muted">${ic('lock')} Live verbunden: Was ihr hier eintragt, sieht ${papa() ? 'sie' : 'dein Partner'} nach ein paar Sekunden.</p>`
+        : `<div class="card tip"><b>Noch nicht verbunden.</b> Damit ihr beide dasselbe seht, unter Mehr den Live-Abgleich einschalten.<button class="btn sec full" data-act="goto" data-v="mehr" style="margin-top:10px">Zum Live-Abgleich</button></div>`}
+      ${hilftKarte()}
+      <h3>Unsere Aufgaben</h3><div class="card">
+        ${offen.length ? offen.map(aufgabe).join('') : '<p class="small muted" style="margin:0">Nichts offen. Neue Aufgabe hier eintragen.</p>'}
+        <div class="field"><input type="text" id="aneu" maxlength="200" placeholder="z. B. Kinderwagen aussuchen"></div>
+        <div class="chips" id="a-wer"><button class="chip${papa() ? '' : ' on'}" data-v="mama">Mama</button><button class="chip${papa() ? ' on' : ''}" data-v="papa">Papa</button><button class="chip" data-v="beide">Beide</button></div>
+        <div class="grid2" style="grid-template-columns:1fr auto;align-items:end;margin-top:8px"><div class="field" style="margin:0"><span class="fl">Bis wann (optional)</span><input type="date" id="abis" min="${t}"></div><button class="btn" data-act="aadd">Eintragen</button></div>
+        ${erledigt.length ? `<details style="margin-top:10px"><summary class="small muted">${erledigt.length} erledigt</summary>${erledigt.map(aufgabe).join('')}</details>` : ''}</div>
+      <h3>Vor dem Baby noch gemeinsam</h3><div class="card"><div class="kpi-l">${zn} von ${zs.length} gemacht</div><div class="bar"><i style="width:${zs.length ? (zn / zs.length) * 100 : 0}%"></i></div>
+        ${zs.map((x) => zitem(x, eig.includes(x))).join('')}
+        <div class="grid2" style="grid-template-columns:1fr auto;margin-top:8px"><input type="text" id="itemneu" placeholder="Eigene Idee"><button class="btn" data-act="itemadd" data-l="zweisam">+</button></div></div>
+      <h3>Unsere Momente</h3><div class="card">
+        ${mom.length ? mom.map((m) => `<div class="row"><div><b>${esc(m.t)}</b><div class="small muted">${fmt(m.d, 'jahr')}${ssw(m.d)}</div></div><button class="x-sm" data-act="model" data-id="${m.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div>`).join('') : '<p class="small muted" style="margin:0">Haltet besondere Momente mit Datum fest, ihr seht sie beide.</p>'}
+        <div class="chips" id="mo-ideen" style="margin-top:10px">${MOMENT_IDEEN.filter((x) => !mom.some((m) => m.t === x)).slice(0, 6).map((x) => `<button class="chip" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+        <div class="field"><input type="text" id="moneu" maxlength="200" placeholder="Was ist passiert?"></div>
+        <div class="grid2" style="grid-template-columns:1fr auto;align-items:end;margin-top:8px"><div class="field" style="margin:0"><span class="fl">Wann</span><input type="date" id="mod" value="${t}" max="${t}"></div><button class="btn" data-act="moadd">Festhalten</button></div></div>
+      <h3>Gemeinsam planen</h3><div class="card">
+        ${zeile('termine', 'cal', 'Termine', n1 ? esc(n1.txt) + ' · ' + n1.sub : 'Nichts geplant')}
+        ${zeile('namen', 'tag', 'Namen', top.length ? 'Favoriten: ' + top.map((n) => esc(n.n)).join(', ') : state.namen.length + ' auf der Liste')}
+        ${zeile('fragen', 'ask', 'Fragen an die Ärztin', fr ? fr + ' offen' : 'keine offen')}
+        ${zeile('plan', 'pen', 'Geburtsplan', 'Wünsche für die Klinik')}
+        ${zeile('tasche', 'bag', 'Kliniktasche', fort('tasche') + ' gepackt')}
+        ${zeile('erst', 'shirt', 'Erstausstattung', fort('erst') + ' besorgt')}
+        ${zeile('nummern', 'phone', 'Wichtige Nummern', (state.kontakte || []).length + ' gespeichert')}
+        ${state.settings.geboren ? zeile('baby', 'heart', 'Baby-Tracker', 'Stillen, Fläschchen, Windeln, Schlaf') : ''}</div>`;
+  }
+
 
   function vWoche() {
     const s = st(), cur = Math.max(4, Math.min(42, s.weeks));
@@ -916,12 +988,14 @@
   }
 
   /* ---------- Ereignisse ---------- */
-  window.addEventListener('popstate', (e) => { const t = e.state && e.state.tool; if (t) { tab = 'tools'; tool = t; } else if (tool) tool = null; else return; render(); });
-  $('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.tab; tool = null; wocheSel = null; render(); };
+  window.addEventListener('popstate', (e) => { const t = e.state && e.state.tool; if (t) { tab = 'tools'; tool = t; } else if (tool) { tool = null; if (zurueck) { tab = zurueck; zurueck = null; } } else return; render(); });
+  $('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.tab; tool = null; zurueck = null; wocheSel = null; render(); };
   $('#view').addEventListener('click', async (ev) => {
     const rolle = ev.target.closest('#s-ro .chip');
     if (rolle) { state.settings.rolle = rolle.dataset.v; save(); render(); return; }
-    const chip = ev.target.closest('#tb-m .chip, #tb-s .chip, #nm-g .chip');
+    const idee = ev.target.closest('#mo-ideen .chip');
+    if (idee) { $('#moneu').value = idee.dataset.v; $('#moneu').focus(); return; }
+    const chip = ev.target.closest('#tb-m .chip, #tb-s .chip, #nm-g .chip, #a-wer .chip');
     if (chip) {
       if (chip.closest('#tb-s')) chip.classList.toggle('on');
       else { const was = chip.classList.contains('on'); chip.parentElement.querySelectorAll('.chip').forEach((c) => c.classList.remove('on')); if (!was || chip.closest('#nm-g')) chip.classList.add('on'); }
@@ -931,9 +1005,9 @@
     const act = b.dataset.act, id = b.dataset.id;
     const now = Date.now();
     switch (act) {
-      case 'goto': tab = b.dataset.v === 'termine' ? 'tools' : b.dataset.v; tool = b.dataset.v === 'termine' ? 'termine' : null; render(); break;
+      case 'goto': zurueck = b.dataset.v === 'termine' && tab !== 'tools' ? tab : null; tab = b.dataset.v === 'termine' ? 'tools' : b.dataset.v; tool = b.dataset.v === 'termine' ? 'termine' : null; render(); break;
       case 'fsok': case 'fsneu': { const t = L.todayStr(); if (!state.fuerSie || state.fuerSie.d !== t) state.fuerSie = { d: t, n: 0, ok: false }; if (act === 'fsok') state.fuerSie.ok = true; else state.fuerSie.n++; save(); render(); break; }
-      case 'tool': tab = 'tools'; tool = b.dataset.v; if (tool === 'frag') chat = []; render(); break; // Frag nach startet immer leer
+      case 'tool': zurueck = tab !== 'tools' ? tab : null; tab = 'tools'; tool = b.dataset.v; if (tool === 'frag') chat = []; render(); break; // Frag nach startet immer leer
       case 'kadd': { const n = $('#k-n').value.trim(), t = $('#k-t').value.trim(), a = $('#k-a').value; if (!n || !/^[+0-9 ()/.-]{3,30}$/.test(t)) { toast('Bitte Name und gültige Nummer eingeben.'); break; } state.kontakte = (state.kontakte || []).concat({ id: uid(), art: a, name: n.slice(0, 60), tel: t }); save(); render(); toast('Gespeichert'); break; }
       case 'kdel': if (confirm('Nummer löschen?')) { state.kontakte = state.kontakte.filter((k) => k.id !== id); save(); render(); } break;
       case 'gp': { state.plan = state.plan || {}; if (b.checked) state.plan[b.dataset.v] = true; else delete state.plan[b.dataset.v]; save(); break; }
@@ -954,7 +1028,7 @@
       case 'botid': { const e = W.find((x) => x.id === b.dataset.v); if (e) botFrage(e.f, e); break; }
       case 'botwoche': tab = 'woche'; tool = null; wocheSel = Math.max(4, Math.min(42, +b.dataset.v)); render(); break;
       case 'botnotiz': state.fragen.push({ id: uid(), t: b.dataset.v, done: false }); save(); toast('Notiert unter „Fragen an die Ärztin“'); break;
-      case 'back': if (history.state && history.state.tool) history.back(); else { tool = null; render(); } break;
+      case 'back': if (history.state && history.state.tool) history.back(); else { tool = null; if (zurueck) { tab = zurueck; zurueck = null; } render(); } break;
       case 'wo': { const cur = Math.max(4, Math.min(42, st().weeks)); if (b.dataset.set) wocheSel = +b.dataset.set; else if (b.dataset.v === '0') wocheSel = null; else wocheSel = Math.max(4, Math.min(42, (wocheSel || cur) + +b.dataset.v)); render(); break; }
       case 'ekpdone': state.ekp[id] = Object.assign({}, state.ekp[id], { done: b.checked }); save(); render(); break;
       case 'ekpdatum': ekpSheet(id); break;
@@ -981,6 +1055,11 @@
       case 'nmadd': { const n = $('#nm').value.trim(); if (!n) break; state.namen.push({ id: uid(), n, g: $('#nm-g .on') ? $('#nm-g .on').dataset.v : '?', a: 0, b: 0 }); save(); render(); break; }
       case 'vote': { const n = state.namen.find((x) => x.id === id); n[b.dataset.k] = ((n[b.dataset.k] || 0) + 1) % 4; save(); render(); break; }
       case 'nmdel': state.namen = state.namen.filter((x) => x.id !== id); save(); render(); break;
+      case 'aadd': { const tx = $('#aneu').value.trim(); if (!tx) { $('#aneu').focus(); break; } state.aufgaben = (state.aufgaben || []).concat({ id: uid(), t: tx, wer: $('#a-wer .on') ? $('#a-wer .on').dataset.v : 'beide', bis: $('#abis').value || '', done: false }); save(); render(); toast('Aufgabe eingetragen'); break; }
+      case 'adone': { const x = (state.aufgaben || []).find((y) => y.id === id); if (x) x.done = b.checked; save(); render(); break; }
+      case 'adel': state.aufgaben = (state.aufgaben || []).filter((x) => x.id !== id); save(); render(); break;
+      case 'moadd': { const tx = $('#moneu').value.trim(); if (!tx) { $('#moneu').focus(); break; } state.momente = (state.momente || []).concat({ id: uid(), t: tx, d: $('#mod').value || L.todayStr() }); save(); render(); toast('Moment festgehalten'); break; }
+      case 'model': if (confirm('Diesen Moment löschen?')) { state.momente = (state.momente || []).filter((x) => x.id !== id); save(); render(); } break;
       case 'fqadd': { const t = $('#fq').value.trim(); if (!t) break; state.fragen.push({ id: uid(), t, done: false }); save(); render(); break; }
       case 'fqdone': state.fragen.find((x) => x.id === id).done = b.checked; save(); render(); break;
       case 'fqdel': state.fragen = state.fragen.filter((x) => x.id !== id); save(); render(); break;

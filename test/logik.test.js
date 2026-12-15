@@ -52,4 +52,15 @@ t('Abgleich: gelöschter Baby-Eintrag bleibt gelöscht', () => {
 });
 t('Abgleich: kaputte Nummer oder Baby-Eintrag wird verworfen', () => { const o = L.paketLesen({ app: 'babybauch', art: 'abgleich', v: 1, von: 'mama', werte: { 'k|x1': { art: 'kreisssaal', name: 'A', tel: 'javascript:1' }, 'b|x2': { typ: 'stillen', s: 5, e: 0, seite: '', ml: 0, w: '' }, 'gp|<b>': true }, zeit: {} }); assert.deepStrictEqual(o.werte, {}); });
 t('Abgleich: Papa-Listen und Einsatz-Notizen gehen mit, fremde Listen nicht', () => { const o = L.paketLesen({ app: 'babybauch', art: 'abgleich', v: 1, von: 'papa', werte: { 'h|losgeht|Kliniktasche': true, 'h|paufg|schale': true, 'h|wbett|Essen': true, 'h|boese|x': true, 'gn|eadr': 'Klinikstr. 1' }, zeit: {} }); assert.deepStrictEqual(Object.keys(o.werte).sort(), ['gn|eadr', 'h|losgeht|Kliniktasche', 'h|paufg|schale', 'h|wbett|Essen']); });
+t('Abgleich: Wir-Reiter (Aufgaben, Momente, Zweisam-Liste) geht mit', () => {
+  const m = mama0(), p = leer('papa');
+  aendern(m, 2e12, (s) => { s.aufgaben = [{ id: 'a1', t: 'Kinderwagen', wer: 'papa', bis: '2027-03-01', done: false }]; s.momente = [{ id: 'm1', t: 'Herzschlag gesehen', d: '2027-01-02' }]; s.haken.zweisam = { 'Schick essen gehen': true }; s.eigeneItems.zweisam = ['Therme']; });
+  const p2 = holen(p, m);
+  assert.strictEqual(p2.aufgaben[0].wer, 'papa'); assert.strictEqual(p2.aufgaben[0].done, false); assert.strictEqual(p2.momente[0].t, 'Herzschlag gesehen');
+  assert.ok(p2.haken.zweisam['Schick essen gehen']); assert.deepStrictEqual(p2.eigeneItems.zweisam, ['Therme']);
+  aendern(p2, 2e12 + 5, (s) => { s.aufgaben[0].done = true; s.momente = []; });
+  const m2 = holen(m, p2);
+  assert.strictEqual(m2.aufgaben[0].done, true); assert.strictEqual(m2.momente.length, 0);
+});
+t('Abgleich: kaputte Aufgabe oder Moment wird verworfen', () => { const o = L.paketLesen({ app: 'babybauch', art: 'abgleich', v: 1, von: 'mama', werte: { 'a|x1': { t: 'A', wer: 'oma', bis: '' }, 'a|x2': { t: 'B', wer: 'beide', bis: 'morgen' }, 'mo|x3': { t: 'C', d: 'x' }, 'a|x4': { t: 'D', wer: 'mama', bis: '' }, 'ad|x4': true }, zeit: {} }); assert.deepStrictEqual(Object.keys(o.werte).sort(), ['ad|x4', 'a|x4']); });
 console.log(`\n${n} Tests bestanden`);
