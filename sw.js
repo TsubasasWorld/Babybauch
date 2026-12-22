@@ -1,5 +1,5 @@
 /* Offline-Cache: App läuft nach dem ersten Öffnen ohne Internet. Daten gehen nur mit Live-Abgleich raus, und dann verschlüsselt (sync.js). */
-const CACHE = 'babybauch-v25';
+const CACHE = 'babybauch-v26';
 const FILES = ['./', 'index.html', 'style.css', 'logik.js', 'daten.js', 'wissen.js', 'bot.js', 'essen.js', 'plan.js', 'praeparate.js', 'papa.js', 'sync.js', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

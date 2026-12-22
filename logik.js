@@ -102,7 +102,7 @@
     state.namen.forEach((x) => { set('n|' + x.id, { n: x.n, g: x.g }); set('na|' + x.id, x.a); set('nb|' + x.id, x.b); });
     Object.entries(state.haken).forEach(([l, h]) => Object.entries(h).forEach(([item, v]) => set(`h|${l}|${item}`, !!v)));
     Object.entries(state.eigeneItems).forEach(([l, xs]) => xs.forEach((item) => set(`i|${l}|${item}`, true)));
-    state.fragen.forEach((x) => { set('q|' + x.id, x.t); set('qd|' + x.id, !!x.done); });
+    state.fragen.forEach((x) => { set('q|' + x.id, x.t); set('qd|' + x.id, !!x.done); set('qa|' + x.id, x.a || ''); });
     (state.kontakte || []).forEach((x) => set('k|' + x.id, { art: x.art, name: x.name, tel: x.tel }));
     Object.entries(state.plan || {}).forEach(([id, v]) => set('gp|' + id, !!v));
     Object.entries(state.planNotiz || {}).forEach(([id, v]) => set('gn|' + id, v));
@@ -135,6 +135,7 @@
     if (p === 'na' || p === 'nb') return v === 1 || v === 2 || v === 3;
     if (p === 'q') return text(v);
     if (p === 'k') return !!v && KART.includes(v.art) && text(v.name) && v.name.length <= 60 && typeof v.tel === 'string' && TEL.test(v.tel);
+    if (p === 'qa') return text(v);
     if (p === 'gn') return text(v) && v.length <= 1000;
     if (p === 'b') return !!v && BTYP.includes(v.typ) && zeitpunkt(v.s) && (v.e === 0 || (zeitpunkt(v.e) && v.e >= v.s && v.e - v.s < 864e5)) && ['', 'l', 'r', 'b'].includes(v.seite) && Number.isInteger(v.ml) && v.ml >= 0 && v.ml <= 500 && ['', 'nass', 'voll', 'beides'].includes(v.w);
     if (p === 'a') return !!v && text(v.t) && ['mama', 'papa', 'beide'].includes(v.wer) && typeof v.bis === 'string' && (v.bis === '' || DATUM.test(v.bis));
@@ -160,7 +161,7 @@
   const DOPPELT = [
     ['n', ['n', 'na', 'nb'], (v) => v.n.trim().toLowerCase()],
     ['t', ['t'], (v) => `${v.t.trim().toLowerCase()}|${v.datum}|${v.zeit}`],
-    ['q', ['q', 'qd'], (v) => v.trim().toLowerCase()],
+    ['q', ['q', 'qd', 'qa'], (v) => v.trim().toLowerCase()],
     ['k', ['k'], (v) => `${v.art}|${v.tel.replace(/\D/g, '')}`],
     ['a', ['a', 'ad'], (v) => v.t.trim().toLowerCase()],
     ['mo', ['mo'], (v) => `${v.t.trim().toLowerCase()}|${v.d}`],
@@ -232,7 +233,7 @@
       babylog: ids('b', state.babylog || []).map((id) => Object.assign({ id }, w['b|' + id])).sort((x, y) => y.s - x.s),
       termine: ids('t', state.termine).map((id) => Object.assign({ id }, w['t|' + id])),
       namen: ids('n', state.namen).map((id) => Object.assign({ id }, w['n|' + id], { a: w['na|' + id] || 0, b: w['nb|' + id] || 0 })),
-      fragen: ids('q', state.fragen).map((id) => ({ id, t: w['q|' + id], done: !!w['qd|' + id] })),
+      fragen: ids('q', state.fragen).map((id) => ({ id, t: w['q|' + id], done: !!w['qd|' + id], a: w['qa|' + id] || '' })),
       aufgaben: ids('a', state.aufgaben || []).map((id) => Object.assign({ id }, w['a|' + id], { done: !!w['ad|' + id] })),
       momente: ids('mo', state.momente || []).map((id) => Object.assign({ id }, w['mo|' + id])),
     });

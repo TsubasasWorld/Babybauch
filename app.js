@@ -212,7 +212,7 @@
     const neu = tab + '|' + (tool || ''); if (neu !== ansicht) { ansicht = neu; window.scrollTo(0, 0); }
   }
 
-  // Neu zeichnen, ohne halb Getipptes, gewählte Chips und Aufgeklapptes zu verlieren (Notizfelder mit data-gn speichern selbst)
+  // Neu zeichnen, ohne halb Getipptes, gewählte Chips und Aufgeklapptes zu verlieren (Notizfelder mit data-gn/data-fa speichern selbst)
   const CHIPS = ['tb-m', 'tb-s', 'nm-g', 'a-wer'];
   function neuMitEntwurf() {
     const feld = [...document.querySelectorAll('#view input[id], #view textarea[id], #view select[id]')].filter((e) => !/^(checkbox|file)$/.test(e.type) && !e.readOnly
@@ -446,7 +446,7 @@
       <h3>Gemeinsam planen</h3><div class="card">
         ${zeile('termine', 'cal', 'Termine', n1 ? esc(n1.txt) + ' · ' + n1.sub : 'Nichts geplant')}
         ${zeile('namen', 'tag', 'Namen', top.length ? 'Favoriten: ' + top.map((n) => esc(n.n)).join(', ') : state.namen.length + ' auf der Liste')}
-        ${zeile('fragen', 'ask', 'Fragen an die Ärztin', fr ? fr + ' offen' : 'keine offen')}
+        ${zeile('fragen', 'ask', 'Arzttermin: Fragen und Antworten', fr ? fr + ' offen' : 'keine offen')}
         ${zeile('plan', 'pen', 'Geburtsplan', 'Wünsche für die Klinik')}
         ${zeile('tasche', 'bag', 'Kliniktasche', fort('tasche') + ' gepackt')}
         ${zeile('erst', 'shirt', 'Erstausstattung', fort('erst') + ' besorgt')}
@@ -491,7 +491,7 @@
     ['namen', 'tag', 'Namensliste', 'Gemeinsam bewerten'],
     ['tasche', 'bag', 'Kliniktasche', 'Checkliste'],
     ['erst', 'shirt', 'Erstausstattung', 'Checkliste'],
-    ['fragen', 'ask', 'Fragen an die Ärztin', 'Für den nächsten Termin'],
+    ['fragen', 'ask', 'Arzttermin', 'Fragen, Antworten, Beschwerden'],
     ['rechner', 'cal', 'Datumsrechner', 'SSW an einem Tag'],
   ];
   function vTools() {
@@ -856,9 +856,38 @@
     const b = () => { const w = Number($('#rc-w').value), von = L.dateAt(et, w, 0); $('#rc-w-r').innerHTML = `<b>${w}+0</b> ist am <b>${fmt(von, 'jahr')}</b><br>${w}+0 bis ${w}+6: ${fmt(von, 'kurz')} – ${fmt(L.addDays(von, 6), 'kurz')} (${rel(L.diff(L.todayStr(), von))})`; };
     $('#rc-d').oninput = a; $('#rc-w').onchange = b; a(); b();
   }
+  /* ---------- Arzttermin: Fragen mit Antworten, dazu was seit dem letzten Termin war ---------- */
   function vFragen() {
-    return kopf('Fragen an die Ärztin') + `<div class="card"><div class="field" style="margin-top:0"><input type="text" id="fq" maxlength="500" placeholder="Was willst du beim nächsten Termin fragen?"></div><button class="btn full" data-act="fqadd">Notieren</button></div>
-      <div class="card">${state.fragen.length ? state.fragen.map((f) => `<div class="row check"><input type="checkbox" data-act="fqdone" data-id="${f.id}" ${f.done ? 'checked' : ''}><span class="${f.done ? 'done' : ''}">${esc(f.t)}</span><button class="x-sm" data-act="fqdel" data-id="${f.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div>`).join('') : '<p class="muted small">Noch keine Fragen.</p>'}</div>`;
+    const t = L.todayStr(), offen = state.fragen.filter((f) => !f.done), fertig = state.fragen.filter((f) => f.done);
+    const e = ekpListe().filter((x) => x.datum);
+    const kommt = e.filter((x) => x.datum >= t && !x.done).map((x) => ({ d: x.datum, t: x.t })).concat(state.termine.filter((x) => x.datum >= t).map((x) => ({ d: x.datum, t: x.t, z: x.zeit }))).sort((a, b) => (a.d + (a.z || '') < b.d + (b.z || '') ? -1 : 1))[0];
+    const frage = (f) => `<div class="frage"><div class="row check"><input type="checkbox" data-act="fqdone" data-id="${f.id}" ${f.done ? 'checked' : ''} aria-label="besprochen"><span style="flex:1;min-width:0;overflow-wrap:anywhere"><b>${esc(f.t)}</b></span><button class="x-sm" data-act="fqdel" data-id="${f.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div>
+      <textarea data-fa="${f.id}" rows="2" maxlength="1000" placeholder="Antwort notieren" aria-label="Antwort">${esc(f.a || '')}</textarea></div>`;
+    return kopf('Arzttermin') + `
+      <div class="card row" data-act="tool" data-v="termine"><div>${ic('cal')} <b>${kommt ? esc(kommt.t) : 'Noch kein Termin mit Datum'}</b><div class="small muted">${kommt ? fmt(kommt.d) + (kommt.z ? ', ' + kommt.z : '') + ' · ' + rel(L.diff(t, kommt.d)) : 'Unter Termine & Fristen eintragen'}</div></div><span class="muted">›</span></div>
+      <h3>Fragen${offen.length ? ` <span class="badge">${offen.length} offen</span>` : ''}</h3>
+      <div class="card">${offen.map(frage).join('') || '<p class="muted small">Keine offenen Fragen.</p>'}
+        <div class="grid2" style="grid-template-columns:1fr auto;margin-top:12px"><input type="text" id="fq" maxlength="500" placeholder="Neue Frage"><button class="btn" data-act="fqadd">Notieren</button></div>
+        <p class="small muted" style="margin:10px 0 0">Antworten speichern von selbst${geteilt() ? ' und kommen mit dem Abgleich aufs andere Handy' : ''}. Besprochene Fragen abhaken.</p></div>
+      ${vSeitTermin(e, t)}
+      ${fertig.length ? `<details class="aufklapp"><summary><h3>Besprochen (${fertig.length})</h3></summary><div class="card">${fertig.slice().reverse().map(frage).join('')}</div></details>` : ''}
+      <p class="small muted center">Bei Warnzeichen nicht auf den Termin warten, sondern gleich anrufen. Liste unter Mehr.</p>`;
+  }
+  function vSeitTermin(e, t) {
+    if (papa()) return '<p class="small muted">Beschwerden und Gewicht bleiben privat auf ihrem Handy.</p>';
+    const letzter = e.map((x) => x.datum).filter((d) => d < t).sort().pop(), ab = letzter || L.addDays(t, -28);
+    const tage = Object.keys(state.tagebuch).filter((d) => d >= ab && d <= t).sort().reverse(), zahlen = {};
+    tage.forEach((d) => (state.tagebuch[d].sym || []).forEach((x) => { zahlen[x] = (zahlen[x] || 0) + 1; }));
+    const sym = Object.entries(zahlen).sort((a, b) => b[1] - a[1]), notizen = tage.filter((d) => state.tagebuch[d].notiz);
+    const g = state.gewicht.slice().sort((a, b) => (a.d < b.d ? -1 : 1)).pop(), pr = praepAktiv();
+    const gz = g ? `${zahl(g.kg)} kg am ${fmt(g.d, 'kurz')}${state.settings.startKg ? ` (${g.kg >= state.settings.startKg ? '+' : ''}${zahl(g.kg - state.settings.startKg)} kg seit Beginn)` : ''}` : '';
+    const zeile = (k, v) => `<div class="row"><div><div class="kpi-l">${k}</div><div>${v}</div></div></div>`;
+    return `<h3>${letzter ? 'Seit dem letzten Termin am ' + fmt(letzter, 'kurz') : 'Die letzten 4 Wochen'}</h3><div class="card">
+      ${zeile('Beschwerden', sym.length ? sym.map(([x, n]) => `<span class="badge">${esc(x)}: ${n} ${n === 1 ? 'Tag' : 'Tage'}</span>`).join(' ') : '<span class="muted small">Nichts im Tagebuch eingetragen.</span>')}
+      ${gz ? zeile('Gewicht', gz) : ''}${pr ? zeile('Präparat', esc(pr.name)) : ''}
+      ${notizen.length ? `<details style="margin-top:10px"><summary class="small muted">${notizen.length} ${notizen.length === 1 ? 'Notiz' : 'Notizen'} aus dem Tagebuch</summary>${notizen.map((d) => `<p class="small"><b>${fmt(d, 'kurz')}:</b> ${esc(state.tagebuch[d].notiz)}</p>`).join('')}</details>` : ''}
+      <button class="btn ghost full" data-act="tool" data-v="tagebuch" style="margin-top:8px">${ic('book')} Zum Tagebuch</button>
+      <p class="small muted" style="margin:10px 0 0">Dieser Teil bleibt nur auf deinem Handy.</p></div>`;
   }
 
   function vListe(id) {
@@ -1057,7 +1086,7 @@
       case 'botask': { const f = $('#botf').value.trim(); if (f) botFrage(f); break; }
       case 'botid': { const e = W.find((x) => x.id === b.dataset.v); if (e) botFrage(e.f, e); break; }
       case 'botwoche': wocheSel = Math.max(4, Math.min(42, +b.dataset.v)); zuReiter('woche'); break;
-      case 'botnotiz': state.fragen.push({ id: uid(), t: b.dataset.v, done: false }); save(); toast('Notiert unter „Fragen an die Ärztin“'); break;
+      case 'botnotiz': state.fragen.push({ id: uid(), t: b.dataset.v, done: false }); save(); toast('Notiert unter „Arzttermin“'); break;
       case 'back': if (weg.length) history.back(); else { tool = null; render(); } break;
       case 'wo': { const cur = Math.max(4, Math.min(42, st().weeks)); if (b.dataset.set) wocheSel = +b.dataset.set; else if (b.dataset.v === '0') wocheSel = null; else wocheSel = Math.max(4, Math.min(42, (wocheSel || cur) + +b.dataset.v)); render(); break; }
       case 'ekpdone': state.ekp[id] = Object.assign({}, state.ekp[id], { done: b.checked }); save(); neuMitEntwurf(); break;
@@ -1092,7 +1121,7 @@
       case 'model': if (confirm('Diesen Moment löschen?')) { state.momente = (state.momente || []).filter((x) => x.id !== id); save(); neuMitEntwurf(); } break;
       case 'fqadd': { const t = $('#fq').value.trim(); if (!t) break; state.fragen.push({ id: uid(), t, done: false }); save(); render(); break; }
       case 'fqdone': state.fragen.find((x) => x.id === id).done = b.checked; save(); neuMitEntwurf(); break;
-      case 'fqdel': state.fragen = state.fragen.filter((x) => x.id !== id); save(); neuMitEntwurf(); break;
+      case 'fqdel': if ((state.fragen.find((x) => x.id === id) || {}).a && !confirm('Frage samt Antwort löschen?')) break; state.fragen = state.fragen.filter((x) => x.id !== id); save(); neuMitEntwurf(); break;
       case 'haken': { const l = b.dataset.l; state.haken[l] = state.haken[l] || {}; if (b.checked) state.haken[l][b.dataset.v] = true; else delete state.haken[l][b.dataset.v]; save(); neuMitEntwurf(); break; }
       case 'itemadd': { const l = b.dataset.l, t = $('#itemneu').value.trim(); if (!t) break; const da = (D.listen[l] ? Object.values(D.listen[l].gruppen).flat() : ZWEISAM).concat(state.eigeneItems[l] || []);
         if (da.some((x) => x.toLowerCase() === t.toLowerCase())) { toast('Steht schon auf der Liste.'); break; } state.eigeneItems[l] = (state.eigeneItems[l] || []).concat(t); save(); render(); break; }
@@ -1126,9 +1155,14 @@
   });
   // Notizfelder speichern schon beim Tippen, sonst geht der Text verloren, wenn man die App ohne „Fertig“ verlässt
   let notizUhr = null;
-  function notiz(el) { state.planNotiz = state.planNotiz || {}; const v = el.value.trim().slice(0, 1000); if (v) state.planNotiz[el.dataset.gn] = v; else delete state.planNotiz[el.dataset.gn]; }
+  const istNotiz = (el) => !!(el.dataset && (el.dataset.gn || el.dataset.fa));
+  function notiz(el) {
+    const v = el.value.trim().slice(0, 1000);
+    if (el.dataset.fa) { const f = state.fragen.find((x) => x.id === el.dataset.fa); if (f) f.a = v; return; }
+    state.planNotiz = state.planNotiz || {}; if (v) state.planNotiz[el.dataset.gn] = v; else delete state.planNotiz[el.dataset.gn];
+  }
   function notizFertig() { clearTimeout(notizUhr); notizUhr = null; if ($('#lock').hidden) save(); }
-  $('#view').addEventListener('input', (e) => { if (!e.target.dataset.gn) return; notiz(e.target); clearTimeout(notizUhr); notizUhr = setTimeout(notizFertig, 700); });
+  $('#view').addEventListener('input', (e) => { if (!istNotiz(e.target)) return; notiz(e.target); clearTimeout(notizUhr); notizUhr = setTimeout(notizFertig, 700); });
   const notizRaus = () => { if (notizUhr) notizFertig(); };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') notizRaus(); });   // vor dem Zuhörer in sync.js, der dann gleich hochlädt
   window.addEventListener('pagehide', notizRaus);
@@ -1136,7 +1170,7 @@
     if (e.target.id === 'praepsel') { state.settings.praep = e.target.value; save(); render(); return; }
     const pe = e.target.dataset && e.target.dataset.pe;
     if (pe) { const x = state.settings.praepEigen = state.settings.praepEigen || { w: {} }; x.w = x.w || {}; if (pe === 'name') x.name = e.target.value.trim().slice(0, 60); else { const v = parseFloat(String(e.target.value).replace(',', '.')); if (isFinite(v) && v >= 0) x.w[pe] = v; else delete x.w[pe]; } save(); render(); return; }
-    if (e.target.dataset && e.target.dataset.gn) { notiz(e.target); notizFertig(); return; }
+    if (istNotiz(e.target)) { notiz(e.target); notizFertig(); return; }
     if (e.target.id === 'fotoin' && e.target.files[0]) {
       try {
         const src = await bildVerkleinern(e.target.files[0]), t = L.todayStr();

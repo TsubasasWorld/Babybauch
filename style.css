@@ -306,3 +306,6 @@ input[type=date]::-webkit-date-and-time-value, input[type=time]::-webkit-date-an
 .blick-k.warn b { color: var(--warn); }
 .size .woche-txt { margin: 8px 0 0; }
 details summary { cursor: pointer; padding: 6px 0; }
+.frage { padding: 6px 0 14px; border-bottom: 1px solid var(--line); }
+.frage .row { border: 0; }
+.frage textarea { width: 100%; }
