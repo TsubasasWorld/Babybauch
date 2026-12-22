@@ -122,7 +122,7 @@
 
   /* Eine fremde Datei darf nur bekannte Formen enthalten. */
   const ID = /^[a-z0-9]{1,20}$/i, DATUM = /^\d{4}-\d{2}-\d{2}$/, ZEIT = /^(\d{2}:\d{2})?$/;
-  const text = (v) => typeof v === 'string' && v.length > 0 && v.length <= 500;
+  const text = (v) => typeof v === 'string' && v.length > 0 && v.length <= 1000;
   const TEL = /^[+0-9 ()/.-]{3,30}$/, KART = ['kreisssaal', 'hebamme', 'gyn', 'kinderarzt', 'sonst'], BTYP = ['stillen', 'flasche', 'windel', 'schlaf'];
   const zeitpunkt = (n) => Number.isFinite(n) && n > 1e12 && n < 4e12;
   function gueltig(k, v) {
@@ -143,7 +143,10 @@
     return (p === 'ex' || p === 'qd' || p === 'f' || p === 'gp' || p === 'ad') && v === true;
   }
   function paket(state, jetzt) {
-    return { app: 'babybauch', art: 'abgleich', v: 1, von: state.settings.rolle || 'mama', erstellt: jetzt, werte: flach(state), zeit: state.zeit || {} };
+    // Was das andere Handy verwerfen würde, gar nicht erst senden (auch keinen Stempel, der sähe dort wie gelöscht aus)
+    const werte = flach(state), zeit = Object.assign({}, state.zeit);
+    Object.keys(werte).forEach((k) => { if (!gueltig(k, werte[k])) { delete werte[k]; delete zeit[k]; } });
+    return { app: 'babybauch', art: 'abgleich', v: 1, von: state.settings.rolle || 'mama', erstellt: jetzt, werte, zeit };
   }
   function paketLesen(o) {
     if (!o || o.app !== 'babybauch' || o.art !== 'abgleich' || o.v !== 1 || !o.werte || typeof o.werte !== 'object') throw new Error('Keine Abgleich-Datei von Babybauch');

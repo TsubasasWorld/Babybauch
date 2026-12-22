@@ -58,7 +58,12 @@
   let state = fresh();
   let cryptoKey = null, cryptoSalt = null;
   let tab = 'heute', tool = null, wocheSel = null, tick = null;
-  let SY = null, spaeter = false, zurueck = null, ansicht = '';   // zurueck: Reiter, aus dem ein Werkzeug geöffnet wurde   // Live-Abgleich (sync.js), spaeter = Neuzeichnen wartet, bis nicht mehr getippt wird
+  let SY = null, spaeter = false, ansicht = '';   // Live-Abgleich (sync.js), spaeter = Neuzeichnen wartet, bis nicht mehr getippt wird
+
+  /* ---------- Wege: Werkzeug öffnen und zurück ---------- */
+  let weg = [], schweigen = 0;   // weg: woher jedes offene Werkzeug kam (je ein Eintrag im Browser-Verlauf); schweigen: selbst ausgelöste Sprünge
+  function oeffne(t) { weg.push({ tab, tool }); tab = 'tools'; tool = t; history.pushState({ tool: t }, ''); render(); }
+  function zuReiter(t) { if (weg.length) { schweigen++; history.go(-weg.length); weg = []; } tab = t; tool = null; render(); }
 
   /* ---------- Speichern / Verschlüsseln (wie Zyklus-App) ---------- */
   const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
@@ -112,6 +117,14 @@
       r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
     });
     return dbP;
+  }
+  // Alles auf diesem Handy löschen: Einträge, Familien-Code, Fotos
+  async function allesLoeschen() {
+    if (SY) SY.trennen();
+    [ENC, PLAIN, 'babybauch_sync_v1'].forEach((k) => localStorage.removeItem(k));
+    try { if (dbP) (await dbP).close(); } catch (e) { /* war nicht offen */ }
+    await new Promise((ok) => { try { const r = indexedDB.deleteDatabase('babybauch'); r.onsuccess = r.onerror = r.onblocked = ok; } catch (e) { ok(); } setTimeout(ok, 2000); });
+    location.reload();
   }
   async function fotoOp(mode, fn) {
     const d = await db();
@@ -181,7 +194,6 @@
   /* ---------- Ansichten ---------- */
   function render() {
     clearInterval(tick); tick = null;
-    if (tab === 'tools' && tool && !(history.state && history.state.tool === tool)) history.pushState({ tool }, '');
     document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
     const v = $('#view');
     if (!state.settings.et) { $('#tabs').hidden = true; v.innerHTML = vOnboarding(); return bindOnboarding(); }
@@ -198,6 +210,21 @@
     if (tab === 'tools' && tool === 'rechner') bindRechner();
     // Nur bei neuer Ansicht nach oben springen, sonst (Abhaken, Eintragen) bleibt man, wo man ist
     const neu = tab + '|' + (tool || ''); if (neu !== ansicht) { ansicht = neu; window.scrollTo(0, 0); }
+  }
+
+  // Neu zeichnen, ohne halb Getipptes, gewählte Chips und Aufgeklapptes zu verlieren (Notizfelder mit data-gn speichern selbst)
+  const CHIPS = ['tb-m', 'tb-s', 'nm-g', 'a-wer'];
+  function neuMitEntwurf() {
+    const feld = [...document.querySelectorAll('#view input[id], #view textarea[id], #view select[id]')].filter((e) => !/^(checkbox|file)$/.test(e.type) && !e.readOnly
+      && (e.tagName === 'SELECT' ? true : e.value !== e.defaultValue)).map((e) => [e.id, e.value]).filter(([id]) => id !== 'praepsel');
+    const schalter = [...document.querySelectorAll('#view input.switch[id]')].map((e) => [e.id, e.checked, e.defaultChecked]).filter(([, a, b]) => a !== b);
+    const chips = CHIPS.filter((id) => document.getElementById(id)).map((id) => [id, [...document.querySelectorAll(`#${id} .on`)].map((x) => x.dataset.v)]);
+    const offen = [...document.querySelectorAll('#view details')].map((x) => x.open);
+    render();
+    chips.forEach(([id, an]) => document.querySelectorAll(`#${id} .chip`).forEach((x) => x.classList.toggle('on', an.includes(x.dataset.v))));
+    schalter.forEach(([id, an]) => { const e = document.getElementById(id); if (e) e.checked = an; });
+    document.querySelectorAll('#view details').forEach((x, i) => { if (offen[i]) x.open = true; });
+    feld.forEach(([id, wert]) => { const e = document.getElementById(id); if (!e) return; e.value = wert; if (e.oninput) e.oninput(); if (e.onchange) e.onchange(); });
   }
 
   const rolleChips = (id) => `<div class="chips" id="${id}"><button class="chip${papa() ? '' : ' on'}" data-v="mama">Ich bin die Mama</button><button class="chip${papa() ? ' on' : ''}" data-v="papa">Ich bin der Papa</button></div>`;
@@ -312,11 +339,12 @@
     const n = naechste(1)[0];
     return n ? blickK('goto', 'termine', 'cal', 'Als Nächstes', esc(n.txt), n.sub, n.frist && n.d < L.todayStr()) : blickK('goto', 'termine', 'cal', 'Als Nächstes', 'Nichts geplant', 'Termin eintragen');
   }
+  const papaOffen = () => PA.aufgaben.filter((y) => !(state.haken.paufg || {})[y.id] && (y.ab == null || y.ab <= st().weeks)).length;
   function blickAufgaben() {
     const m = meineAufgaben(), ueber = m.filter((x) => x.bis && x.bis < L.todayStr()).length;
-    const pa = papa() ? PA.aufgaben.filter((y) => !(state.haken.paufg || {})[y.id] && (y.ab == null || y.ab <= st().weeks)).length : 0;
+    const pa = papa() ? papaOffen() : 0;
     const n = m.length + pa;
-    return blickK('goto', 'wir', 'list', papa() ? 'Deine Aufgaben' : 'Unsere Aufgaben', n ? `${n} offen` : 'Alles erledigt', ueber ? `${ueber} überfällig` : m.length ? esc(m[0].t) : pa ? 'Papa-Aufgaben unter Werkzeuge' : 'im Reiter Wir', ueber > 0);
+    return blickK(...(pa && !m.length ? ['tool', 'paufg'] : ['goto', 'wir']), 'list', papa() ? 'Deine Aufgaben' : 'Unsere Aufgaben', n ? `${n} offen` : 'Alles erledigt', ueber ? `${ueber} überfällig` : m.length ? esc(m[0].t) : pa ? 'Papa-Aufgaben' : 'im Reiter Wir', ueber > 0);
   }
   function blickMutterschutz() {
     const ms = L.mutterschutz(state.settings.et), t = L.todayStr();
@@ -371,8 +399,8 @@
         <button class="btn sec" data-act="tool" data-v="tagebuch">${tb ? ic('check') + ' Tagebuch heute' : ic('pen') + ' Wie geht\'s dir heute?'}</button>
         <button class="btn sec" data-act="tool" data-v="${s.weeks >= 36 ? 'wehen' : 'tritte'}">${s.weeks >= 36 ? ic('timer') + ' Wehen-Timer' : ic('feet') + ' Tritte zählen'}</button></div>
       ${vNaechste(4, 1)}
-      ${s.left <= 0 ? '' : `<div class="card row" data-act="tool" data-v="frag"><div>${ic('chat')} <b>Frag nach</b><div class="small muted">z. B. „Darf ich Sushi essen?“ oder „Wann Papamonat anmelden?“</div></div><span class="muted">›</span></div>
-      <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`}`;
+      <div class="card row" data-act="tool" data-v="frag"><div>${ic('chat')} <b>Frag nach</b><div class="small muted">z. B. „Darf ich Sushi essen?“ oder „Wann Papamonat anmelden?“</div></div><span class="muted">›</span></div>
+      <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`;
   }
 
   /* ---------- Reiter „Wir“: alles, was ihr gemeinsam macht (geteilt über den Abgleich) ---------- */
@@ -401,6 +429,7 @@
         : `<div class="card tip"><b>Noch nicht verbunden.</b> Damit ihr beide dasselbe seht, unter Mehr den Live-Abgleich einschalten.<button class="btn sec full" data-act="goto" data-v="mehr" style="margin-top:10px">Zum Live-Abgleich</button></div>`}
       ${hilftKarte()}
       <h3>Unsere Aufgaben</h3><div class="card">
+        ${papa() ? zeile('paufg', 'list', 'Papa-Aufgaben', papaOffen() ? papaOffen() + ' jetzt dran' : 'nichts dran') : ''}
         ${offen.length ? offen.map(aufgabe).join('') : '<p class="small muted" style="margin:0">Nichts offen. Neue Aufgabe hier eintragen.</p>'}
         <div class="field"><input type="text" id="aneu" maxlength="200" placeholder="z. B. Kinderwagen aussuchen"></div>
         <div class="chips" id="a-wer"><button class="chip${papa() ? '' : ' on'}" data-v="mama">Mama</button><button class="chip${papa() ? ' on' : ''}" data-v="papa">Papa</button><button class="chip" data-v="beide">Beide</button></div>
@@ -408,7 +437,7 @@
         ${erledigt.length ? `<details style="margin-top:10px"><summary class="small muted">${erledigt.length} erledigt</summary>${erledigt.map(aufgabe).join('')}</details>` : ''}</div>
       <h3>Vor dem Baby noch gemeinsam</h3><div class="card"><div class="kpi-l">${zn} von ${zs.length} gemacht</div><div class="bar"><i style="width:${zs.length ? (zn / zs.length) * 100 : 0}%"></i></div>
         ${zs.map((x) => zitem(x, eig.includes(x))).join('')}
-        <div class="grid2" style="grid-template-columns:1fr auto;margin-top:8px"><input type="text" id="itemneu" placeholder="Eigene Idee"><button class="btn" data-act="itemadd" data-l="zweisam">+</button></div></div>
+        <div class="grid2" style="grid-template-columns:1fr auto;margin-top:8px"><input type="text" id="itemneu" maxlength="200" placeholder="Eigene Idee"><button class="btn" data-act="itemadd" data-l="zweisam">+</button></div></div>
       <h3>Unsere Momente</h3><div class="card">
         ${mom.length ? mom.map((m) => `<div class="row"><div><b>${esc(m.t)}</b><div class="small muted">${fmt(m.d, 'jahr')}${ssw(m.d)}</div></div><button class="x-sm" data-act="model" data-id="${m.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div>`).join('') : '<p class="small muted" style="margin:0">Haltet besondere Momente mit Datum fest, ihr seht sie beide.</p>'}
         <div class="chips" id="mo-ideen" style="margin-top:10px">${MOMENT_IDEEN.filter((x) => !mom.some((m) => m.t === x)).slice(0, 6).map((x) => `<button class="chip" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
@@ -518,7 +547,7 @@
 
   function vTritte() {
     const a = state.trittAktiv;
-    const hist = state.tritte.slice(-10).reverse().map((x) => `<tr><td>${fmt(new Date(x.s).toISOString().slice(0, 10), 'kurz')} ${uhr(x.s)}</td><td>${x.n}</td><td>${L.fmtDauer((x.e - x.s) / 1000)}</td></tr>`).join('');
+    const hist = state.tritte.slice(-10).reverse().map((x) => `<tr><td>${fmt(L.todayStr(new Date(x.s)), 'kurz')} ${uhr(x.s)}</td><td>${x.n}</td><td>${L.fmtDauer((x.e - x.s) / 1000)}</td></tr>`).join('');
     return kopf('Tritte zählen') + `<div class="card center">
       ${a ? `<div class="kpi-l">Bewegungen</div><div class="huge">${a.n}<span class="muted" style="font-size:1.4rem"> / 10</span></div><div class="muted">seit <span id="tlive">${L.fmtDauer((Date.now() - a.s) / 1000)}</span></div>
         <button class="bigbtn" data-act="tritt">${ic('feet', 'i lg')}<br>Bewegung</button><div class="quick" style="margin-top:12px"><button class="btn ghost" data-act="trittminus">− 1</button><button class="btn ghost" data-act="trittstop">Beenden</button></div>`
@@ -714,7 +743,8 @@
       ${tage.map((g) => `<h3>${g.d === L.todayStr() ? 'Heute' : fmt(g.d)}</h3><div class="card">${g.xs.map(zeile).join('')}</div>`).join('')}
       <p class="small muted center">Wird beim Abgleich mit dem anderen Handy geteilt. Bei Fragen zu Trinkmenge oder Gewicht: Hebamme oder Kinderärztin.</p>`;
   }
-  function babyEintrag(x) { state.babylog = [Object.assign({ id: uid(), e: 0, seite: '', ml: 0, w: '' }, x)].concat(state.babylog || []).sort((a, b) => b.s - a.s); }
+  const TAG_MAX = 864e5 - 60000;   // länger als ein Tag ist ein vergessener Timer
+  function babyEintrag(x) { if (x.e && x.e - x.s > TAG_MAX) x.e = x.s + TAG_MAX; state.babylog = [Object.assign({ id: uid(), e: 0, seite: '', ml: 0, w: '' }, x)].concat(state.babylog || []).sort((a, b) => b.s - a.s); }
 
   /* ---------- Essen & Nährstoffe ---------- */
   const quellen = (q) => !q || !q.length ? '' : `<div class="small muted q">Quelle: ${q.map((x) => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join(' · ')}</div>`;
@@ -797,7 +827,7 @@
     const chips = `<div class="chips bot-chips">${START.map((k) => W.find((e) => e.id.includes(k))).filter(Boolean).slice(0, 6).map((e) => `<button class="chip" data-act="botid" data-v="${esc(e.id)}">${esc(e.f)}</button>`).join('')}</div>`;
     const start = chat.length ? '' : `<div class="card tip small">Ich antworte nur mit geprüftem Wissen aus offiziellen Quellen (gesundheit.gv.at, AGES, Sozialministerium, oesterreich.gv.at, Fachgesellschaften). Ersetzt keine Ärztin und keine Hebamme. Deine Fragen bleiben auf dem Handy.</div>${chips}`;
     return kopf('Frag nach') + `<div id="botv">${start}${verlauf}</div>
-      <div class="bot-in"><input type="text" id="botf" placeholder="z. B. Darf ich Sushi essen?" autocomplete="off" enterkeyhint="send"><button class="btn" data-act="botask" aria-label="Fragen">${ic('chat')}</button></div>
+      <div class="bot-in"><input type="text" id="botf" maxlength="500" placeholder="z. B. Darf ich Sushi essen?" autocomplete="off" enterkeyhint="send"><button class="btn" data-act="botask" aria-label="Fragen">${ic('chat')}</button></div>
       ${chat.length ? `<h3>Andere Fragen</h3>${chips}<button class="btn ghost full" data-act="botneu">Verlauf leeren</button>` : ''}
       <p class="small muted center">${W.length} geprüfte Antworten · Kein Medizinprodukt</p>`;
   }
@@ -827,7 +857,7 @@
     $('#rc-d').oninput = a; $('#rc-w').onchange = b; a(); b();
   }
   function vFragen() {
-    return kopf('Fragen an die Ärztin') + `<div class="card"><div class="field" style="margin-top:0"><input type="text" id="fq" placeholder="Was willst du beim nächsten Termin fragen?"></div><button class="btn full" data-act="fqadd">Notieren</button></div>
+    return kopf('Fragen an die Ärztin') + `<div class="card"><div class="field" style="margin-top:0"><input type="text" id="fq" maxlength="500" placeholder="Was willst du beim nächsten Termin fragen?"></div><button class="btn full" data-act="fqadd">Notieren</button></div>
       <div class="card">${state.fragen.length ? state.fragen.map((f) => `<div class="row check"><input type="checkbox" data-act="fqdone" data-id="${f.id}" ${f.done ? 'checked' : ''}><span class="${f.done ? 'done' : ''}">${esc(f.t)}</span><button class="x-sm" data-act="fqdel" data-id="${f.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div>`).join('') : '<p class="muted small">Noch keine Fragen.</p>'}</div>`;
   }
 
@@ -838,7 +868,7 @@
     const item = (x, own) => `<div class="row check"><input type="checkbox" data-act="haken" data-l="${id}" data-v="${esc(x)}" ${h[x] ? 'checked' : ''}><span class="${h[x] ? 'done' : ''}">${esc(x)}</span>${own ? `<button class="x-sm" data-act="itemdel" data-l="${id}" data-v="${esc(x)}">${ic('close', 'i sm')}</button>` : ''}</div>`;
     return kopf(L2.t) + `<div class="card"><div class="kpi-l">Erledigt</div><div class="kpi">${n} / ${alle.length}</div><div class="bar"><i style="width:${(n / alle.length) * 100}%"></i></div></div>
       ${Object.entries(L2.gruppen).map(([g, xs]) => `<h3>${g}</h3><div class="card">${xs.map((x) => item(x)).join('')}</div>`).join('')}
-      <h3>Eigene</h3><div class="card">${eig.map((x) => item(x, true)).join('')}<div class="grid2" style="grid-template-columns:1fr auto;margin-top:8px"><input type="text" id="itemneu" placeholder="Eigener Punkt"><button class="btn" data-act="itemadd" data-l="${id}">+</button></div></div>`;
+      <h3>Eigene</h3><div class="card">${eig.map((x) => item(x, true)).join('')}<div class="grid2" style="grid-template-columns:1fr auto;margin-top:8px"><input type="text" id="itemneu" maxlength="200" placeholder="Eigener Punkt"><button class="btn" data-act="itemadd" data-l="${id}">+</button></div></div>`;
   }
 
   function vMehr() {
@@ -940,9 +970,9 @@
   function closeSheet() { const s = $('#sheet'); s.hidden = true; s.innerHTML = ''; }
   function terminSheet(id) {
     const x = state.termine.find((t) => t.id === id) || { t: '', datum: L.todayStr(), zeit: '', notiz: '' };
-    sheet(id ? 'Termin bearbeiten' : 'Neuer Termin', `<div class="field"><span class="fl">Was?</span><input type="text" id="tm-t" value="${esc(x.t)}" placeholder="z. B. Hebamme, Geburtsvorbereitung"></div>
+    sheet(id ? 'Termin bearbeiten' : 'Neuer Termin', `<div class="field"><span class="fl">Was?</span><input type="text" id="tm-t" maxlength="200" value="${esc(x.t)}" placeholder="z. B. Hebamme, Geburtsvorbereitung"></div>
       <div class="grid2"><div class="field"><span class="fl">Datum</span><input type="date" id="tm-d" value="${x.datum}"></div><div class="field"><span class="fl">Uhrzeit</span><input type="time" id="tm-z" value="${x.zeit || ''}"></div></div>
-      <div class="field"><span class="fl">Notiz</span><input type="text" id="tm-n" value="${esc(x.notiz || '')}"></div>
+      <div class="field"><span class="fl">Notiz</span><input type="text" id="tm-n" maxlength="500" value="${esc(x.notiz || '')}"></div>
       <button class="btn full" id="tm-ok">Speichern</button>${id ? '<button class="btn danger full" id="tm-del" style="margin-top:10px">Löschen</button>' : ''}`);
     $('#tm-ok').onclick = () => {
       const t = $('#tm-t').value.trim(), d = $('#tm-d').value; if (!t || !d) { toast('Bitte Titel und Datum angeben.'); return; }
@@ -983,13 +1013,13 @@
       catch (e) { $('#unerr').textContent = 'Falsche PIN.'; $('#unok').disabled = false; $('#unpin').select(); }
     };
     $('#unok').onclick = go; $('#unpin').onkeydown = (e) => { if (e.key === 'Enter') go(); };
-    $('#unreset').onclick = () => { if (confirm('Alle Daten auf diesem Gerät endgültig löschen? Das geht nicht rückgängig.')) { localStorage.removeItem(ENC); localStorage.removeItem(PLAIN); location.reload(); } };
+    $('#unreset').onclick = () => { if (confirm('Alle Daten auf diesem Gerät endgültig löschen, auch Fotos und den Familien-Code? Das geht nicht rückgängig.')) allesLoeschen(); };
     setTimeout(() => $('#unpin').focus(), 50);
   }
 
   /* ---------- Ereignisse ---------- */
-  window.addEventListener('popstate', (e) => { const t = e.state && e.state.tool; if (t) { tab = 'tools'; tool = t; } else if (tool) { tool = null; if (zurueck) { tab = zurueck; zurueck = null; } } else return; render(); });
-  $('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.tab; tool = null; zurueck = null; wocheSel = null; render(); };
+  window.addEventListener('popstate', () => { if (schweigen) { schweigen--; return; } const z = weg.pop(); if (!z) return; tab = z.tab; tool = z.tool; render(); });
+  $('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; wocheSel = null; zuReiter(b.dataset.tab); };
   $('#view').addEventListener('click', async (ev) => {
     const rolle = ev.target.closest('#s-ro .chip');
     if (rolle) { state.settings.rolle = rolle.dataset.v; save(); render(); return; }
@@ -998,41 +1028,41 @@
     const chip = ev.target.closest('#tb-m .chip, #tb-s .chip, #nm-g .chip, #a-wer .chip');
     if (chip) {
       if (chip.closest('#tb-s')) chip.classList.toggle('on');
-      else { const was = chip.classList.contains('on'); chip.parentElement.querySelectorAll('.chip').forEach((c) => c.classList.remove('on')); if (!was || chip.closest('#nm-g')) chip.classList.add('on'); }
+      else { const was = chip.classList.contains('on'); chip.parentElement.querySelectorAll('.chip').forEach((c) => c.classList.remove('on')); if (!was || chip.closest('#nm-g, #a-wer')) chip.classList.add('on'); }
       return;
     }
     const b = ev.target.closest('[data-act]'); if (!b) return;
     const act = b.dataset.act, id = b.dataset.id;
     const now = Date.now();
     switch (act) {
-      case 'goto': zurueck = b.dataset.v === 'termine' && tab !== 'tools' ? tab : null; tab = b.dataset.v === 'termine' ? 'tools' : b.dataset.v; tool = b.dataset.v === 'termine' ? 'termine' : null; render(); break;
-      case 'fsok': case 'fsneu': { const t = L.todayStr(); if (!state.fuerSie || state.fuerSie.d !== t) state.fuerSie = { d: t, n: 0, ok: false }; if (act === 'fsok') state.fuerSie.ok = true; else state.fuerSie.n++; save(); render(); break; }
-      case 'tool': zurueck = tab !== 'tools' ? tab : null; tab = 'tools'; tool = b.dataset.v; if (tool === 'frag') chat = []; render(); break; // Frag nach startet immer leer
+      case 'goto': if (b.dataset.v === 'termine') oeffne('termine'); else zuReiter(b.dataset.v); break;
+      case 'fsok': case 'fsneu': { const t = L.todayStr(); if (!state.fuerSie || state.fuerSie.d !== t) state.fuerSie = { d: t, n: 0, ok: false }; if (act === 'fsok') state.fuerSie.ok = true; else state.fuerSie.n++; save(); neuMitEntwurf(); break; }
+      case 'tool': if (b.dataset.v === 'frag') chat = []; oeffne(b.dataset.v); break; // Frag nach startet immer leer
       case 'kadd': { const n = $('#k-n').value.trim(), t = $('#k-t').value.trim(), a = $('#k-a').value; if (!n || !/^[+0-9 ()/.-]{3,30}$/.test(t)) { toast('Bitte Name und gültige Nummer eingeben.'); break; } state.kontakte = (state.kontakte || []).concat({ id: uid(), art: a, name: n.slice(0, 60), tel: t }); save(); render(); toast('Gespeichert'); break; }
-      case 'kdel': if (confirm('Nummer löschen?')) { state.kontakte = state.kontakte.filter((k) => k.id !== id); save(); render(); } break;
+      case 'kdel': if (confirm('Nummer löschen?')) { state.kontakte = state.kontakte.filter((k) => k.id !== id); save(); neuMitEntwurf(); } break;
       case 'gp': { state.plan = state.plan || {}; if (b.checked) state.plan[b.dataset.v] = true; else delete state.plan[b.dataset.v]; save(); break; }
       case 'plandruck': window.print(); break;
       case 'planteilen': { const { kopfz, teile, notiz } = planText(); const txt = [kopfz, ...teile.map((g) => `\n${g.t}:\n${g.xs.map((x) => '• ' + x).join('\n')}`), ...notiz.map((x) => `\n${x.t}:\n${x.v}`)].join('\n');
         if (navigator.share) { try { await navigator.share({ title: 'Geburtsplan', text: txt }); } catch (e) { /* abgebrochen */ } } else { try { await navigator.clipboard.writeText(txt); toast('Kopiert'); } catch (e) { toast('Teilen geht hier nicht'); } } break; }
       case 'bstart': { const jetzt = Date.now(), a = state.babyAktiv; if (a) babyEintrag({ typ: a.typ, s: a.s, e: jetzt, seite: a.seite || '' }); state.babyAktiv = { typ: b.dataset.t, s: jetzt, seite: b.dataset.v || '' }; save(); render(); break; }
       case 'bseite': if (state.babyAktiv) { state.babyAktiv.seite = b.dataset.v; save(); render(); } break;
-      case 'bstop': { const a = state.babyAktiv; if (a) { babyEintrag({ typ: a.typ, s: a.s, e: Math.max(Date.now(), a.s + 60000), seite: a.seite || '' }); state.babyAktiv = null; save(); render(); toast(BT[a.typ] + ' gespeichert'); } break; }
+      case 'bstop': { const a = state.babyAktiv; if (a) { babyEintrag({ typ: a.typ, s: a.s, e: Math.max(Date.now(), a.s + 60000), seite: a.seite || '' }); state.babyAktiv = null; save(); render(); toast(Date.now() - a.s > TAG_MAX ? 'Timer lief über 24 Stunden, auf 24 gekürzt. Vergessen? Dann Eintrag löschen.' : BT[a.typ] + ' gespeichert'); } break; }
       case 'babbruch': if (confirm('Laufenden Eintrag verwerfen?')) { state.babyAktiv = null; save(); render(); } break;
       case 'bflasche': { const ml = Math.round(Number($('#b-ml').value)); if (!(ml >= 5 && ml <= 500)) { toast('Bitte Menge in ml eingeben (5 bis 500).'); break; } babyEintrag({ typ: 'flasche', s: Date.now(), ml }); save(); render(); toast(ml + ' ml gespeichert'); break; }
       case 'bwindel': babyEintrag({ typ: 'windel', s: Date.now(), w: b.dataset.v }); save(); render(); toast('Windel gespeichert'); break;
-      case 'bdel': if (confirm('Eintrag löschen?')) { state.babylog = state.babylog.filter((x) => x.id !== id); save(); render(); } break;
+      case 'bdel': if (confirm('Eintrag löschen?')) { state.babylog = state.babylog.filter((x) => x.id !== id); save(); neuMitEntwurf(); } break;
       case 'essenset': state.settings[b.dataset.k] = b.dataset.v; save(); render(); break;
-      case 'einnahme': { const t = L.todayStr(); if (!state.einnahme || state.einnahme.d !== t) state.einnahme = { d: t, ok: {} }; state.einnahme.ok[b.dataset.v] = b.checked; save(); render(); break; }
+      case 'einnahme': { const t = L.todayStr(); if (!state.einnahme || state.einnahme.d !== t) state.einnahme = { d: t, ok: {} }; state.einnahme.ok[b.dataset.v] = b.checked; save(); neuMitEntwurf(); break; }
       case 'botneu': chat = []; render(); break;
       case 'botask': { const f = $('#botf').value.trim(); if (f) botFrage(f); break; }
       case 'botid': { const e = W.find((x) => x.id === b.dataset.v); if (e) botFrage(e.f, e); break; }
-      case 'botwoche': tab = 'woche'; tool = null; wocheSel = Math.max(4, Math.min(42, +b.dataset.v)); render(); break;
+      case 'botwoche': wocheSel = Math.max(4, Math.min(42, +b.dataset.v)); zuReiter('woche'); break;
       case 'botnotiz': state.fragen.push({ id: uid(), t: b.dataset.v, done: false }); save(); toast('Notiert unter „Fragen an die Ärztin“'); break;
-      case 'back': if (history.state && history.state.tool) history.back(); else { tool = null; if (zurueck) { tab = zurueck; zurueck = null; } render(); } break;
+      case 'back': if (weg.length) history.back(); else { tool = null; render(); } break;
       case 'wo': { const cur = Math.max(4, Math.min(42, st().weeks)); if (b.dataset.set) wocheSel = +b.dataset.set; else if (b.dataset.v === '0') wocheSel = null; else wocheSel = Math.max(4, Math.min(42, (wocheSel || cur) + +b.dataset.v)); render(); break; }
-      case 'ekpdone': state.ekp[id] = Object.assign({}, state.ekp[id], { done: b.checked }); save(); render(); break;
+      case 'ekpdone': state.ekp[id] = Object.assign({}, state.ekp[id], { done: b.checked }); save(); neuMitEntwurf(); break;
       case 'ekpdatum': ekpSheet(id); break;
-      case 'fristdone': state.fristen[id] = b.checked; save(); render(); break;
+      case 'fristdone': state.fristen[id] = b.checked; save(); neuMitEntwurf(); break;
       case 'termin': terminSheet(id); break;
       case 'ics': ics(); break;
       case 'senden': download(`babybauch-abgleich-${papa() ? 'papa' : 'mama'}-${L.todayStr()}.txt`, JSON.stringify(L.paket(state, L.todayStr())), 'text/plain'); break;
@@ -1046,32 +1076,33 @@
       case 'wehenreset': if (confirm('Wehen-Protokoll leeren?')) { state.wehen = []; save(); render(); } break;
       case 'gstart': state.settings.startKg = Number($('#g-s').value) || null; state.settings.cm = Number($('#g-c').value) || null; save(); render(); break;
       case 'gadd': { const kg = Number(String($('#g-k').value).replace(',', '.')), d = $('#g-d').value; if (!kg || !d) { toast('Bitte Gewicht eingeben.'); break; } state.gewicht = state.gewicht.filter((p) => p.d !== d).concat({ d, kg }); save(); render(); break; }
-      case 'gdel': state.gewicht = state.gewicht.filter((p) => p.d !== b.dataset.d); save(); render(); break;
+      case 'gdel': state.gewicht = state.gewicht.filter((p) => p.d !== b.dataset.d); save(); neuMitEntwurf(); break;
       case 'tbsave': {
         const mood = $('#tb-m .on'), sym = [...document.querySelectorAll('#tb-s .on')].map((c) => c.dataset.v), notiz = $('#tb-n').value.trim();
         const t = L.todayStr(); if (!mood && !sym.length && !notiz) delete state.tagebuch[t]; else state.tagebuch[t] = { mood: mood ? mood.dataset.v : null, sym, notiz };
         save(); toast('Gespeichert'); render(); break;
       }
       case 'nmadd': { const n = $('#nm').value.trim(); if (!n) break; state.namen.push({ id: uid(), n, g: $('#nm-g .on') ? $('#nm-g .on').dataset.v : '?', a: 0, b: 0 }); save(); render(); break; }
-      case 'vote': { const n = state.namen.find((x) => x.id === id); n[b.dataset.k] = ((n[b.dataset.k] || 0) + 1) % 4; save(); render(); break; }
-      case 'nmdel': state.namen = state.namen.filter((x) => x.id !== id); save(); render(); break;
+      case 'vote': { const n = state.namen.find((x) => x.id === id); n[b.dataset.k] = ((n[b.dataset.k] || 0) + 1) % 4; save(); neuMitEntwurf(); break; }
+      case 'nmdel': state.namen = state.namen.filter((x) => x.id !== id); save(); neuMitEntwurf(); break;
       case 'aadd': { const tx = $('#aneu').value.trim(); if (!tx) { $('#aneu').focus(); break; } state.aufgaben = (state.aufgaben || []).concat({ id: uid(), t: tx, wer: $('#a-wer .on') ? $('#a-wer .on').dataset.v : 'beide', bis: $('#abis').value || '', done: false }); save(); render(); toast('Aufgabe eingetragen'); break; }
-      case 'adone': { const x = (state.aufgaben || []).find((y) => y.id === id); if (x) x.done = b.checked; save(); render(); break; }
-      case 'adel': state.aufgaben = (state.aufgaben || []).filter((x) => x.id !== id); save(); render(); break;
+      case 'adone': { const x = (state.aufgaben || []).find((y) => y.id === id); if (x) x.done = b.checked; save(); neuMitEntwurf(); break; }
+      case 'adel': state.aufgaben = (state.aufgaben || []).filter((x) => x.id !== id); save(); neuMitEntwurf(); break;
       case 'moadd': { const tx = $('#moneu').value.trim(); if (!tx) { $('#moneu').focus(); break; } state.momente = (state.momente || []).concat({ id: uid(), t: tx, d: $('#mod').value || L.todayStr() }); save(); render(); toast('Moment festgehalten'); break; }
-      case 'model': if (confirm('Diesen Moment löschen?')) { state.momente = (state.momente || []).filter((x) => x.id !== id); save(); render(); } break;
+      case 'model': if (confirm('Diesen Moment löschen?')) { state.momente = (state.momente || []).filter((x) => x.id !== id); save(); neuMitEntwurf(); } break;
       case 'fqadd': { const t = $('#fq').value.trim(); if (!t) break; state.fragen.push({ id: uid(), t, done: false }); save(); render(); break; }
-      case 'fqdone': state.fragen.find((x) => x.id === id).done = b.checked; save(); render(); break;
-      case 'fqdel': state.fragen = state.fragen.filter((x) => x.id !== id); save(); render(); break;
-      case 'haken': { const l = b.dataset.l; state.haken[l] = state.haken[l] || {}; if (b.checked) state.haken[l][b.dataset.v] = true; else delete state.haken[l][b.dataset.v]; save(); render(); break; }
-      case 'itemadd': { const l = b.dataset.l, t = $('#itemneu').value.trim(); if (!t) break; state.eigeneItems[l] = (state.eigeneItems[l] || []).concat(t); save(); render(); break; }
-      case 'itemdel': { const l = b.dataset.l; state.eigeneItems[l] = (state.eigeneItems[l] || []).filter((x) => x !== b.dataset.v); save(); render(); break; }
+      case 'fqdone': state.fragen.find((x) => x.id === id).done = b.checked; save(); neuMitEntwurf(); break;
+      case 'fqdel': state.fragen = state.fragen.filter((x) => x.id !== id); save(); neuMitEntwurf(); break;
+      case 'haken': { const l = b.dataset.l; state.haken[l] = state.haken[l] || {}; if (b.checked) state.haken[l][b.dataset.v] = true; else delete state.haken[l][b.dataset.v]; save(); neuMitEntwurf(); break; }
+      case 'itemadd': { const l = b.dataset.l, t = $('#itemneu').value.trim(); if (!t) break; const da = (D.listen[l] ? Object.values(D.listen[l].gruppen).flat() : ZWEISAM).concat(state.eigeneItems[l] || []);
+        if (da.some((x) => x.toLowerCase() === t.toLowerCase())) { toast('Steht schon auf der Liste.'); break; } state.eigeneItems[l] = (state.eigeneItems[l] || []).concat(t); save(); render(); break; }
+      case 'itemdel': { const l = b.dataset.l; state.eigeneItems[l] = (state.eigeneItems[l] || []).filter((x) => x !== b.dataset.v); save(); neuMitEntwurf(); break; }
       case 'fotodel': if (confirm('Foto löschen?')) { await fotoDel(id); ladeFotos(); } break;
       case 'ssave': { const et = $('#s-et').value; if (!et || !L.status(et).valid) { toast('Ungültiger Termin.'); break; } Object.assign(state.settings, { et, baby: $('#s-n').value.trim(), zwillinge: $('#s-z').checked }); save(); toast('Gespeichert'); render(); break; }
       case 'gsave': state.settings.geboren = $('#s-g').value || null; state.settings.lang = $('#s-l').checked; save(); toast(state.settings.geboren ? 'Herzlichen Glückwunsch!' : 'Gespeichert'); tab = 'heute'; render(); break;
       case 'pinOn': pinSheet(async (pin) => { cryptoSalt = crypto.getRandomValues(new Uint8Array(16)); cryptoKey = await deriveKey(pin, cryptoSalt); await save(); toast('PIN aktiv'); render(); }); break;
       case 'pinOff': if (confirm('PIN entfernen? Die Daten liegen dann unverschlüsselt im Browser.')) { cryptoKey = null; cryptoSalt = null; await save(); render(); } break;
-      case 'lockNow': cryptoKey = null; state = fresh(); showLock(); break;
+      case 'lockNow': notizRaus(); await saveChain; cryptoKey = null; state = fresh(); showLock(); break;
       case 'backup': {
         let fotos = []; try { fotos = await fotosAlle(); } catch (e) { /* ohne Fotos */ }
         download(`babybauch-backup-${L.todayStr()}.json`, JSON.stringify({ app: 'babybauch', state, fotos }), 'application/json'); break;
@@ -1085,7 +1116,7 @@
         toast(s.art === 'ok' ? (n ? `${n} Änderung${n === 1 ? '' : 'en'} übernommen` : 'Alles aktuell') : 'Nicht geklappt: ' + (s.text || 'keine Verbindung')); render(); break; }
       case 'sy-ersetzen': if (confirm('Die Daten am Server passen nicht zu eurem Code (beschädigt oder überschrieben). Mit dem Stand von diesem Handy ersetzen?')) { b.disabled = true; await SY.ersetzen(); toast(SY.status().art === 'ok' ? 'Server-Stand ersetzt' : 'Nicht geklappt: ' + (SY.status().text || 'keine Verbindung')); render(); } break;
       case 'sy-aus': if (confirm('Live-Abgleich auf diesem Handy beenden? Die Daten bleiben hier, sie werden nur nicht mehr abgeglichen.')) { SY.trennen(); render(); } break;
-      case 'wipe': if (confirm('Wirklich ALLES löschen (inkl. Fotos)? Das geht nicht rückgängig.')) { if (SY) SY.trennen(); localStorage.removeItem(ENC); localStorage.removeItem(PLAIN); try { indexedDB.deleteDatabase('babybauch'); } catch (e) { /* egal */ } location.reload(); } break;
+      case 'wipe': if (confirm('Wirklich ALLES löschen (inkl. Fotos)? Das geht nicht rückgängig.')) await allesLoeschen(); break;
     }
   });
   $('#view').addEventListener('keydown', (e) => {
@@ -1093,12 +1124,19 @@
     const map = { botf: 'botask', nm: 'nmadd', fq: 'fqadd', itemneu: 'itemadd', 'g-k': 'gadd' };
     const act = map[e.target.id]; if (act) { const b = $(`[data-act="${act}"]`); if (b) b.click(); }
   });
+  // Notizfelder speichern schon beim Tippen, sonst geht der Text verloren, wenn man die App ohne „Fertig“ verlässt
+  let notizUhr = null;
+  function notiz(el) { state.planNotiz = state.planNotiz || {}; const v = el.value.trim().slice(0, 1000); if (v) state.planNotiz[el.dataset.gn] = v; else delete state.planNotiz[el.dataset.gn]; }
+  function notizFertig() { clearTimeout(notizUhr); notizUhr = null; if ($('#lock').hidden) save(); }
+  $('#view').addEventListener('input', (e) => { if (!e.target.dataset.gn) return; notiz(e.target); clearTimeout(notizUhr); notizUhr = setTimeout(notizFertig, 700); });
+  const notizRaus = () => { if (notizUhr) notizFertig(); };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') notizRaus(); });   // vor dem Zuhörer in sync.js, der dann gleich hochlädt
+  window.addEventListener('pagehide', notizRaus);
   $('#view').addEventListener('change', async (e) => {
     if (e.target.id === 'praepsel') { state.settings.praep = e.target.value; save(); render(); return; }
     const pe = e.target.dataset && e.target.dataset.pe;
     if (pe) { const x = state.settings.praepEigen = state.settings.praepEigen || { w: {} }; x.w = x.w || {}; if (pe === 'name') x.name = e.target.value.trim().slice(0, 60); else { const v = parseFloat(String(e.target.value).replace(',', '.')); if (isFinite(v) && v >= 0) x.w[pe] = v; else delete x.w[pe]; } save(); render(); return; }
-    const gn = e.target.dataset && e.target.dataset.gn;
-    if (gn) { state.planNotiz = state.planNotiz || {}; const v = e.target.value.trim().slice(0, 1000); if (v) state.planNotiz[gn] = v; else delete state.planNotiz[gn]; save(); return; }
+    if (e.target.dataset && e.target.dataset.gn) { notiz(e.target); notizFertig(); return; }
     if (e.target.id === 'fotoin' && e.target.files[0]) {
       try {
         const src = await bildVerkleinern(e.target.files[0]), t = L.todayStr();
@@ -1135,7 +1173,7 @@
   /* ---------- Start ---------- */
   // Live-Abgleich: fremde Änderungen einarbeiten; Neuzeichnen wartet, solange jemand tippt oder ein Fenster offen ist
   const tippt = () => { const a = document.activeElement; return !$('#sheet').hidden || !!(a && a.closest && a.closest('#view') && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !/^(checkbox|radio|button|file)$/.test(a.type)); };
-  function sanft() { if (tippt()) { spaeter = true; return; } spaeter = false; const y = window.scrollY; render(); window.scrollTo(0, y); }
+  function sanft() { if (tippt()) { spaeter = true; return; } spaeter = false; const y = window.scrollY; neuMitEntwurf(); window.scrollTo(0, y); }
   setInterval(() => { if (spaeter && !tippt() && $('#lock').hidden) sanft(); }, 1500);
   if (window.BabySync) SY = BabySync.create({
     bereit: () => $('#lock').hidden,
@@ -1150,7 +1188,7 @@
     melde: () => { const el = $('#sy-st'); if (el) el.innerHTML = syStatus(); },
   });
   let lastDay = L.todayStr();
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && L.todayStr() !== lastDay && $('#lock').hidden) { lastDay = L.todayStr(); render(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && L.todayStr() !== lastDay && $('#lock').hidden) { lastDay = L.todayStr(); neuMitEntwurf(); } });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
   if (localStorage.getItem(ENC)) showLock();
   else { try { state = normalize(JSON.parse(localStorage.getItem(PLAIN))); } catch (e) { state = fresh(); } merken(); render(); }
