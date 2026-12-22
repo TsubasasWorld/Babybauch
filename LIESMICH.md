@@ -53,3 +53,9 @@ Kein Medizinprodukt. Größen sind Durchschnittswerte. Eltern-Kind-Pass-Fenster 
 - Startseite: oben SSW und Resttage, darunter vier Kacheln auf einen Blick (als Nächstes, offene Aufgaben, Nährstoffe bzw. Fristen, Mutterschutz). Papa sieht statt Nährstoffen „Vor dem Baby noch“.
 - Reiter „Wir“: gemeinsame Aufgaben mit „wer“ (Mama, Papa, Beide) und optionalem Datum, Liste „Vor dem Baby noch gemeinsam“, Momente mit Datum und SSW, Abkürzungen zu Terminen, Namen, Fragen, Geburtsplan, Tasche, Erstausstattung, Nummern.
 - Alles im Reiter „Wir“ läuft über den Abgleich (Schlüssel a, ad, mo, Liste zweisam).
+
+## Design (22.12.2026)
+
+- `bilder.js`: eigene Zeichnungen (SVG) zum Größenvergleich, eine je `vgl` in `daten.js`. Neuer Vergleich braucht dort ein Bild, sonst erscheint der alte Punkt; `test/bilder.test.js` prüft das.
+- Schriftfarben haben mindestens 4,5:1 Kontrast (`--muted`, `--akt`, `--pert`, `--warn`). Akzentfarbe als Schrift immer `--akt`, als Fläche `--accent`.
+- Werkzeuge stehen in Gruppen (`GRUPPEN` in `app.js`), die Reihenfolge folgt der Phase. Neues Werkzeug in `TOOLS` und `GRUPPEN` eintragen.

@@ -1,0 +1,11 @@
+const assert = require('assert'), fs = require('fs'), path = require('path');
+const B = require('../bilder.js'), D = require('../daten.js');
+const namen = Object.values(D.wochen).map((w) => w.vgl);
+namen.forEach((n) => assert.ok(B.svg(n, 40), 'Bild fehlt: ' + n));
+B.namen.forEach((n) => { assert.ok(namen.includes(n), 'Bild ohne Woche: ' + n); assert.ok(!/undefined|NaN/.test(B.svg(n, 40)), n); });
+const app = fs.readFileSync(path.join(__dirname, '../app.js'), 'utf8');
+const tools = [...app.slice(app.indexOf('const TOOLS'), app.indexOf('const GRUPPEN')).matchAll(/^    \['(\w+)'/gm)].map((m) => m[1]);
+const grp = app.slice(app.indexOf('const GRUPPEN'), app.indexOf('function vTools'));
+const drin = [...grp.matchAll(/, \[([^\]]+)\]\]/g)].flatMap((m) => m[1].match(/\w+/g));
+assert.deepStrictEqual(drin.slice().sort(), tools.slice().sort(), 'jedes Werkzeug genau einmal in einer Gruppe');
+console.log(`ok Bilder: ${namen.length} Wochen, ${tools.length} Werkzeuge in Gruppen`);
