@@ -664,18 +664,39 @@
       <h3>Sofort Hilfe holen, wenn sie …</h3><div class="card warnbox"><ul class="small">${W2.warnSie.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${anrufKnoepfe(true)}${quellen(W2.warnSieQ)}</div>
       <h3>Und du?</h3><div class="card"><p class="small">${esc(W2.papaText)}</p><ul class="small">${W2.papaZeichen.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="anruf">${W2.hilfe.map(([t, nr]) => `<a class="btn sec" href="tel:${nr.replace(/\s/g, '')}">${ic('phone')} ${esc(t)} ${esc(nr)}</a>`).join('')}</div>${quellen(W2.papaQ)}</div>`;
   }
+  const routeHref = (adr) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(adr);
+  const kontaktZusatz = (k) => (k.adr ? `<div class="small muted">${esc(k.adr)}</div>` : '') + (k.zeiten ? `<div class="small muted" style="white-space:pre-line">${esc(k.zeiten)}</div>` : '');
+  function kontaktSheet(id, art) {
+    const x = (state.kontakte || []).find((k) => k.id === id) || { art: art || (kreisssaal() ? 'hebamme' : 'kreisssaal'), name: '', tel: '' };
+    sheet(id ? 'Nummer bearbeiten' : 'Nummer hinzufügen', `<div class="field"><span class="fl">Wer?</span><select id="k-a">${Object.entries(KARTEN).map(([v, t]) => `<option value="${v}"${x.art === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
+      <div class="field"><span class="fl">Name</span><input type="text" id="k-n" maxlength="60" value="${esc(x.name)}" placeholder="z. B. Dr. Muster, Hebamme Anna"></div>
+      <div class="field"><span class="fl">Telefonnummer</span><input type="tel" id="k-t" maxlength="30" value="${esc(x.tel)}" placeholder="z. B. +43 1 234 5678"></div>
+      <div class="field"><span class="fl">Adresse (optional, für die Route)</span><input type="text" id="k-r" maxlength="300" value="${esc(x.adr || '')}" placeholder="Straße, PLZ Ort"></div>
+      <div class="field"><span class="fl">Öffnungszeiten (optional)</span><textarea id="k-z" rows="3" maxlength="300" placeholder="z. B. Mo, Mi 8–12 Uhr">${esc(x.zeiten || '')}</textarea></div>
+      <button class="btn full" id="k-ok">Speichern</button>${id ? '<button class="btn danger full" id="k-del" style="margin-top:10px">Löschen</button>' : ''}`);
+    $('#k-ok').onclick = () => {
+      const n = $('#k-n').value.trim(), t = $('#k-t').value.trim(); if (!n || !/^[+0-9 ()/.-]{3,30}$/.test(t)) { toast('Bitte Name und gültige Nummer eingeben.'); return; }
+      const neu = { id: id || uid(), art: $('#k-a').value, name: n.slice(0, 60), tel: t }, adr = $('#k-r').value.trim(), z = $('#k-z').value.trim(); if (adr) neu.adr = adr; if (z) neu.zeiten = z;
+      const da = (state.kontakte || []).some((k) => k.id === neu.id);
+      state.kontakte = da ? state.kontakte.map((k) => (k.id === neu.id ? neu : k)) : (state.kontakte || []).concat(neu); save(); closeSheet(); neuMitEntwurf(); toast('Gespeichert');
+    };
+    if (id) $('#k-del').onclick = () => { if (confirm('Nummer löschen?')) { state.kontakte = state.kontakte.filter((k) => k.id !== id); save(); closeSheet(); neuMitEntwurf(); } };
+  }
+  // Karte auf der Seite „Arzttermin“
+  function gynKarte() {
+    const ks = (state.kontakte || []).filter((k) => k.art === 'gyn');
+    if (!ks.length) return `<button class="btn sec full" data-act="kneu" data-v="gyn" style="margin-bottom:12px">${ic('phone')} Gynäkologin eintragen</button>`;
+    return ks.map((k) => `<div class="card"><div data-act="kedit" data-id="${k.id}" style="overflow-wrap:anywhere"><div class="kpi-l">Gynäkologin</div><b>${esc(k.name)}</b>${kontaktZusatz(k)}<div class="small muted">Antippen zum Bearbeiten</div></div>
+      <div class="anruf"><a class="btn" href="${telHref(k.tel)}">${ic('phone')} Anrufen</a>${k.adr ? `<a class="btn sec" href="${routeHref(k.adr)}" target="_blank" rel="noopener">${ic('car')} Route</a>` : ''}</div></div>`).join('');
+  }
   function vNummern() {
     const ks = state.kontakte || [];
-    const zeile = (name, sub, tel, id) => `<div class="row"><div><b>${esc(name)}</b><div class="small muted">${esc(sub)} · ${esc(tel)}</div></div><div class="row-btns">${id ? `<button class="x-sm" data-act="kdel" data-id="${id}" aria-label="löschen">${ic('close', 'i sm')}</button>` : ''}<a class="btn sm" href="${telHref(tel)}" aria-label="${esc(name)} anrufen">${ic('phone')}</a></div></div>`;
+    const zeile = (name, sub, tel, k) => `<div class="row"><div${k ? ` data-act="kedit" data-id="${k.id}" style="flex:1;min-width:0;overflow-wrap:anywhere"` : ''}><b>${esc(name)}</b><div class="small muted">${esc(sub)} · ${esc(tel)}</div>${k ? kontaktZusatz(k) + '<div class="small muted">Antippen zum Bearbeiten</div>' : ''}</div><div class="row-btns">${k && k.adr ? `<a class="btn sm sec" href="${routeHref(k.adr)}" target="_blank" rel="noopener" aria-label="Route zu ${esc(name)}">${ic('car')}</a>` : ''}<a class="btn sm" href="${telHref(tel)}" aria-label="${esc(name)} anrufen">${ic('phone')}</a></div></div>`;
     return kopf('Wichtige Nummern') + `
       ${kreisssaal() ? '' : '<div class="card tip small"><b>Trag die Nummer vom Kreißsaal eurer Klinik ein.</b> Dann ruft ihr im Ernstfall mit einem Tipp an, auch aus dem Fragebot. Die Nummer steht auf der Website der Klinik oder im Anmeldegespräch.</div>'}
       <div class="card">${zeile('Rettung', 'Notruf', '144')}${zeile('Gesundheitsberatung', 'rund um die Uhr, Österreich', '1450')}</div>
-      ${ks.length ? `<div class="card">${Object.keys(KARTEN).flatMap((a) => ks.filter((k) => k.art === a).map((k) => zeile(k.name, KARTEN[a], k.tel, k.id))).join('')}</div>` : ''}
-      <div class="card"><h2>Nummer hinzufügen</h2>
-        <div class="field"><span class="fl">Wer?</span><select id="k-a">${Object.entries(KARTEN).map(([v, t]) => `<option value="${v}"${!kreisssaal() && v === 'kreisssaal' ? ' selected' : ''}>${t}</option>`).join('')}</select></div>
-        <div class="field"><span class="fl">Name</span><input type="text" id="k-n" maxlength="60" placeholder="z. B. Kreißsaal LKH, Hebamme Anna"></div>
-        <div class="field"><span class="fl">Telefonnummer</span><input type="tel" id="k-t" maxlength="30" placeholder="z. B. +43 1 234 5678"></div>
-        <button class="btn full" data-act="kadd">Speichern</button></div>
+      ${ks.length ? `<div class="card">${Object.keys(KARTEN).flatMap((a) => ks.filter((k) => k.art === a).map((k) => zeile(k.name, KARTEN[a], k.tel, k))).join('')}</div>` : ''}
+      <button class="btn full" data-act="kneu">+ Nummer hinzufügen</button>
       <p class="small muted center">Die Nummern kommen beim Abgleich auch aufs andere Handy.</p>`;
   }
 
@@ -865,6 +886,7 @@
       <textarea data-fa="${f.id}" rows="2" maxlength="1000" placeholder="Antwort notieren" aria-label="Antwort">${esc(f.a || '')}</textarea></div>`;
     return kopf('Arzttermin') + `
       <div class="card row" data-act="tool" data-v="termine"><div>${ic('cal')} <b>${kommt ? esc(kommt.t) : 'Noch kein Termin mit Datum'}</b><div class="small muted">${kommt ? fmt(kommt.d) + (kommt.z ? ', ' + kommt.z : '') + ' · ' + rel(L.diff(t, kommt.d)) : 'Unter Termine & Fristen eintragen'}</div></div><span class="muted">›</span></div>
+      ${gynKarte()}
       <h3>Fragen${offen.length ? ` <span class="badge">${offen.length} offen</span>` : ''}</h3>
       <div class="card">${offen.map(frage).join('') || '<p class="muted small">Keine offenen Fragen.</p>'}
         <div class="grid2" style="grid-template-columns:1fr auto;margin-top:12px"><input type="text" id="fq" maxlength="500" placeholder="Neue Frage"><button class="btn" data-act="fqadd">Notieren</button></div>
@@ -1067,8 +1089,8 @@
       case 'goto': if (b.dataset.v === 'termine') oeffne('termine'); else zuReiter(b.dataset.v); break;
       case 'fsok': case 'fsneu': { const t = L.todayStr(); if (!state.fuerSie || state.fuerSie.d !== t) state.fuerSie = { d: t, n: 0, ok: false }; if (act === 'fsok') state.fuerSie.ok = true; else state.fuerSie.n++; save(); neuMitEntwurf(); break; }
       case 'tool': if (b.dataset.v === 'frag') chat = []; oeffne(b.dataset.v); break; // Frag nach startet immer leer
-      case 'kadd': { const n = $('#k-n').value.trim(), t = $('#k-t').value.trim(), a = $('#k-a').value; if (!n || !/^[+0-9 ()/.-]{3,30}$/.test(t)) { toast('Bitte Name und gültige Nummer eingeben.'); break; } state.kontakte = (state.kontakte || []).concat({ id: uid(), art: a, name: n.slice(0, 60), tel: t }); save(); render(); toast('Gespeichert'); break; }
-      case 'kdel': if (confirm('Nummer löschen?')) { state.kontakte = state.kontakte.filter((k) => k.id !== id); save(); neuMitEntwurf(); } break;
+      case 'kneu': kontaktSheet(null, b.dataset.v); break;
+      case 'kedit': kontaktSheet(id); break;
       case 'gp': { state.plan = state.plan || {}; if (b.checked) state.plan[b.dataset.v] = true; else delete state.plan[b.dataset.v]; save(); break; }
       case 'plandruck': window.print(); break;
       case 'planteilen': { const { kopfz, teile, notiz } = planText(); const txt = [kopfz, ...teile.map((g) => `\n${g.t}:\n${g.xs.map((x) => '• ' + x).join('\n')}`), ...notiz.map((x) => `\n${x.t}:\n${x.v}`)].join('\n');

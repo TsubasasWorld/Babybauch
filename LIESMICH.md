@@ -35,7 +35,7 @@ Kein Medizinprodukt. Größen sind Durchschnittswerte. Eltern-Kind-Pass-Fenster 
 - Beträge und Fristen jährlich prüfen (KBG, Familienbeihilfe, Familienzeitbonus), Quelle oesterreich.gv.at.
 
 ## Wichtige Nummern, Geburtsplan, Baby-Tracker (12.12.2026)
-- Nummern (Kreißsaal, Hebamme, Gynäkologin, Kinderärztin) mit Anruf-Knopf; der Kreißsaal-Knopf erscheint auch im roten Notfall-Hinweis des Fragebots.
+- Nummern (Kreißsaal, Hebamme, Gynäkologin, Kinderärztin) mit Anruf-Knopf, optional Adresse (Route) und Öffnungszeiten; die Gynäkologin steht auch auf der Seite „Arzttermin“; der Kreißsaal-Knopf erscheint auch im roten Notfall-Hinweis des Fragebots.
 - Geburtsplan: Wünsche aus `plan.js` ankreuzen, Notizen, Ansicht zum Drucken (PDF) oder Teilen.
 - Baby-Tracker: Stillen mit Timer und Seite, Fläschchen (ml), Windeln, Schlaf; nach der Geburt auf der Startseite.
 - Alle drei werden beim Abgleich geteilt (Schlüssel k|, gp|, gn|, b|), der laufende Timer nicht.

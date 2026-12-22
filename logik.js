@@ -103,7 +103,7 @@
     Object.entries(state.haken).forEach(([l, h]) => Object.entries(h).forEach(([item, v]) => set(`h|${l}|${item}`, !!v)));
     Object.entries(state.eigeneItems).forEach(([l, xs]) => xs.forEach((item) => set(`i|${l}|${item}`, true)));
     state.fragen.forEach((x) => { set('q|' + x.id, x.t); set('qd|' + x.id, !!x.done); set('qa|' + x.id, x.a || ''); });
-    (state.kontakte || []).forEach((x) => set('k|' + x.id, { art: x.art, name: x.name, tel: x.tel }));
+    (state.kontakte || []).forEach((x) => set('k|' + x.id, Object.assign({ art: x.art, name: x.name, tel: x.tel }, x.adr ? { adr: x.adr } : {}, x.zeiten ? { zeiten: x.zeiten } : {})));
     Object.entries(state.plan || {}).forEach(([id, v]) => set('gp|' + id, !!v));
     Object.entries(state.planNotiz || {}).forEach(([id, v]) => set('gn|' + id, v));
     (state.babylog || []).forEach((x) => set('b|' + x.id, { typ: x.typ, s: x.s, e: x.e || 0, seite: x.seite || '', ml: x.ml || 0, w: x.w || '' }));
@@ -134,7 +134,7 @@
     if (p === 'n') return !!v && text(v.n) && ['w', 'm', '?'].includes(v.g);
     if (p === 'na' || p === 'nb') return v === 1 || v === 2 || v === 3;
     if (p === 'q') return text(v);
-    if (p === 'k') return !!v && KART.includes(v.art) && text(v.name) && v.name.length <= 60 && typeof v.tel === 'string' && TEL.test(v.tel);
+    if (p === 'k') return !!v && KART.includes(v.art) && text(v.name) && v.name.length <= 60 && typeof v.tel === 'string' && TEL.test(v.tel) && [v.adr, v.zeiten].every((x) => x === undefined || (text(x) && x.length <= 300));
     if (p === 'qa') return text(v);
     if (p === 'gn') return text(v) && v.length <= 1000;
     if (p === 'b') return !!v && BTYP.includes(v.typ) && zeitpunkt(v.s) && (v.e === 0 || (zeitpunkt(v.e) && v.e >= v.s && v.e - v.s < 864e5)) && ['', 'l', 'r', 'b'].includes(v.seite) && Number.isInteger(v.ml) && v.ml >= 0 && v.ml <= 500 && ['', 'nass', 'voll', 'beides'].includes(v.w);
