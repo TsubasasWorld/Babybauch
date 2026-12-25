@@ -65,3 +65,4 @@ Kein Medizinprodukt. Größen sind Durchschnittswerte. Eltern-Kind-Pass-Fenster 
 - Kaum Karten: Text direkt auf dem Hintergrund, Trennung durch Abstand und Linien. Keine farbigen Striche links.
 - Schrift Figtree, lokal in `schrift/` (Lizenz SIL OFL 1.1, `schrift/OFL.txt`), im Offline-Cache. Fünf Größen: 48, 28, 20, 16, 14, Leiste unten 12.
 - `bilder.js`: eigene Zeichnungen (SVG) zum Größenvergleich, eine je `vgl` in `daten.js`; `test/bilder.test.js` prüft das.
+- App-Symbol: Vorlage `icon.svg` (Marille mit Herz), daraus `icon-512.png`, `icon-192.png`, `icon-180.png`. Motiv im inneren Kreis lassen, Android schneidet rund zu.
