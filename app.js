@@ -170,6 +170,7 @@
   }
   const babyName = () => esc(state.settings.baby || 'Baby');
   const st = () => L.status(state.settings.et);
+  const sswAm = (d) => { const x = L.status(state.settings.et, d); return x.weeks < 0 ? 'vor der Schwangerschaft' : 'SSW ' + x.label; };
   function gewichtStr(g) { return g < 1 ? 'unter 1 g' : g < 1000 ? `${zahl(g, 0)} g` : `${zahl(g / 1000, 2)} kg`; }
   function laengeStr(cm) { return cm < 1 ? `${zahl(cm * 10, 0)} mm` : `${zahl(cm)} cm`; }
 
@@ -190,6 +191,15 @@
     state.termine.filter((x) => x.datum >= t && !x.done).forEach((x) => out.push({ d: x.datum, txt: x.t, sub: fmt(x.datum) + (x.zeit ? ', ' + x.zeit : '') }));
     D.fristen.filter((f) => !state.fristen[f.id] && !(papa() && f.papa)).forEach((f) => { const d = fristDatum(f); if (d >= L.addDays(t, -14) && d <= L.addDays(t, 60)) out.push({ d, txt: f.t, sub: (d < t ? 'fällig seit ' : '') + fmt(d), frist: true }); });
     return out.sort((a, b) => (a.d < b.d ? -1 : 1)).slice(0, n);
+  }
+
+  // Felder für VoiceOver benennen: Überschrift des Feldes, Text der Zeile oder Platzhalter
+  function beschriften() {
+    document.querySelectorAll('#view input, #view textarea, #view select, #sheet input, #sheet textarea, #sheet select').forEach((e) => {
+      if (e.type === 'file' || e.hidden || e.getAttribute('aria-label') || (e.labels && e.labels.length)) return;
+      const f = e.closest('.field'), z = e.closest('.row, .supp-k'), t = (f && f.querySelector('.fl')) || (z && z.querySelector('b, span'));
+      const name = (t && t.textContent.trim()) || e.placeholder || (e.id === 'praepsel' ? 'Dein Präparat' : ''); if (name) e.setAttribute('aria-label', name);
+    });
   }
 
   /* ---------- Ansichten ---------- */
@@ -294,7 +304,7 @@
     const w = Math.floor(alt / 7), d = alt % 7;
     return `<div class="card hero"><div class="mark">${ic('heart', 'i xl')}</div><div class="status">${babyName()} ist da!</div>
       <div class="sub">geboren am ${fmt(g, 'jahr')} · ${alt === 0 ? 'heute' : `${w ? w + ' Wo. ' : ''}${d} Tag${d === 1 ? '' : 'e'} alt`}</div></div>
-      ${babyKnoepfe()}<button class="btn ghost full" data-act="tool" data-v="baby">Protokoll und Tagesübersicht ›</button>
+      ${babyKnoepfe()}<button class="btn ghost full" style="margin-bottom:12px" data-act="tool" data-v="baby">Protokoll und Tagesübersicht ›</button>
       ${alt <= 56 ? `<div class="card row" data-act="tool" data-v="wochenbett"><div>${ic('home')} <b>Wochenbett: Woche ${w + 1} von etwa 8</b><div class="small muted">${papa() ? 'Warnzeichen bei ihr, und wie es dir geht' : 'Was normal ist, Warnzeichen, Hebammenbesuche'}</div></div><span class="muted">›</span></div>` : ''}
       ${papa() ? fuerSieKarte() + hilftKarte() : ''}
       ${papa() ? vPapaFristen() : ''}
@@ -398,7 +408,7 @@
         `<div class="card"><h2>Ganz am Anfang</h2><p>${esc(D.fruehe.baby)}</p><p class="small">${esc(D.fruehe.tipp)}</p></div>`}
       <div class="quick">
         <button class="btn sec" data-act="tool" data-v="tagebuch">${tb ? ic('check') + ' Tagebuch heute' : ic('pen') + ' Wie geht\'s dir heute?'}</button>
-        <button class="btn sec" data-act="tool" data-v="${s.weeks >= 36 ? 'wehen' : 'tritte'}">${s.weeks >= 36 ? ic('timer') + ' Wehen-Timer' : ic('feet') + ' Tritte zählen'}</button></div>
+        <button class="btn sec" data-act="tool" data-v="${s.weeks >= 36 ? 'wehen' : s.weeks >= 20 ? 'tritte' : 'fragen'}">${s.weeks >= 36 ? ic('timer') + ' Wehen-Timer' : s.weeks >= 20 ? ic('feet') + ' Tritte zählen' : ic('ask') + ' Arzt-Fragen'}</button></div>
       ${vNaechste(4, 1)}
       <div class="card row" data-act="tool" data-v="frag"><div>${ic('chat')} <b>Frag nach</b><div class="small muted">z. B. „Darf ich Sushi essen?“ oder „Wann Papamonat anmelden?“</div></div><span class="muted">›</span></div>
       <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`;
@@ -439,7 +449,7 @@
       <h3>Vor dem Baby noch gemeinsam</h3><div class="card"><div class="kpi-l">${zn} von ${zs.length} gemacht</div><div class="bar"><i style="width:${zs.length ? (zn / zs.length) * 100 : 0}%"></i></div>
         ${zOffen.slice(0, 4).map((x) => zitem(x, eig.includes(x))).join('')}
         <details data-k="zweisam"><summary class="small muted">Alle zeigen und eigene Idee eintragen</summary>${zOffen.slice(4).concat(zs.filter((x) => h[x])).map((x) => zitem(x, eig.includes(x))).join('')}
-        <div class="grid2" style="grid-template-columns:1fr auto;margin-top:8px"><input type="text" id="itemneu" maxlength="200" placeholder="Eigene Idee"><button class="btn" data-act="itemadd" data-l="zweisam">+</button></div></details></div>
+        <div class="grid2" style="grid-template-columns:1fr auto;margin-top:8px"><input type="text" id="itemneu" maxlength="200" placeholder="Eigene Idee"><button class="btn" data-act="itemadd" aria-label="Hinzufügen" data-l="zweisam">+</button></div></details></div>
       ${titel('Unsere Momente', 'moneu', 'Neuer Moment')}<div class="card">
         ${mom.length ? mom.slice(0, 3).map(moment).join('') : '<p class="small muted" style="margin:0">Haltet besondere Momente mit Datum fest, ihr seht sie beide.</p>'}
         ${mom.length > 3 ? `<details data-k="momente"><summary class="small muted">${mom.length - 3} ältere</summary>${mom.slice(3).map(moment).join('')}</details>` : ''}</div>
@@ -593,7 +603,7 @@
       <button class="btn full" data-act="gadd" style="margin-top:12px">Eintragen</button></div>
       ${zu != null ? `<div class="grid2"><div class="card"><div class="kpi-l">Zunahme bisher</div><div class="kpi">${zu >= 0 ? '+' : ''}${zahl(zu)} kg</div></div><div class="card"><div class="kpi-l">Empfohlen jetzt</div><div class="kpi">${band ? `${zahl(band.lo)}–${zahl(band.hi)} kg` : '–'}</div></div></div>` : ''}
       ${r ? `<p class="small muted">BMI vorher ${zahl(L.bmi(s.startKg, s.cm))} (${r.kat}): empfohlene Gesamtzunahme ${zahl(r.min)}–${zahl(r.max)} kg (Institute of Medicine). Richtwert, kein Grund zur Sorge bei Abweichung: mit der Ärztin besprechen.</p>` : ''}
-      ${pts.length ? `<div class="card">${gewichtChart(pts, r)}</div><h3>Einträge</h3><div class="card">${pts.slice().reverse().map((p) => `<div class="row"><span>${fmt(p.d)} <span class="small muted">SSW ${L.status(s.et, p.d).label}</span></span><span><b>${zahl(p.kg)} kg</b> <button class="x-sm" data-act="gdel" data-d="${p.d}" aria-label="löschen">${ic('close', 'i sm')}</button></span></div>`).join('')}</div>` : ''}`;
+      ${pts.length ? `<div class="card">${gewichtChart(pts, r)}</div><h3>Einträge</h3><div class="card">${pts.slice().reverse().map((p) => `<div class="row"><span>${fmt(p.d)} <span class="small muted">${sswAm(p.d)}</span></span><span style="white-space:nowrap"><b>${zahl(p.kg)} kg</b> <button class="x-sm" data-act="gdel" data-d="${p.d}" aria-label="löschen">${ic('close', 'i sm')}</button></span></div>`).join('')}</div>` : ''}`;
   }
   function gewichtChart(pts, r) {
     const s = state.settings, W = 320, H = 180, P = 30;
@@ -622,15 +632,15 @@
       <div class="field"><span class="fl">Beschwerden</span><div class="chips" id="tb-s">${D.symptome.map((m) => `<button class="chip${(e.sym || []).includes(m) ? ' on' : ''}" data-v="${m}">${m}</button>`).join('')}</div></div>
       <div class="field"><span class="fl">Notiz (Gedanken, erste Tritte, Heißhunger …)</span><textarea id="tb-n">${esc(e.notiz || '')}</textarea></div>
       <button class="btn full" data-act="tbsave">Speichern</button></div>
-      ${alt.length ? `<h3>Frühere Einträge</h3>${alt.map((d) => { const x = state.tagebuch[d]; return `<div class="card"><div class="small muted">${fmt(d)} · SSW ${L.status(state.settings.et, d).label}</div><div>${x.mood ? `<span class="badge ok">${STIMMUNG[x.mood] || x.mood}</span>` : ''} ${(x.sym || []).map((s) => `<span class="badge">${esc(s)}</span>`).join(' ')}</div>${x.notiz ? `<p style="margin:6px 0 0">${esc(x.notiz)}</p>` : ''}</div>`; }).join('')}` : ''}`;
+      ${alt.length ? `<h3>Frühere Einträge</h3>${alt.map((d) => { const x = state.tagebuch[d]; return `<div class="card"><div class="small muted">${fmt(d)} · ${sswAm(d)}</div><div>${x.mood ? `<span class="badge ok">${STIMMUNG[x.mood] || x.mood}</span>` : ''} ${(x.sym || []).map((s) => `<span class="badge">${esc(s)}</span>`).join(' ')}</div>${x.notiz ? `<p style="margin:6px 0 0">${esc(x.notiz)}</p>` : ''}</div>`; }).join('')}` : ''}`;
   }
 
   function vNamen() {
     const herz = (v) => '♥'.repeat(v || 0) + '♡'.repeat(3 - (v || 0));
     const list = state.namen.slice().sort((a, b) => (b.a || 0) + (b.b || 0) - (a.a || 0) - (a.b || 0));
     const fremd = (k) => (geteilt() && k !== (papa() ? 'b' : 'a') ? ' disabled' : '');
-    return kopf('Namensliste') + `<div class="card"><div class="grid2" style="grid-template-columns:1fr auto;align-items:end"><div class="field" style="margin:0"><span class="fl">Name</span><input type="text" id="nm" maxlength="40"></div>
-      <div class="chips" id="nm-g"><button class="chip on" data-v="?">offen</button><button class="chip" data-v="w">Mädchen</button><button class="chip" data-v="m">Bub</button></div></div>
+    return kopf('Namensliste') + `<div class="card"><div class="field" style="margin:0 0 10px"><span class="fl">Name</span><input type="text" id="nm" maxlength="40" enterkeyhint="done"></div>
+      <div class="chips" id="nm-g"><button class="chip on" data-v="?">offen</button><button class="chip" data-v="w">Mädchen</button><button class="chip" data-v="m">Bub</button></div>
       <button class="btn full" data-act="nmadd" style="margin-top:12px">Hinzufügen</button></div>
       <p class="small muted">${geteilt() ? 'Tippe auf deine Herzen (0–3). Die anderen kommen mit dem Abgleich.' : 'Jeder vergibt 0–3 Herzen (antippen).'} Oben stehen eure gemeinsamen Favoriten.</p>
       ${list.map((n) => `<div class="card name"><div><b>${esc(n.n)}</b> <span class="muted">${n.g === 'w' ? 'Mädchen' : n.g === 'm' ? 'Bub' : ''}</span></div>
@@ -645,7 +655,7 @@
     const k = kreisssaal();
     return `<div class="anruf">${k ? `<a class="btn" href="${telHref(k.tel)}">${ic('phone')} Kreißsaal anrufen</a>` : `<button class="btn sec" data-act="tool" data-v="nummern">${ic('phone')} Kreißsaal-Nummer eintragen</button>`}${mitNotruf ? `<a class="btn sec" href="tel:144">${ic('phone')} 144</a>` : ''}</div>`;
   }
-  const hakenZeile = (l, id, t, sub) => { const h = (state.haken[l] || {})[id]; return `<div class="row check"><input type="checkbox" data-act="haken" data-l="${l}" data-v="${esc(id)}" ${h ? 'checked' : ''} aria-label="erledigt"><span class="${h ? 'done' : ''}"><b>${esc(t)}</b>${sub ? `<div class="small muted">${esc(sub)}</div>` : ''}</span></div>`; };
+  const hakenZeile = (l, id, t, sub) => { const h = (state.haken[l] || {})[id]; return `<div class="row check"><input type="checkbox" data-act="haken" data-l="${l}" data-v="${esc(id)}" ${h ? 'checked' : ''} aria-label="${esc(t)} erledigt"><span class="${h ? 'done' : ''}"><b>${esc(t)}</b>${sub ? `<div class="small muted">${esc(sub)}</div>` : ''}</span></div>`; };
   const notizFeld = ([id, t, ph]) => `<div class="field"><span class="fl">${esc(t)}</span><textarea data-gn="${id}" rows="2" maxlength="1000" placeholder="${esc(ph)}">${esc((state.planNotiz || {})[id] || '')}</textarea></div>`;
   function vEinsatz() {
     const n = state.planNotiz || {}, adr = (n.eadr || '').trim(), E2 = PA.einsatz;
@@ -934,7 +944,7 @@
     const item = (x, own) => `<div class="row check"><input type="checkbox" data-act="haken" data-l="${id}" data-v="${esc(x)}" ${h[x] ? 'checked' : ''}><span class="${h[x] ? 'done' : ''}">${esc(x)}</span>${own ? `<button class="x-sm" data-act="itemdel" data-l="${id}" data-v="${esc(x)}">${ic('close', 'i sm')}</button>` : ''}</div>`;
     return kopf(L2.t) + `<div class="card"><div class="kpi-l">Erledigt</div><div class="kpi">${n} / ${alle.length}</div><div class="bar"><i style="width:${(n / alle.length) * 100}%"></i></div></div>
       ${Object.entries(L2.gruppen).map(([g, xs]) => `<h3>${g}</h3><div class="card">${xs.map((x) => item(x)).join('')}</div>`).join('')}
-      <h3>Eigene</h3><div class="card">${eig.map((x) => item(x, true)).join('')}<div class="grid2" style="grid-template-columns:1fr auto;margin-top:8px"><input type="text" id="itemneu" maxlength="200" placeholder="Eigener Punkt"><button class="btn" data-act="itemadd" data-l="${id}">+</button></div></div>`;
+      <h3>Eigene</h3><div class="card">${eig.map((x) => item(x, true)).join('')}<div class="grid2" style="grid-template-columns:1fr auto;margin-top:8px"><input type="text" id="itemneu" maxlength="200" placeholder="Eigener Punkt"><button class="btn" data-act="itemadd" aria-label="Hinzufügen" data-l="${id}">+</button></div></div>`;
   }
 
   function vMehr() {
@@ -947,7 +957,7 @@
         <div class="quick" style="margin:0"><button class="btn sec" data-act="senden">${ic('export')} Senden</button><label class="btn sec">${DATEIFELD}${ic('import')} Laden</label></div>
         <p class="small muted" style="margin:12px 0 0">Gemeinsam: Geburtstermin und Spitzname, Termine, Eltern-Kind-Pass, Fristen, Namen, Checklisten, Fragen, Nummern, Geburtsplan, Baby-Protokoll, „Was dir gerade hilft“. <b>Privat bleiben</b> Tagebuch, Gewicht, Fotos, Tritte und Wehen. Die Datei ist nicht verschlüsselt.${state.abgleich ? `<br>Zuletzt geladen: ${fmt(state.abgleich, 'jahr')}` : ''}</p></div>
       <h3>Warnzeichen: sofort Ärztin oder Kreißsaal anrufen</h3><div class="card">${D.warnzeichen.map(([, t, sub]) => `<div class="row warn"><span class="wdot"></span><div><b>${t}</b>${sub ? `<div class="small muted">${sub}</div>` : ''}</div></div>`).join('')}
-        <div class="quick" style="margin:12px 0 0"><a class="btn p" href="tel:144">${ic('phone')} Notruf 144</a><a class="btn sec" href="tel:1450">${ic('phone')} Gesundheitsnummer 1450</a></div></div>
+        <div class="quick" style="margin:12px 0 0"><a class="btn p" href="tel:144">${ic('phone')} Notruf 144</a><a class="btn sec" href="tel:1450">${ic('phone')} Gesundheit 1450</a></div></div>
       <h3>Schwangerschaft</h3><div class="card">
         <div class="field" style="margin-top:0"><span class="fl">Geburtstermin (laut Eltern-Kind-Pass)</span><input type="date" id="s-et" value="${s.et}"></div>
         <div class="field"><span class="fl">Spitzname fürs Baby</span><input type="text" id="s-n" value="${esc(s.baby)}" maxlength="24"></div>
@@ -1283,6 +1293,7 @@
     },
     melde: () => { const el = $('#sy-st'); if (el) el.innerHTML = syStatus(); },
   });
+  const benennen = new MutationObserver(beschriften); ['#view', '#sheet'].forEach((x) => benennen.observe($(x), { childList: true, subtree: true })); beschriften();
   let lastDay = L.todayStr();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && L.todayStr() !== lastDay && $('#lock').hidden) { lastDay = L.todayStr(); neuMitEntwurf(); } });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
