@@ -11,7 +11,8 @@ Private Web-App (PWA) für die Schwangerschaft. Läuft im Handy-Browser, lässt 
 - **Papa-Modus:** Rolle beim Einrichten oder unter Mehr. „Heute“ und „Woche“ aus Papa-Sicht, eigene Fristen (Papamonat, Familienzeitbonus, Karenz, Vaterschaft, Kinderbetreuungsgeld).
 - **Abgleich ohne Server:** unter Mehr „Senden“ (Datei übers Teilen-Menü) und am anderen Handy „Laden“. Zusammengeführt wird je Angabe nach Zeitstempel (`state.zeit`, Logik in `logik.js`). Tagebuch, Gewicht, Fotos, Tritte, Wehen und PIN gehen nicht mit. Kein QR-Code: Scannen ohne fremde Bibliothek geht am iPhone nicht.
 - **Kalender:** Datei (.ics) mit allen Terminen und Fristen.
-- **Mehr:** Warnzeichen mit Notruf 144 und 1450, Geburt eintragen (Schutzfrist 8 bzw. 12 Wochen), PIN mit AES-256-Verschlüsselung, Backup (inkl. Fotos), alles löschen.
+- **Warnzeichen:** eigene Seite mit Notruf 144, 1450 und Kreißsaal.
+- **Mehr:** Geburt eintragen (Schutzfrist 8 bzw. 12 Wochen), PIN mit AES-256-Verschlüsselung, Backup (inkl. Fotos), alles löschen.
 
 Marktvergleich: `MARKTANALYSE.md`.
 
@@ -48,14 +49,19 @@ Kein Medizinprodukt. Größen sind Durchschnittswerte. Eltern-Kind-Pass-Fenster 
 - Wenn die Daten am Server nicht zum Code passen (beschädigt/überschrieben), bietet Mehr → Live-Abgleich „Server-Stand durch meinen ersetzen“ an.
 - Test: `node test/sync.test.js` (zwei Handys gegen nachgebautes Firebase).
 
-## Reiter „Wir“ und neue Startseite (15.12.2026)
+## Aufbau und Design (26.12.2026)
 
-- Startseite: oben SSW und Resttage, darunter vier Kacheln auf einen Blick (als Nächstes, offene Aufgaben, Nährstoffe bzw. Fristen, Mutterschutz). Papa sieht statt Nährstoffen „Vor dem Baby noch“.
-- Reiter „Wir“: gemeinsame Aufgaben mit „wer“ (Mama, Papa, Beide) und optionalem Datum, Liste „Vor dem Baby noch gemeinsam“, Momente mit Datum und SSW, Abkürzungen zu Terminen, Namen, Fragen, Geburtsplan, Tasche, Erstausstattung, Nummern.
-- Alles im Reiter „Wir“ läuft über den Abgleich (Schlüssel a, ad, mo, Liste zweisam).
+**Aufbau**
+- Heute: Zeichnung der Woche, „SSW 24+0“, Resttage, Linie mit drei Dritteln, Zeile „Warnzeichen und Notruf“, nächster Termin, eine Sache für heute (überfällige Aufgabe, dann Nährstoffe, dann nächste Aufgabe), zwei Knöpfe. Papa sieht statt „eine Sache“ die Karte „Heute für sie“ und was sie unter „Was dir gerade hilft“ geschrieben hat.
+- Warnzeichen: eigene Seite (`vWarn`) mit Anrufknöpfen oben, erreichbar von Heute, Mehr, Tritte, Wehen-Timer und Arzttermin. Nach der Geburt zeigt sie die Wochenbett-Warnzeichen.
+- Termine: „Jetzt dran“ zuerst, dann Kommendes, Früheres eingeklappt mit „Alle abhaken“ (fragt nach), Erledigtes ganz unten.
+- Wir: gemeinsame Aufgaben (wer, bis wann), „Vor dem Baby noch gemeinsam“, Momente. Läuft über den Abgleich (Schlüssel a, ad, mo, Liste zweisam).
+- Werkzeuge: Liste mit Stand. Oben die drei, die in dieser Phase zählen (`wichtig()`), jedes Werkzeug nur einmal. Neues Werkzeug in `TOOLS` und `GRUPPEN` eintragen.
+- Mehr: Unterseiten Abgleich, Schwangerschaft und Geburt, Daten und Kalender (`m-…`).
+- Zählweise überall „SSW 24+0“.
 
-## Design (22.12.2026)
-
-- `bilder.js`: eigene Zeichnungen (SVG) zum Größenvergleich, eine je `vgl` in `daten.js`. Neuer Vergleich braucht dort ein Bild, sonst erscheint der alte Punkt; `test/bilder.test.js` prüft das.
-- Schriftfarben haben mindestens 4,5:1 Kontrast (`--muted`, `--akt`, `--pert`, `--warn`). Akzentfarbe als Schrift immer `--akt`, als Fläche `--accent`.
-- Werkzeuge stehen in Gruppen (`GRUPPEN` in `app.js`), die Reihenfolge folgt der Phase. Neues Werkzeug in `TOOLS` und `GRUPPEN` eintragen.
+**Aussehen: Himmel, Nacht, Marille**
+- Farben als Variablen oben in `style.css`. Marille (`--mar`) im Hellen nur als Fläche, Schrift darauf immer `--auf-mar`. Rot (`--period`) nur für Warnzeichen und Notruf. Schrift mindestens 4,5:1.
+- Kaum Karten: Text direkt auf dem Hintergrund, Trennung durch Abstand und Linien. Keine farbigen Striche links.
+- Schrift Figtree, lokal in `schrift/` (Lizenz SIL OFL 1.1, `schrift/OFL.txt`), im Offline-Cache. Fünf Größen: 48, 28, 20, 16, 14, Leiste unten 12.
+- `bilder.js`: eigene Zeichnungen (SVG) zum Größenvergleich, eine je `vgl` in `daten.js`; `test/bilder.test.js` prüft das.

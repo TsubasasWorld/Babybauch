@@ -63,7 +63,7 @@
 
   /* ---------- Wege: Werkzeug öffnen und zurück ---------- */
   let weg = [], schweigen = 0;   // weg: woher jedes offene Werkzeug kam (je ein Eintrag im Browser-Verlauf); schweigen: selbst ausgelöste Sprünge
-  function oeffne(t) { weg.push({ tab, tool }); tab = 'tools'; tool = t; history.pushState({ tool: t }, ''); render(); }
+  function oeffne(t) { weg.push({ tab, tool }); tab = t === 'warn' ? tab : t.startsWith('m-') ? 'mehr' : 'tools'; tool = t; history.pushState({ tool: t }, ''); render(); }
   function zuReiter(t) { if (weg.length) { schweigen++; history.go(-weg.length); weg = []; } tab = t; tool = null; render(); }
 
   /* ---------- Speichern / Verschlüsseln (wie Zyklus-App) ---------- */
@@ -189,7 +189,7 @@
     const t = L.todayStr(), out = [];
     ekpListe().filter((e) => !e.done && e.to >= t).forEach((e) => out.push({ d: e.datum || e.from, txt: e.t, sub: e.datum ? fmt(e.datum) : `SSW ${e.von}–${e.bis} · ${fmt(e.from, 'kurz')} – ${fmt(e.to, 'kurz')}`, ekp: true }));
     state.termine.filter((x) => x.datum >= t && !x.done).forEach((x) => out.push({ d: x.datum, txt: x.t, sub: fmt(x.datum) + (x.zeit ? ', ' + x.zeit : '') }));
-    D.fristen.filter((f) => !state.fristen[f.id] && !(papa() && f.papa)).forEach((f) => { const d = fristDatum(f); if (d >= L.addDays(t, -14) && d <= L.addDays(t, 60)) out.push({ d, txt: f.t, sub: (d < t ? 'fällig seit ' : '') + fmt(d), frist: true }); });
+    D.fristen.filter((f) => !state.fristen[f.id]).forEach((f) => { const d = fristDatum(f); if (d >= L.addDays(t, -14) && d <= L.addDays(t, 60)) out.push({ d, txt: f.t, sub: (d < t ? 'fällig seit ' : '') + fmt(d), frist: true }); });
     return out.sort((a, b) => (a.d < b.d ? -1 : 1)).slice(0, n);
   }
 
@@ -209,10 +209,11 @@
     const v = $('#view');
     if (!state.settings.et) { $('#tabs').hidden = true; v.innerHTML = vOnboarding(); return bindOnboarding(); }
     $('#tabs').hidden = false;
-    if (tab === 'heute') v.innerHTML = vHeute();
+    if (tool) v.innerHTML = vTool(tool);
+    else if (tab === 'heute') v.innerHTML = vHeute();
     else if (tab === 'woche') v.innerHTML = vWoche();
     else if (tab === 'wir') v.innerHTML = vWir();
-    else if (tab === 'tools') v.innerHTML = tool ? vTool(tool) : vTools();
+    else if (tab === 'tools') v.innerHTML = vTools();
     else v.innerHTML = vMehr();
     if (tab === 'tools' && tool === 'wehen' && state.wehen.some((w) => !w.e)) tick = setInterval(() => { const el = $('#wlive'); if (el) { const a = state.wehen.find((w) => !w.e); el.textContent = a ? L.fmtDauer((Date.now() - a.s) / 1000) : ''; } }, 500);
     if (tab === 'tools' && tool === 'tritte' && state.trittAktiv) tick = setInterval(() => { const el = $('#tlive'); if (el) el.textContent = L.fmtDauer((Date.now() - state.trittAktiv.s) / 1000); }, 1000);
@@ -242,7 +243,7 @@
   const DATEIFELD = '<input type="file" accept=".txt,.json,text/plain,application/json" class="abgleich-in" hidden>';
 
   function vOnboarding() {
-    return `<div class="hero intro"><div class="mark">${groesse(30, 56)}</div><h1 style="margin-bottom:4px">Babybauch</h1>
+    return `<div class="intro center"><div class="mark">${bild(D.woche(24), 120)}</div><h1 style="margin-bottom:4px">Babybauch</h1>
       <p class="muted">Eure Schwangerschaft Woche für Woche. Ohne Konto, ohne Werbung, alles bleibt auf diesem Handy.</p></div>
       <div class="card"><h2>Wer bist du?</h2>${rolleChips('ob-ro')}</div>
       <div class="card"><h2>Wann kommt das Baby?</h2>
@@ -292,24 +293,25 @@
     showF();
   }
 
-  function ring(pct) {
-    const r = 92, c = 2 * Math.PI * r;
-    return `<svg viewBox="0 0 210 210"><circle cx="105" cy="105" r="${r}" fill="none" stroke="var(--line)" stroke-width="12"/>
-      <circle cx="105" cy="105" r="${r}" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct)}"/></svg>`;
+  /* Fortschritt als Linie mit drei Dritteln (1–12, 13–26, ab 27 Wochen) */
+  function linie(tag) {
+    const teile = [[0, 91], [91, 189], [189, 280]];
+    return `<div class="linie" role="img" aria-label="${Math.round(Math.min(1, Math.max(0, tag / 280)) * 100)} Prozent geschafft">${teile.map(([a, b]) => `<span style="flex:${b - a}"><i style="width:${Math.max(0, Math.min(1, (tag - a) / (b - a))) * 100}%"></i></span>`).join('')}</div>`;
   }
+  const warnZeile = () => `<button class="warnzeile" data-act="tool" data-v="warn">${ic('alert')}<span>Warnzeichen und Notruf</span><span aria-hidden="true">›</span></button>`;
 
   function vGeboren() {
     const g = state.settings.geboren, alt = L.diff(g, L.todayStr());
     const ms = L.mutterschutz(state.settings.et, g, state.settings.lang);
     const w = Math.floor(alt / 7), d = alt % 7;
-    return `<div class="card hero"><div class="mark">${ic('heart', 'i xl')}</div><div class="status">${babyName()} ist da!</div>
+    return `<div class="held"><h1>${babyName()} ist da!</h1>
       <div class="sub">geboren am ${fmt(g, 'jahr')} · ${alt === 0 ? 'heute' : `${w ? w + ' Wo. ' : ''}${d} Tag${d === 1 ? '' : 'e'} alt`}</div></div>
+      ${warnZeile()}
       ${babyKnoepfe()}<button class="btn ghost full" style="margin-bottom:12px" data-act="tool" data-v="baby">Protokoll und Tagesübersicht ›</button>
       ${alt <= 56 ? `<div class="card row" data-act="tool" data-v="wochenbett"><div>${ic('home')} <b>Wochenbett: Woche ${w + 1} von etwa 8</b><div class="small muted">${papa() ? 'Warnzeichen bei ihr, und wie es dir geht' : 'Was normal ist, Warnzeichen, Hebammenbesuche'}</div></div><span class="muted">›</span></div>` : ''}
       ${papa() ? fuerSieKarte() + hilftKarte() : ''}
-      ${papa() ? vPapaFristen() : ''}
       <div class="card"><h2>${papa() ? 'Ihre Schutzfrist' : 'Schutzfrist'}</h2><p>Mutterschutz bis <b>${fmt(ms.ende, 'jahr')}</b> ${ms.ende >= L.todayStr() ? `(${rel(L.diff(L.todayStr(), ms.ende))})` : ''}</p>
-      <p class="small muted">${state.settings.lang ? '12 Wochen (Früh-, Mehrlings- oder Kaiserschnittgeburt).' : '8 Wochen. Bei Früh-, Mehrlings- oder Kaiserschnittgeburt 12 Wochen: unter Mehr umstellen.'}</p></div>
+      <p class="small muted">${state.settings.lang ? '12 Wochen (Früh-, Mehrlings- oder Kaiserschnittgeburt).' : '8 Wochen. Bei Früh-, Mehrlings- oder Kaiserschnittgeburt 12 Wochen: umstellen unter Mehr, Schwangerschaft und Geburt.'}</p></div>
       ${vNaechste()}`;
   }
 
@@ -319,17 +321,7 @@
     return `<h3>Als Nächstes</h3><div class="card">${n.map((x) => `<div class="row" data-act="goto" data-v="termine"><div><b>${esc(x.txt)}</b><div class="small muted">${x.sub}</div></div><span class="muted">›</span></div>`).join('')}</div>`;
   }
 
-  function vPapaFristen() {
-    const t = L.todayStr();
-    const offen = D.fristen.filter((f) => f.papa && !state.fristen[f.id]).map((f) => ({ f, d: fristDatum(f) })).sort((a, b) => (a.d < b.d ? -1 : 1)).slice(0, 3);
-    if (!offen.length) return '';
-    return `<h3>Deine Fristen als Papa</h3><div class="card">${offen.map(({ f, d }) => {
-      const tage = L.diff(t, d);
-      return `<div class="row frist" data-act="goto" data-v="termine"><div class="datum${tage <= 30 ? ' bald' : ''}"><b>${+d.slice(8, 10)}</b><span>${MONATE[+d.slice(5, 7) - 1].slice(0, 3)}</span></div>
-        <div class="inhalt"><b>${esc(f.t)}</b><div class="small muted">${tage < 0 ? '<span class="badge w">fällig</span>' : rel(tage)}${f.nach != null && !state.settings.geboren ? ' · nach der Geburt' : f.richtwert ? ' · Empfehlung' : ''}</div></div><span class="muted">›</span></div>`;
-    }).join('')}</div>`;
-  }
-  const papaKarte = (titel, text, mehr) => `<div class="card papa-haupt"${mehr ? ' data-act="goto" data-v="woche"' : ''}><div class="kopf"><span class="rund">${ic('heart')}</span><h2>${titel}</h2></div><p>${esc(text)}</p>${mehr ? '<div class="mehr">Zur ganzen Woche ›</div>' : ''}</div>`;
+  const papaKarte = (titel, text) => `<div class="card"><h2>${titel}</h2><p>${esc(text)}</p></div>`;
   const fristWann = (f, d) => `${f.nach != null && !state.settings.geboren ? 'nach der Geburt, ' : ''}${f.richtwert ? 'am besten bis' : f.nach != null && !state.settings.geboren ? 'ca.' : 'bis'} ${fmt(d, 'kurz')}`;
 
   function fuerSieKarte() {
@@ -341,77 +333,65 @@
   }
   function hilftKarte(ohneKnopf) {
     const t = ((state.planNotiz || {}).mhilft || '').trim();
-    if (papa()) return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Was ihr gerade hilft</div>${t ? `<p>${esc(t)}</p>` : '<p class="small muted">Noch nichts eingetragen. Sie kann es in ihrer App auf der Startseite schreiben (Karte „Was dir gerade hilft“), du siehst es nach dem Abgleich.</p>'}</div>`;
-    return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Sag's dem Papa: Was dir gerade hilft</div><textarea data-gn="mhilft" rows="2" maxlength="1000" placeholder="z. B. Fußmassage am Abend, Salzstangerl gegen Übelkeit, Ruhe nach der Arbeit">${esc(t)}</textarea>${SY && SY.code() ? '<p class="small muted">Dein Partner sieht das in ein paar Sekunden.</p>' : geteilt() ? '<p class="small muted">Dein Partner sieht das nach dem nächsten Abgleich.</p>' : ohneKnopf ? '' : '<p class="small muted">Damit er es sieht: unter Mehr den Live-Abgleich einschalten.</p><button class="btn sm sec" data-act="goto" data-v="mehr">Zum Live-Abgleich</button>'}</div>`;
+    if (papa()) return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Was ihr gerade hilft</div>${t ? `<p>${esc(t)}</p>` : '<p class="small muted">Noch nichts eingetragen. Sie kann es in ihrer App im Reiter Wir schreiben, du siehst es nach dem Abgleich.</p>'}</div>`;
+    return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Sag's dem Papa: Was dir gerade hilft</div><textarea data-gn="mhilft" rows="2" maxlength="1000" placeholder="z. B. Fußmassage am Abend">${esc(t)}</textarea>${SY && SY.code() ? '<p class="small muted">Dein Partner sieht das in ein paar Sekunden.</p>' : geteilt() ? '<p class="small muted">Dein Partner sieht das nach dem nächsten Abgleich.</p>' : ohneKnopf ? '' : '<p class="small muted">Damit er es sieht: den Live-Abgleich einschalten.</p><button class="btn sm sec" data-act="tool" data-v="m-abgleich">Zum Live-Abgleich</button>'}</div>`;
   }
-  /* ---------- Startseite: das Wichtigste auf einen Blick ---------- */
-  const blickK = (act, v, icn, label, gross, klein, warn, breit) => `<button class="blick-k${warn ? ' warn' : ''}${breit ? ' breit' : ''}" data-act="${act}" data-v="${v}"><span class="kpi-l">${ic(icn)} ${label}</span><b>${gross}</b>${klein ? `<span class="small muted">${klein}</span>` : ''}</button>`;
-  function blickTermin() {
-    const n = naechste(1)[0];
-    return n ? blickK('goto', 'termine', 'cal', 'Als Nächstes', esc(n.txt), n.sub, n.frist && n.d < L.todayStr(), true) : blickK('goto', 'termine', 'cal', 'Als Nächstes', 'Nichts geplant', 'Termin eintragen', false, true);
-  }
+  /* ---------- Startseite: Zeichnung, Warnzeichen, nächster Termin, eine Sache für heute ---------- */
   const papaOffen = () => PA.aufgaben.filter((y) => !(state.haken.paufg || {})[y.id] && (y.ab == null || y.ab <= st().weeks)).length;
-  function blickAufgaben() {
-    const m = meineAufgaben(), ueber = m.filter((x) => x.bis && x.bis < L.todayStr()).length;
-    const pa = papa() ? papaOffen() : 0;
-    const n = m.length + pa;
-    return blickK(...(pa && !m.length ? ['tool', 'paufg'] : ['goto', 'wir']), 'list', 'Aufgaben', n ? `${n} offen` : 'erledigt', ueber ? `${ueber} überfällig` : m.length ? esc(m[0].t) : pa ? 'Papa-Aufgaben' : 'im Reiter Wir', ueber > 0);
+  const eins = (act, v, label, gross, klein) => `<button class="eins" data-act="${act}" data-v="${v}"><span><span class="kpi-l">${label}</span><b>${gross}</b>${klein ? `<span class="small muted">${klein}</span>` : ''}</span><span class="muted" aria-hidden="true">›</span></button>`;
+  function einsTermin() {
+    const n = naechste(1)[0];
+    return n ? eins('goto', 'termine', 'Nächster Termin', esc(n.txt), n.sub) : eins('goto', 'termine', 'Nächster Termin', 'Nichts geplant', 'Termin eintragen');
   }
-  function blickMutterschutz() {
-    const ms = L.mutterschutz(state.settings.et), t = L.todayStr();
-    return t < ms.start ? blickK('goto', 'termine', 'home', 'Mutterschutz', fmt(ms.start, 'kurz'), rel(L.diff(t, ms.start))) : blickK('goto', 'termine', 'home', 'Mutterschutz', 'läuft', 'seit ' + fmt(ms.start, 'kurz'));
+  // Eine Sache für heute: zuerst Überfälliges, dann Nährstoffe, dann die nächste Aufgabe
+  function einsHeute() {
+    const t = L.todayStr(), m = meineAufgaben(), dran = m.find((x) => x.bis && x.bis <= t), rest = m.length > 1 ? `${m.length} Aufgaben offen` : '';
+    if (dran) return eins('goto', 'wir', 'Heute dran', esc(dran.t), [dran.bis < t ? `überfällig seit ${fmt(dran.bis, 'kurz')}` : 'bis heute', rest].filter(Boolean).join(' · '));
+    const ms = meineSupps().taeglich, ok = einnahmeHeute(), offen = ms.filter((x) => !ok[x.id]);
+    if (offen.length) return eins('tool', 'essen', 'Heute dran', offen.length === 1 ? esc(offen[0].t) + ' nehmen' : 'Nährstoffe nehmen', `${ms.length - offen.length} von ${ms.length} genommen`);
+    if (m.length) return eins('goto', 'wir', 'Aufgaben', esc(m[0].t), [m[0].bis ? 'bis ' + fmt(m[0].bis, 'kurz') : '', rest].filter(Boolean).join(' · '));
+    return eins('goto', 'wir', 'Aufgaben', 'Keine offen', ms.length ? 'Nährstoffe für heute genommen' : '');
   }
-  function blickNaehrstoffe() {
-    const ms = meineSupps().taeglich, ok = einnahmeHeute(), n = ms.filter((x) => ok[x.id]).length;
-    if (!ms.length) { const fr = state.fragen.filter((f) => !f.done).length; return blickK('tool', 'fragen', 'ask', 'Fragen', fr ? fr + ' offen' : 'keine', 'für den Arzttermin'); }
-    return blickK('tool', 'essen', n === ms.length ? 'check' : 'leaf', 'Nährstoffe', `${n} von ${ms.length}`, esc(ms.filter((x) => !ok[x.id]).map((x) => x.t).join(', ')) || 'alles genommen');
-  }
-  function blickZweisam() {
-    const h = state.haken.zweisam || {}, alle = ZWEISAM.concat(state.eigeneItems.zweisam || []), n = alle.filter((x) => !h[x]).length;
-    return blickK('goto', 'wir', 'heart', 'Zu zweit', n ? `${n} Ideen` : 'erledigt', 'vor dem Baby noch');
-  }
-
-  function vHeutePapa() {
-    const s = st(), w = s.weeks >= 4 ? D.woche(s.weeks) : null;
-    const leftTxt = s.left > 0 ? `noch ${s.left} Tage` : s.left === 0 ? 'Geburtstermin ist heute!' : `${-s.left} Tage über dem Termin`;
-    const x = w || D.fruehe;
-    const tri = ['erstes', 'zweites', 'drittes'][s.tri - 1];
-    return `<div class="card papa-kopf"><div class="ring klein">${ring(s.pct)}<div class="c"><div class="big">${s.label}</div><div class="lbl">SSW</div></div></div>
-        <div><div class="status">${leftTxt}</div><div class="sub">${tri} Drittel · ${s.ssw}. Woche</div><div class="sub">Termin ${fmt(state.settings.et, 'jahr')}</div></div></div>
-      ${s.weeks >= 36 ? `<button class="btn full los" data-act="tool" data-v="einsatz">${ic('car')} Es geht los</button>` : ''}
-      <div class="blick">${blickTermin()}${blickAufgaben()}${blickMutterschutz()}${blickZweisam()}</div>
-      ${hilftKarte()}
-      ${fuerSieKarte()}
-      <div class="card duo" data-act="goto" data-v="woche">
-        <div class="teil"><div class="bild">${ic('heart', 'i lg')}</div><div><div class="kpi-l">Bei ihr gerade</div><div>${esc(x.mama)}</div></div></div>
-        ${w ? `<div class="teil"><div class="bild obst">${bild(w, 40)}</div><div><div class="kpi-l">${babyName()} ist so groß wie</div><div class="kpi">${esc(w.vgl)}</div><div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>` : ''}
-      </div>
-      ${papaKarte('Für dich diese Woche', x.partner, true)}
-      ${vPapaFristen()}
-      ${vNaechste(4, 1)}
-      <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`;
+  function held() {
+    const s = st(), w = s.weeks >= 4 ? D.woche(s.weeks) : null, tri = ['erstes', 'zweites', 'drittes'][s.tri - 1];
+    const leftTxt = s.left > 0 ? `noch ${s.left} ${s.left === 1 ? 'Tag' : 'Tage'}` : s.left === 0 ? 'Heute ist der Termin!' : `${-s.left} ${s.left === -1 ? 'Tag' : 'Tage'} über dem Termin`;
+    return `<div class="held">${w ? `<button class="held-bild" data-act="goto" data-v="woche" aria-label="Diese Woche ansehen">${bild(w, 200)}</button>` : ''}
+      <div class="held-ssw">SSW ${s.label}</div><div class="held-rest">${leftTxt}</div>
+      ${linie(s.day)}<div class="small muted">${tri} Drittel · Termin ${fmt(state.settings.et, 'jahr').replace(/ (\d{4})$/, '')}</div>
+      ${w ? `<p class="held-txt">${babyName()} ist so groß wie: <b>${esc(w.vgl)}</b><br><span class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</span></p>` : `<p class="held-txt">${esc(D.fruehe.baby)}<br><span class="small">${esc(D.fruehe.tipp)}</span></p>`}</div>`;
   }
 
   function vHeute() {
     if (state.settings.geboren) return vGeboren();
-    if (papa()) return vHeutePapa();
-    const s = st(), w = s.weeks >= 4 ? D.woche(s.weeks) : null, et = state.settings.et, t = L.todayStr();
-    const tri = ['erstes', 'zweites', 'drittes'][s.tri - 1];
-    const leftTxt = s.left > 0 ? `noch ${s.left} Tage` : s.left === 0 ? 'Geburtstermin ist heute!' : `${-s.left} Tage über dem Termin`;
-    const tb = state.tagebuch[t];
-    return `<div class="card hero"><div class="ring">${ring(s.pct)}<div class="c"><div class="lbl">SSW</div><div class="big">${s.label}</div><div class="lbl">${s.ssw}. Woche</div></div></div>
-      <div class="status">${leftTxt}</div><div class="sub">${tri} Drittel · ${s.monat}. Monat · Termin ${fmt(et, 'jahr')}</div></div>
-      <div class="blick">${blickTermin()}${blickAufgaben()}${blickNaehrstoffe()}${blickMutterschutz()}</div>
-      ${hilftKarte()}
-      ${w ? `<div class="card size" data-act="goto" data-v="woche"><div class="fruit">${bild(w, 64)}</div><div><div class="kpi-l">${babyName()} ist so groß wie</div><div class="kpi">${esc(w.vgl)}</div>
-        <div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div><p class="small woche-txt">${esc(w.baby)} <span class="muted">Mehr ›</span></p></div></div>` :
-        `<div class="card"><h2>Ganz am Anfang</h2><p>${esc(D.fruehe.baby)}</p><p class="small">${esc(D.fruehe.tipp)}</p></div>`}
+    const s = st(), tb = state.tagebuch[L.todayStr()];
+    if (papa()) {
+      const n = papaOffen(), hilft = ((state.planNotiz || {}).mhilft || '').trim(), m = meineAufgaben().length;
+      return `${held()}${warnZeile()}
+        ${s.weeks >= 36 ? `<button class="btn full los" data-act="tool" data-v="einsatz">${ic('car')} Es geht los</button>` : ''}
+        ${einsTermin()}
+        ${hilft ? `<div class="eins fest"><span><span class="kpi-l">Was ihr gerade hilft</span><b>${esc(hilft)}</b></span></div>` : ''}
+        ${fuerSieKarte()}
+        <div class="quick"><button class="btn sec" data-act="tool" data-v="paufg">${ic('list')} Papa-Aufgaben${n ? ` (${n})` : ''}</button>
+          <button class="btn sec" data-act="goto" data-v="wir">${ic('check')} Aufgaben${m ? ` (${m})` : ''}</button></div>`;
+    }
+    return `${held()}${warnZeile()}
+      ${einsTermin()}
+      ${einsHeute()}
       <div class="quick">
-        <button class="btn sec" data-act="tool" data-v="tagebuch">${tb ? ic('check') + ' Tagebuch heute' : ic('pen') + ' Wie geht\'s dir heute?'}</button>
-        <button class="btn sec" data-act="tool" data-v="${s.weeks >= 36 ? 'wehen' : s.weeks >= 20 ? 'tritte' : 'fragen'}">${s.weeks >= 36 ? ic('timer') + ' Wehen-Timer' : s.weeks >= 20 ? ic('feet') + ' Tritte zählen' : ic('ask') + ' Arzt-Fragen'}</button></div>
-      ${vNaechste(4, 1)}
-      <div class="card row" data-act="tool" data-v="frag"><div>${ic('chat')} <b>Frag nach</b><div class="small muted">z. B. „Darf ich Sushi essen?“ oder „Wann Papamonat anmelden?“</div></div><span class="muted">›</span></div>
-      <div class="card small muted center" data-act="goto" data-v="mehr">${ic('alert')} Warnzeichen kennen: unter Mehr</div>`;
+        <button class="btn sec" data-act="tool" data-v="tagebuch">${tb ? ic('check') + ' Tagebuch heute' : ic('pen') + ' Wie geht\'s dir?'}</button>
+        <button class="btn sec" data-act="tool" data-v="${s.weeks >= 36 ? 'wehen' : s.weeks >= 20 ? 'tritte' : 'fragen'}">${s.weeks >= 36 ? ic('timer') + ' Wehen-Timer' : s.weeks >= 20 ? ic('feet') + ' Tritte zählen' : ic('ask') + ' Arzt-Fragen'}</button></div>`;
+  }
+
+  /* ---------- Warnzeichen: eigene Seite, von überall mit einem Tipp erreichbar ---------- */
+  function vWarn() {
+    const k = kreisssaal(), W2 = PA.wochenbett, geb = !!state.settings.geboren;
+    return kopf('Warnzeichen') + `<p><b>Sofort Ärztin oder Kreißsaal anrufen.</b></p>
+      <div class="notruf">${k ? `<a class="btn p full" href="${telHref(k.tel)}">${ic('phone')} Kreißsaal anrufen</a>` : ''}
+        <div class="grid2"><a class="btn p" href="tel:144">${ic('phone')} Notruf 144</a><a class="btn rand" href="tel:1450">${ic('phone')} 1450</a></div>
+        ${k ? '' : `<button class="btn sec full" data-act="tool" data-v="nummern">${ic('phone')} Kreißsaal-Nummer eintragen</button>`}
+        <p class="small muted">144 ist die Rettung. 1450 ist die Gesundheitsberatung, rund um die Uhr.</p></div>
+      ${geb ? `<h3>Sofort Hilfe holen, wenn sie …</h3><ul>${W2.warnSie.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${quellen(W2.warnSieQ)}<button class="btn sec full" data-act="tool" data-v="wochenbett">Mehr zum Wochenbett</button>`
+        : `<div class="card">${D.warnzeichen.map(([, t, sub]) => `<div class="row warn"><span class="wdot"></span><div><b>${t}</b>${sub ? `<div class="small muted">${sub}</div>` : ''}</div></div>`).join('')}</div>`}`;
   }
 
   /* ---------- Reiter „Wir“: alles, was ihr gemeinsam macht (geteilt über den Abgleich) ---------- */
@@ -430,9 +410,6 @@
     const h = state.haken.zweisam || {}, eig = state.eigeneItems.zweisam || [], zs = ZWEISAM.concat(eig), zn = zs.filter((x) => h[x]).length;
     const zitem = (x, own) => `<div class="row check"><input type="checkbox" data-act="haken" data-l="zweisam" data-v="${esc(x)}" ${h[x] ? 'checked' : ''}><span class="${h[x] ? 'done' : ''}">${esc(x)}</span>${own ? `<button class="x-sm" data-act="itemdel" data-l="zweisam" data-v="${esc(x)}" aria-label="löschen">${ic('close', 'i sm')}</button>` : ''}</div>`;
     const mom = (state.momente || []).slice().sort((a, b) => (a.d < b.d ? 1 : -1));
-    const top = state.namen.slice().filter((n) => (n.a || 0) + (n.b || 0) > 0).sort((a, b) => (b.a || 0) + (b.b || 0) - (a.a || 0) - (a.b || 0)).slice(0, 3);
-    const fr = state.fragen.filter((f) => !f.done).length, n1 = naechste(1)[0];
-    const fort = (id) => { const L2 = D.listen[id], hh = state.haken[id] || {}, x = Object.values(L2.gruppen).flat().concat(state.eigeneItems[id] || []); return `${x.filter((y) => hh[y]).length} von ${x.length}`; };
     const zeile = (v, icn, titel, sub) => `<div class="row" data-act="tool" data-v="${v}"><div>${ic(icn)} <b>${titel}</b><div class="small muted">${sub}</div></div><span class="muted">›</span></div>`;
     const ssw = (d) => { const x = L.status(state.settings.et, d); return x.valid ? ' · SSW ' + x.label : ''; };
     const zOffen = zs.filter((x) => !h[x]);
@@ -440,7 +417,7 @@
     const moment = (m) => `<div class="row"><div><b>${esc(m.t)}</b><div class="small muted">${fmt(m.d, 'jahr')}${ssw(m.d)}</div></div><button class="x-sm" data-act="model" data-id="${m.id}" aria-label="löschen">${ic('close', 'i sm')}</button></div>`;
     return `<h1>Wir</h1>
       ${live ? `<p class="small muted">${ic('lock')} Live verbunden: Was ihr hier eintragt, sieht ${papa() ? 'sie' : 'dein Partner'} nach ein paar Sekunden.</p>`
-        : `<div class="card tip"><b>Noch nicht verbunden.</b> Damit ihr beide dasselbe seht, unter Mehr den Live-Abgleich einschalten.<button class="btn sec full" data-act="goto" data-v="mehr" style="margin-top:10px">Zum Live-Abgleich</button></div>`}
+        : `<div class="card tip"><b>Noch nicht verbunden.</b> Damit ihr beide dasselbe seht, den Live-Abgleich einschalten.<button class="btn sec full" data-act="tool" data-v="m-abgleich" style="margin-top:10px">Zum Live-Abgleich</button></div>`}
       ${hilftKarte(!live)}
       ${titel('Unsere Aufgaben', 'aneu', 'Neue Aufgabe')}<div class="card">
         ${papa() ? zeile('paufg', 'list', 'Papa-Aufgaben', papaOffen() ? papaOffen() + ' jetzt dran' : 'nichts dran') : ''}
@@ -453,15 +430,7 @@
       ${titel('Unsere Momente', 'moneu', 'Neuer Moment')}<div class="card">
         ${mom.length ? mom.slice(0, 3).map(moment).join('') : '<p class="small muted" style="margin:0">Haltet besondere Momente mit Datum fest, ihr seht sie beide.</p>'}
         ${mom.length > 3 ? `<details data-k="momente"><summary class="small muted">${mom.length - 3} ältere</summary>${mom.slice(3).map(moment).join('')}</details>` : ''}</div>
-      <h3>Gemeinsam planen</h3><div class="card">
-        ${zeile('termine', 'cal', 'Termine', n1 ? esc(n1.txt) + ' · ' + n1.sub : 'Nichts geplant')}
-        ${zeile('namen', 'tag', 'Namen', top.length ? 'Favoriten: ' + top.map((n) => esc(n.n)).join(', ') : state.namen.length + ' auf der Liste')}
-        ${zeile('fragen', 'ask', 'Arzttermin: Fragen und Antworten', fr ? fr + ' offen' : 'keine offen')}
-        ${zeile('plan', 'pen', 'Geburtsplan', 'Wünsche für die Klinik')}
-        ${zeile('tasche', 'bag', 'Kliniktasche', fort('tasche') + ' gepackt')}
-        ${zeile('erst', 'shirt', 'Erstausstattung', fort('erst') + ' besorgt')}
-        ${zeile('nummern', 'phone', 'Wichtige Nummern', (state.kontakte || []).length + ' gespeichert')}
-        ${state.settings.geboren ? zeile('baby', 'heart', 'Baby-Tracker', 'Stillen, Fläschchen, Windeln, Schlaf') : ''}</div>`;
+      <button class="btn sec full" data-act="goto" data-v="tools" style="margin-top:16px">${ic('tools')} Termine, Namen und Listen unter Werkzeuge</button>`;
   }
 
   function vWoche() {
@@ -469,8 +438,8 @@
     const k = wocheSel || cur, w = D.woche(k);
     const von = L.dateAt(state.settings.et, k, 0), bis = L.addDays(von, 6);
     return `<h1>Woche für Woche</h1>
-      <div class="calnav"><button data-act="wo" data-v="-1" aria-label="Woche zurück">‹</button><div class="m center">${k}. Woche voll${k === cur ? ' <span class="badge">jetzt</span>' : ''}<div class="small muted" style="font-weight:400">${k + 1}. SSW · ${fmt(von, 'kurz')} – ${fmt(bis, 'kurz')}</div></div><button data-act="wo" data-v="1" aria-label="Woche vor">›</button></div>
-      <div class="card size"><div class="fruit">${bild(w, 64)}</div><div><div class="kpi-l">so groß wie</div><div class="kpi">${esc(w.vgl)}</div><div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>
+      <div class="calnav"><button data-act="wo" data-v="-1" aria-label="Woche zurück">‹</button><div class="m center">SSW ${k}+0 bis ${k}+6<div class="small muted" style="font-weight:400">${k === cur ? 'diese Woche' : `${k + 1}. Woche`} · ${fmt(von, 'kurz')} – ${fmt(bis, 'kurz')}</div></div><button data-act="wo" data-v="1" aria-label="Woche vor">›</button></div>
+      <div class="size"><div class="fruit">${bild(w, 120)}</div><div><div class="kpi-l">so groß wie</div><div class="kpi">${esc(w.vgl)}</div><div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>
       ${papa() ? `${papaKarte('Für dich', w.partner)}
       <div class="card"><h2>Bei ihr</h2><p>${esc(w.mama)}</p></div>
       <div class="card"><h2>${babyName()}</h2><p>${esc(w.baby)}</p></div>
@@ -479,7 +448,7 @@
       <div class="card tip"><h2>Tipp der Woche</h2><p>${esc(w.tipp)}</p></div>
       <div class="card"><h2>Für den Partner</h2><p>${esc(w.partner)}</p></div>`}
       ${k !== cur ? `<button class="btn ghost full" data-act="wo" data-v="0">Zur aktuellen Woche</button>` : ''}
-      <h3>Alle Wochen</h3><div class="weeks">${Object.keys(D.wochen).map((n) => `<button class="wk${+n === k ? ' on' : ''}${+n === cur ? ' cur' : ''}" data-act="wo" data-set="${n}">${n}${groesse(D.wochen[n].cm, 22)}</button>`).join('')}</div>`;
+      <h3>Alle Wochen (SSW)</h3><div class="weeks">${Object.keys(D.wochen).map((n) => `<button class="wk${+n === k ? ' on' : ''}${+n === cur ? ' cur' : ''}" data-act="wo" data-set="${n}">${n}+0${groesse(D.wochen[n].cm, 22)}</button>`).join('')}</div>`;
   }
 
   const TOOLS = [
@@ -508,16 +477,45 @@
     geburt: ['Vorbereiten und Geburt', ['einsatz', 'nummern', 'wehen', 'tasche', 'plan', 'paufg', 'erst', 'namen']],
     danach: ['Wenn das Baby da ist', ['baby', 'wochenbett']],
   };
+  // Die drei, die in dieser Phase zählen
+  function wichtig() {
+    if (state.settings.geboren) return ['baby', 'wochenbett', 'termine'];
+    const w = st().weeks, p = papa();
+    if (w >= 36) return ['einsatz', 'wehen', 'tasche'];
+    if (w >= 28) return [p ? 'paufg' : 'tritte', 'tasche', 'plan'];
+    if (w >= 20) return [p ? 'paufg' : 'tritte', 'termine', p ? 'namen' : 'essen'];
+    return ['termine', p ? 'paufg' : 'essen', 'fragen'];
+  }
+  // Kurzer Stand je Werkzeug, sonst die Beschreibung
+  function stand2(id) {
+    const n = (x, eins2, viele) => (x === 1 ? '1 ' + eins2 : x + ' ' + viele);
+    if (D.listen[id]) { const h = state.haken[id] || {}, x = Object.values(D.listen[id].gruppen).flat().concat(state.eigeneItems[id] || []); return `${x.filter((y) => h[y]).length} von ${x.length}`; }
+    if (id === 'termine') { const x = naechste(1)[0]; return x ? esc(x.txt) + ' · ' + x.sub : ''; }
+    if (id === 'fragen') { const x = state.fragen.filter((f) => !f.done).length; return x ? n(x, 'Frage offen', 'Fragen offen') : ''; }
+    if (id === 'nummern') return (state.kontakte || []).length ? (state.kontakte || []).length + ' gespeichert' : '';
+    if (id === 'namen') return state.namen.length ? n(state.namen.length, 'Name', 'Namen') : '';
+    if (id === 'plan') { const x = Object.values(state.plan || {}).filter(Boolean).length; return x ? n(x, 'Wunsch', 'Wünsche') : ''; }
+    if (id === 'paufg') { const x = papaOffen(); return x ? x + ' jetzt dran' : 'nichts dran'; }
+    if (id === 'essen' && !papa() && !state.settings.geboren) { const x = meineSupps().taeglich, ok = einnahmeHeute(); return x.length ? `heute ${x.filter((y) => ok[y.id]).length} von ${x.length} genommen` : ''; }
+    if (id === 'tagebuch') return state.tagebuch[L.todayStr()] ? 'heute eingetragen' : '';
+    if (id === 'gewicht' && state.gewicht.length) { const x = state.gewicht.slice().sort((a, b) => (a.d < b.d ? 1 : -1))[0]; return `${zahl(x.kg)} kg am ${fmt(x.d, 'kurz')}`; }
+    return '';
+  }
   function vTools() {
-    // Was gerade zählt, steht oben: ab SSW 36 die Geburt, nach der Geburt das Baby
+    // Was gerade zählt, steht oben: ab SSW 36 die Geburt, nach der Geburt das Baby. Jedes Werkzeug kommt genau einmal vor.
     const folge = state.settings.geboren ? ['danach', 'alltag', 'geburt'] : st().weeks >= 36 ? ['geburt', 'alltag', 'danach'] : ['alltag', 'geburt', 'danach'];
-    const weg2 = papa() ? ['tritte', 'gewicht', 'tagebuch'] : [];
-    const kachel = (id) => { const [, icn, t, sub] = TOOLS.find((x) => x[0] === id); return `<button class="tile" data-act="tool" data-v="${id}"><span class="ic">${ic(icn)}</span><b>${t}</b><span class="small muted">${sub}</span></button>`; };
-    return `<h1>Werkzeuge</h1>${folge.map((g) => `<h3>${GRUPPEN[g][0]}</h3><div class="tiles">${GRUPPEN[g][1].filter((id) => !weg2.includes(id)).map(kachel).join('')}</div>`).join('')}`;
+    const weg2 = papa() ? ['tritte', 'gewicht', 'tagebuch'] : [], oben = wichtig();
+    const zeile = (id) => { const [, icn, t, sub] = TOOLS.find((x) => x[0] === id); return `<button class="wz" data-act="tool" data-v="${id}">${ic(icn)}<span><b>${t}</b><span class="small muted">${stand2(id) || sub}</span></span><span class="muted" aria-hidden="true">›</span></button>`; };
+    const gruppe = (t, ids) => (ids.length ? `<h3>${t}</h3><div class="wzl">${ids.map(zeile).join('')}</div>` : '');
+    return `<h1>Werkzeuge</h1>${gruppe('Gerade wichtig', oben)}${folge.map((g) => gruppe(GRUPPEN[g][0], GRUPPEN[g][1].filter((id) => !weg2.includes(id) && !oben.includes(id)))).join('')}`;
   }
   function kopf(t) { return `<div class="back"><button data-act="back" aria-label="Zurück">‹</button><h1>${t}</h1></div>`; }
 
   function vTool(id) {
+    if (id === 'warn') return vWarn();
+    if (id === 'm-abgleich') return vAbgleich();
+    if (id === 'm-ssw') return vSchwanger();
+    if (id === 'm-daten') return vDaten();
     if (id === 'termine') return vTermine();
     if (id === 'tritte') return vTritte();
     if (id === 'wehen') return vWehen();
@@ -541,38 +539,48 @@
     return '';
   }
 
+  // Vergangene, noch offene Untersuchungen (ohne solche mit Termin in der Zukunft)
+  const ekpFrueher = () => { const t = L.todayStr(); return ekpListe().filter((x) => !x.done && x.to < t && !(x.datum && x.datum >= t)); };
   function vTermine() {
-    const t = L.todayStr();
-    const e = ekpListe().map((x) => {
-      const now = x.from <= t && x.to >= t, vorbei = x.to < t;
-      return `<div class="row check"><input type="checkbox" data-act="ekpdone" data-id="${x.id}" ${x.done ? 'checked' : ''} aria-label="erledigt">
-        <span data-act="ekpdatum" data-id="${x.id}"><b>${esc(x.t)}</b> ${now && !x.done ? '<span class="badge ok">jetzt</span>' : vorbei && !x.done ? '<span class="badge">schon gemacht? abhaken</span>' : ''}
+    const t = L.todayStr(), alle = ekpListe(), frueher = ekpFrueher(), offen = alle.filter((x) => !x.done && !frueher.some((y) => y.id === x.id)).sort((a, b) => ((a.datum || a.from) < (b.datum || b.from) ? -1 : 1));
+    const ez = (x) => `<div class="row check"><input type="checkbox" data-act="ekpdone" data-id="${x.id}" ${x.done ? 'checked' : ''} aria-label="${esc(x.t)} erledigt">
+        <span data-act="ekpdatum" data-id="${x.id}"><b>${esc(x.t)}</b>
         <div class="small muted">SSW ${x.von}–${x.bis} · ${fmt(x.from, 'kurz')} – ${fmt(x.to, 'kurz')}${x.datum ? ` · <b>Termin ${fmt(x.datum)}</b>` : ' · Datum antippen'}</div></span></div>`;
-    }).join('');
-    const own = state.termine.slice().sort((a, b) => (a.datum < b.datum ? -1 : 1)).map((x) => `<div class="row"><div data-act="termin" data-id="${x.id}" style="flex:1"><b>${esc(x.t)}</b><div class="small muted">${fmt(x.datum)}${x.zeit ? ', ' + x.zeit : ''}${x.notiz ? ' · ' + esc(x.notiz) : ''}</div></div>${x.datum < t ? '<span class="badge">vorbei</span>' : `<span class="small muted">${rel(L.diff(t, x.datum))}</span>`}</div>`).join('');
-    const zeile = (f) => { const d = fristDatum(f); const done = !!state.fristen[f.id];
-      return `<div class="row check"><input type="checkbox" data-act="fristdone" data-id="${f.id}" ${done ? 'checked' : ''} aria-label="erledigt"><span><b>${esc(f.t)}</b> ${f.papa && !papa() ? '<span class="badge ok">Papa</span>' : ''} ${!done && d < t ? '<span class="badge w">fällig</span>' : ''}<div class="small muted">${fristWann(f, d)}: ${esc(f.txt)}</div></span></div>`; };
-    const deine = papa() ? D.fristen.filter((f) => f.papa).map(zeile).join('') : '';
-    const fr = D.fristen.filter((f) => !papa() || !f.papa).map(zeile).join('');
+    const jetzt = offen.filter((x) => x.from <= t), spaeter2 = offen.filter((x) => x.from > t);
+    const eigen = (x) => `<div class="row"><div data-act="termin" data-id="${x.id}" style="flex:1"><b>${esc(x.t)}</b><div class="small muted">${fmt(x.datum)}${x.zeit ? ', ' + x.zeit : ''}${x.notiz ? ' · ' + esc(x.notiz) : ''}</div></div>${x.datum < t ? '' : `<span class="small muted">${rel(L.diff(t, x.datum))}</span>`}</div>`;
+    const own = state.termine.slice().sort((a, b) => (a.datum + (a.zeit || '') < b.datum + (b.zeit || '') ? -1 : 1)), kommt = own.filter((x) => x.datum >= t), war = own.filter((x) => x.datum < t).reverse();
+    const fz = (f) => { const d = fristDatum(f), done = !!state.fristen[f.id];
+      return `<div class="row check"><input type="checkbox" data-act="fristdone" data-id="${f.id}" ${done ? 'checked' : ''} aria-label="${esc(f.t)} erledigt"><span><b>${esc(f.t)}</b> ${f.papa && !papa() ? '<span class="badge">Papa</span>' : ''} ${!done && d < t ? '<span class="badge w">fällig</span>' : ''}<div class="small muted">${fristWann(f, d)}: ${esc(f.txt)}</div></span></div>`; };
+    const fr = D.fristen.slice().sort((a, b) => (fristDatum(a) < fristDatum(b) ? -1 : 1)), frOffen = fr.filter((f) => !state.fristen[f.id]);
+    const faellig = frOffen.filter((f) => fristDatum(f) < t), kommen = frOffen.filter((f) => fristDatum(f) >= t);
+    const deine = papa() ? kommen.filter((f) => f.papa) : [], andere = kommen.filter((f) => !papa() || !f.papa);
+    const fertig = alle.filter((x) => x.done).map(ez).concat(fr.filter((f) => state.fristen[f.id]).map(fz));
+    const teil = (titel, xs) => (xs.length ? `<h3>${titel}</h3><div class="card">${xs.join('')}</div>` : '');
     return kopf('Termine & Fristen') + `
-      <button class="btn full" data-act="termin">+ Eigener Termin</button>
-      ${own ? `<h3>Eure Termine</h3><div class="card">${own}</div>` : ''}
-      ${deine ? `<h3>Deine Fristen als Papa</h3><div class="card fristen-papa">${deine}</div>` : ''}
-      <h3>Eltern-Kind-Pass</h3><div class="card">${e}<p class="small muted" style="margin-top:10px">Zeitfenster nach dem neuen Programm ab 1.10.2026. Genaue Termine legt eure Ärztin fest. Offizieller Rechner: sozialministerium.gv.at/ekp</p></div>
-      <h3>${deine ? 'Weitere Behördenwege' : 'Fristen & Behördenwege (Österreich)'}</h3><div class="card">${fr}<p class="small muted" style="margin-top:10px">Angaben laut oesterreich.gv.at, Stand Dezember 2026. Fristen im Einzelfall bei Krankenkasse oder Arbeiterkammer prüfen.</p></div>
-      <button class="btn sec full" data-act="ics">${ic('export')} Alle Termine in den Kalender</button>`;
+      ${teil('Jetzt dran', jetzt.map(ez).concat(faellig.map(fz)))}
+      ${teil('Eure Termine', kommt.map(eigen))}
+      <button class="btn full" data-act="termin" style="margin-top:12px">+ Eigener Termin</button>
+      ${teil('Eltern-Kind-Pass: kommt noch', spaeter2.map(ez))}
+      ${frueher.length ? `<details class="fach" data-k="frueher"><summary><span><b>${frueher.length} frühere, schon gemacht?</b></span></summary><div class="innen">${frueher.map(ez).join('')}<button class="btn sec full" data-act="ekpalle" style="margin-top:12px">${ic('check')} Alle abhaken</button></div></details>` : ''}
+      <p class="small muted">Zeitfenster nach dem neuen Programm ab 1.10.2026. Genaue Termine legt eure Ärztin fest. Offizieller Rechner: sozialministerium.gv.at/ekp</p>
+      ${teil('Deine Fristen als Papa', deine.map(fz))}
+      ${teil(papa() ? 'Weitere Behördenwege' : 'Fristen & Behördenwege (Österreich)', andere.map(fz))}
+      <p class="small muted">Angaben laut oesterreich.gv.at, Stand Dezember 2026. Fristen im Einzelfall bei Krankenkasse oder Arbeiterkammer prüfen.</p>
+      ${fertig.length ? `<details class="fach" data-k="fertig"><summary><span><b>${fertig.length} erledigt</b></span></summary><div class="innen">${fertig.join('')}</div></details>` : ''}
+      ${war.length ? `<details class="fach" data-k="vorbei"><summary><span><b>${war.length} ${war.length === 1 ? 'eigener Termin' : 'eigene Termine'} vorbei</b></span></summary><div class="innen">${war.map(eigen).join('')}</div></details>` : ''}
+      <button class="btn sec full" data-act="ics" style="margin-top:16px">${ic('export')} Alle Termine in den Kalender</button>`;
   }
 
   function vTritte() {
     const a = state.trittAktiv;
     const hist = state.tritte.slice(-10).reverse().map((x) => `<tr><td>${fmt(L.todayStr(new Date(x.s)), 'kurz')} ${uhr(x.s)}</td><td>${x.n}</td><td>${L.fmtDauer((x.e - x.s) / 1000)}</td></tr>`).join('');
     return kopf('Tritte zählen') + `<div class="card center">
-      ${a ? `<div class="kpi-l">Bewegungen</div><div class="huge">${a.n}<span class="muted" style="font-size:1.4rem"> / 10</span></div><div class="muted">seit <span id="tlive">${L.fmtDauer((Date.now() - a.s) / 1000)}</span></div>
+      ${a ? `<div class="kpi-l">Bewegungen</div><div class="huge">${a.n}<span class="muted"> / 10</span></div><div class="muted">seit <span id="tlive">${L.fmtDauer((Date.now() - a.s) / 1000)}</span></div>
         <button class="bigbtn" data-act="tritt">${ic('feet', 'i lg')}<br>Bewegung</button><div class="quick" style="margin-top:12px"><button class="btn ghost" data-act="trittminus">− 1</button><button class="btn ghost" data-act="trittstop">Beenden</button></div>`
       : `<p>Leg dich auf die Seite, wenn das Baby meist aktiv ist, und tippe bei jeder Bewegung (Tritt, Drehen, Stupsen). Schluckauf zählt nicht.</p><button class="bigbtn" data-act="trittstart">${ic('play', 'i lg')}<br>Start</button>`}
       </div>
       <div class="card hint small"><b>Wichtig:</b> Es gibt keine feste Zahl, die für jedes Baby passt. Entscheidend ist <b>dein</b> Baby: Bewegt es sich weniger als gewohnt oder hat sich das Muster verändert, ruf noch am selben Tag im Kreißsaal an. Nicht bis zum nächsten Tag warten.</div>
-      ${hist ? `<h3>Letzte Zählungen</h3><div class="card"><table><tr><th>Start</th><th>Anzahl</th><th>Dauer</th></tr>${hist}</table></div>` : ''}`;
+      ${warnZeile()}${hist ? `<h3>Letzte Zählungen</h3><div class="card"><table><tr><th>Start</th><th>Anzahl</th><th>Dauer</th></tr>${hist}</table></div>` : ''}`;
   }
 
   function vWehen() {
@@ -580,11 +588,12 @@
     const rows = r.liste.slice(-12).reverse().map((x) => `<tr><td>${uhr(x.s)}</td><td>${L.fmtDauer(x.dauer)}</td><td>${x.abstand == null ? '–' : L.fmtDauer(x.abstand)}</td></tr>`).join('');
     return kopf('Wehen-Timer') + `<div class="card center">
       ${a ? `<div class="kpi-l">Wehe läuft</div><div class="huge" id="wlive">${L.fmtDauer((Date.now() - a.s) / 1000)}</div><button class="bigbtn stop" data-act="wehe">${ic('stop', 'i lg')}<br>Wehe vorbei</button>`
-        : `<div class="kpi-l">${r.liste.length ? 'seit der letzten Wehe' : 'Tippe, wenn eine Wehe beginnt'}</div><div class="huge" style="font-size:1.6rem">${r.liste.length ? rel0(r.liste[r.liste.length - 1].s) : '&nbsp;'}</div><button class="bigbtn" data-act="wehe">${ic('play', 'i lg')}<br>Wehe beginnt</button>`}
+        : `<div class="kpi-l">${r.liste.length ? 'seit der letzten Wehe' : 'Tippe, wenn eine Wehe beginnt'}</div><div class="kpi">${r.liste.length ? rel0(r.liste[r.liste.length - 1].s) : '&nbsp;'}</div><button class="bigbtn" data-act="wehe">${ic('play', 'i lg')}<br>Wehe beginnt</button>`}
       </div>
       <div class="grid2"><div class="card"><div class="kpi-l">Ø Abstand (1 h)</div><div class="kpi">${L.fmtDauer(r.abstandAvg)}</div></div><div class="card"><div class="kpi-l">Ø Dauer (1 h)</div><div class="kpi">${L.fmtDauer(r.dauerAvg)}</div></div></div>
       ${r.regel511 ? `<div class="card hint" style="margin-top:12px"><b>5-1-1 erreicht:</b> seit etwa einer Stunde Wehen alle 5 Minuten, je rund 1 Minute. Jetzt im Kreißsaal anrufen.</div>` : ''}
       <div class="card hint small" style="margin-top:12px"><b>Sofort ins Spital bzw. anrufen</b> bei Blasensprung, Blutung, Fieber, weniger Kindsbewegungen oder Wehen vor SSW 37. Beim ersten Kind gilt oft: Wehen alle 5 Minuten, je 1 Minute, seit 1 Stunde. Beim zweiten Kind früher. Im Zweifel immer anrufen.</div>
+      ${warnZeile()}
       ${rows ? `<h3>Protokoll</h3><div class="card"><table><tr><th>Beginn</th><th>Dauer</th><th>Abstand</th></tr>${rows}</table></div><button class="btn ghost full" data-act="wehenreset">Protokoll leeren</button>` : ''}`;
   }
   function rel0(ms) { const m = Math.round((Date.now() - ms) / 60000); return m < 1 ? 'gerade eben' : m < 60 ? `vor ${m} Min.` : `vor ${Math.floor(m / 60)} h ${m % 60} Min.`; }
@@ -859,7 +868,7 @@
     if (a.typ === 'stand') return `<div class="bot-a"><p>Heute ist <b>SSW ${s.label}</b> (${s.ssw}. Woche). Bis zum Termin am ${fmt(state.settings.et, 'jahr')} sind es noch <b>${Math.max(0, s.left)} Tage</b>.</p></div>`;
     const w = a.typ === 'woche' ? a.w : s.weeks, x = D.woche(w);
     if (!x) return '';
-    return `<div class="bot-a"><b>Woche ${Math.max(4, Math.min(42, w))}+0 bis +6${a.typ === 'woche' ? '' : ' (jetzt)'}</b><p>${babyName()} ist ca. ${laengeStr(x.cm)} groß${x.g ? ` und wiegt ${gewichtStr(x.g)}` : ''}, so groß wie ${esc(x.vgl)}. ${esc(x.baby)}</p><button class="btn ghost sm" data-act="botwoche" data-v="${w}">Ganze Woche ansehen ›</button></div>`;
+    return `<div class="bot-a"><b>SSW ${Math.max(4, Math.min(42, w))}+0 bis +6${a.typ === 'woche' ? '' : ' (jetzt)'}</b><p>${babyName()} ist ca. ${laengeStr(x.cm)} groß${x.g ? ` und wiegt ${gewichtStr(x.g)}` : ''}, so groß wie ${esc(x.vgl)}. ${esc(x.baby)}</p><button class="btn ghost sm" data-act="botwoche" data-v="${w}">Ganze Woche ansehen ›</button></div>`;
   }
   function vFrag() {
     const verlauf = chat.map((c) => {
@@ -897,7 +906,7 @@
       const s = L.status(et, d);
       if (s.day < 0) r.innerHTML = `Am ${fmt(d, 'jahr')} hatte die Schwangerschaft noch nicht begonnen.`;
       else if (s.left < -14) r.innerHTML = `Am ${fmt(d, 'jahr')} ist ${babyName()} längst da: rechnerisch ${Math.floor(-s.left / 7)} Wochen nach dem Termin.`;
-      else r.innerHTML = `Am <b>${fmt(d, 'jahr')}</b>: <b>SSW ${s.label}</b> (${s.ssw}. Woche, ${TRI[s.tri]})<br>${s.left > 0 ? `noch ${s.left} Tage bis zum Termin` : s.left === 0 ? 'Das ist der Geburtstermin.' : `${-s.left} Tage nach dem Termin`}${s.weeks >= 36 && s.left > -14 ? '<br><span class="small">Ab 36+0 lieber nicht weit weg von der Klinik.</span>' : ''}`;
+      else r.innerHTML = `Am <b>${fmt(d, 'jahr')}</b>: <b>SSW ${s.label}</b> (${TRI[s.tri]})<br>${s.left > 0 ? `noch ${s.left} Tage bis zum Termin` : s.left === 0 ? 'Das ist der Geburtstermin.' : `${-s.left} Tage nach dem Termin`}${s.weeks >= 36 && s.left > -14 ? '<br><span class="small">Ab 36+0 lieber nicht weit weg von der Klinik.</span>' : ''}`;
     };
     const b = () => { const w = Number($('#rc-w').value), von = L.dateAt(et, w, 0); $('#rc-w-r').innerHTML = `<b>${w}+0</b> ist am <b>${fmt(von, 'jahr')}</b><br>${w}+0 bis ${w}+6: ${fmt(von, 'kurz')} – ${fmt(L.addDays(von, 6), 'kurz')} (${rel(L.diff(L.todayStr(), von))})`; };
     $('#rc-d').oninput = a; $('#rc-w').onchange = b; a(); b();
@@ -918,7 +927,7 @@
         <p class="small muted" style="margin:10px 0 0">Antworten speichern von selbst${geteilt() ? ' und kommen mit dem Abgleich aufs andere Handy' : ''}. Besprochene Fragen abhaken.</p></div>
       ${vSeitTermin(e, t)}
       ${fertig.length ? `<details class="aufklapp"><summary><h3>Besprochen (${fertig.length})</h3></summary><div class="card">${fertig.slice().reverse().map(frage).join('')}</div></details>` : ''}
-      <p class="small muted center">Bei Warnzeichen nicht auf den Termin warten, sondern gleich anrufen. Liste unter Mehr.</p>`;
+      <p class="small muted">Bei Warnzeichen nicht auf den Termin warten, sondern gleich anrufen.</p>${warnZeile()}`;
   }
   function vSeitTermin(e, t) {
     if (papa()) return '<p class="small muted">Beschwerden und Gewicht bleiben privat auf ihrem Handy.</p>';
@@ -948,16 +957,24 @@
   }
 
   function vMehr() {
-    const s = state.settings;
-    return `<h1>Mehr</h1>
+    const s = state.settings, z = (v, icn, t, sub) => `<button class="wz" data-act="tool" data-v="${v}">${ic(icn)}<span><b>${t}</b><span class="small muted">${sub}</span></span><span class="muted" aria-hidden="true">›</span></button>`;
+    return `<h1>Mehr</h1>${warnZeile()}
       <h3>Wer nutzt dieses Handy?</h3><div class="card">${rolleChips('s-ro')}</div>
-      ${syKarte()}
+      <div class="wzl">${z('m-abgleich', 'heart', 'Abgleich mit dem zweiten Handy', SY && SY.code() ? 'Live verbunden' : 'Damit ihr beide dasselbe seht')}
+      ${z('m-ssw', 'cal', 'Schwangerschaft und Geburt', s.geboren ? 'geboren am ' + fmt(s.geboren, 'jahr') : 'Termin ' + fmt(s.et, 'jahr'))}
+      ${z('m-daten', 'lock', 'Daten und Kalender', 'PIN, Backup, Kalender, Löschen')}</div>
+      <p class="small muted center">Babybauch ist kein Medizinprodukt und ersetzt keine Beratung durch Ärztin oder Hebamme. Größen sind Durchschnittswerte.</p>`;
+  }
+  function vAbgleich() {
+    return kopf('Abgleich') + `${syKarte()}
       <h3>${SY && SY.code() ? 'Abgleich per Datei (ohne Internet)' : 'Abgleich mit dem zweiten Handy'}</h3><div class="card">
         <p class="small"><b>1.</b> Hier „Senden“ und die Datei dem anderen schicken. <b>2.</b> Dort „Laden“. <b>3.</b> Dann umgekehrt.</p>
         <div class="quick" style="margin:0"><button class="btn sec" data-act="senden">${ic('export')} Senden</button><label class="btn sec">${DATEIFELD}${ic('import')} Laden</label></div>
-        <p class="small muted" style="margin:12px 0 0">Gemeinsam: Geburtstermin und Spitzname, Termine, Eltern-Kind-Pass, Fristen, Namen, Checklisten, Fragen, Nummern, Geburtsplan, Baby-Protokoll, „Was dir gerade hilft“. <b>Privat bleiben</b> Tagebuch, Gewicht, Fotos, Tritte und Wehen. Die Datei ist nicht verschlüsselt.${state.abgleich ? `<br>Zuletzt geladen: ${fmt(state.abgleich, 'jahr')}` : ''}</p></div>
-      <h3>Warnzeichen: sofort Ärztin oder Kreißsaal anrufen</h3><div class="card">${D.warnzeichen.map(([, t, sub]) => `<div class="row warn"><span class="wdot"></span><div><b>${t}</b>${sub ? `<div class="small muted">${sub}</div>` : ''}</div></div>`).join('')}
-        <div class="quick" style="margin:12px 0 0"><a class="btn p" href="tel:144">${ic('phone')} Notruf 144</a><a class="btn sec" href="tel:1450">${ic('phone')} Gesundheit 1450</a></div></div>
+        <p class="small muted" style="margin:12px 0 0">Gemeinsam: Geburtstermin und Spitzname, Termine, Eltern-Kind-Pass, Fristen, Namen, Checklisten, Fragen, Nummern, Geburtsplan, Baby-Protokoll, „Was dir gerade hilft“. <b>Privat bleiben</b> Tagebuch, Gewicht, Fotos, Tritte und Wehen. Die Datei ist nicht verschlüsselt.${state.abgleich ? `<br>Zuletzt geladen: ${fmt(state.abgleich, 'jahr')}` : ''}</p></div>`;
+  }
+  function vSchwanger() {
+    const s = state.settings;
+    return kopf('Schwangerschaft und Geburt') + `
       <h3>Schwangerschaft</h3><div class="card">
         <div class="field" style="margin-top:0"><span class="fl">Geburtstermin (laut Eltern-Kind-Pass)</span><input type="date" id="s-et" value="${s.et}"></div>
         <div class="field"><span class="fl">Spitzname fürs Baby</span><input type="text" id="s-n" value="${esc(s.baby)}" maxlength="24"></div>
@@ -966,7 +983,10 @@
       <h3>Baby ist da</h3><div class="card">
         <div class="field" style="margin-top:0"><span class="fl">Geburtsdatum</span><input type="date" id="s-g" value="${s.geboren || ''}" max="${L.todayStr()}"></div>
         <div class="row"><label for="s-l">Früh-, Mehrlings- oder Kaiserschnittgeburt (12 Wochen Schutzfrist)</label><input type="checkbox" class="switch" id="s-l" ${s.lang ? 'checked' : ''}></div>
-        <button class="btn sec full" data-act="gsave">${s.geboren ? 'Ändern' : 'Geburt eintragen'}</button></div>
+        <button class="btn sec full" data-act="gsave">${s.geboren ? 'Ändern' : 'Geburt eintragen'}</button></div>`;
+  }
+  function vDaten() {
+    return kopf('Daten und Kalender') + `
       <h3>Kalender</h3><div class="card"><p class="small">Kalenderdatei mit allen Eltern-Kind-Pass-Fenstern, eigenen Terminen, Fristen und dem Geburtstermin. Im Handy-Kalender öffnen.</p>
         <button class="btn sec full" data-act="ics">${ic('export')} Kalender exportieren (.ics)</button></div>
       <h3>Daten & Datenschutz</h3><div class="card">
@@ -974,8 +994,7 @@
           : `<button class="btn sec full" data-act="pinOn">${ic('lock')} PIN festlegen</button>`) : ''}
         <div class="quick" style="margin:12px 0 0"><button class="btn ghost" data-act="backup">Backup speichern</button><label class="btn ghost"><input type="file" accept=".json,application/json" id="restore" hidden>Backup laden</label></div>
         <button class="btn danger full" data-act="wipe" style="margin-top:12px">Alles löschen</button>
-        <p class="small muted" style="margin-top:12px">${SY && SY.code() ? 'Kein Konto, keine Werbung. Gemeinsame Daten gehen verschlüsselt über den Live-Abgleich, alles andere liegt nur in diesem Browser.' : 'Kein Konto, kein Server, keine Werbung. Alles liegt nur in diesem Browser.'} Beim Handywechsel: Backup speichern und am neuen Handy laden.</p></div>
-      <p class="small muted center">Babybauch ist kein Medizinprodukt und ersetzt keine Beratung durch Ärztin oder Hebamme. Größen sind Durchschnittswerte.</p>`;
+        <p class="small muted" style="margin-top:12px">${SY && SY.code() ? 'Kein Konto, keine Werbung. Gemeinsame Daten gehen verschlüsselt über den Live-Abgleich, alles andere liegt nur in diesem Browser.' : 'Kein Konto, kein Server, keine Werbung. Alles liegt nur in diesem Browser.'} Beim Handywechsel: Backup speichern und am neuen Handy laden.</p></div>`;
   }
 
   /* ---------- Live-Abgleich übers Internet (sync.js, Firebase) ---------- */
@@ -996,7 +1015,7 @@
       <p class="small muted" style="margin:12px 0 0">Ende-zu-Ende verschlüsselt mit eurem Familien-Code: Der Server (Google Firebase) sieht nur Zeichensalat. Wer den Code hat, kann mitlesen, also nur dem Partner geben. Geteilt wird dasselbe wie beim Datei-Abgleich, <b>privat bleiben</b> Tagebuch, Gewicht, Fotos, Tritte und Wehen.</p></div>`;
   }
   function syJoinSheet() {
-    sheet('Familien-Code eingeben', `<p class="small">Den Code findest du am anderen Handy unter Mehr → Live-Abgleich.</p>
+    sheet('Familien-Code eingeben', `<p class="small">Den Code findest du am anderen Handy unter Mehr → Abgleich.</p>
       <div class="field"><span class="fl">Code (16 Zeichen)</span><input type="text" id="sy-code" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCD-EFGH-JKLM-NPQR" style="font-family:monospace"></div>
       <div class="err" id="sy-err"></div><button class="btn full" id="sy-ok">Verbinden</button>`);
     $('#sy-ok').onclick = async () => {
@@ -1162,6 +1181,7 @@
       case 'back': if (weg.length) history.back(); else { tool = null; render(); } break;
       case 'wo': { const cur = Math.max(4, Math.min(42, st().weeks)); if (b.dataset.set) wocheSel = +b.dataset.set; else if (b.dataset.v === '0') wocheSel = null; else wocheSel = Math.max(4, Math.min(42, (wocheSel || cur) + +b.dataset.v)); render(); break; }
       case 'ekpdone': state.ekp[id] = Object.assign({}, state.ekp[id], { done: b.checked }); save(); neuMitEntwurf(); break;
+      case 'ekpalle': { const xs = ekpFrueher(); if (xs.length && confirm(`${xs.length} frühere Untersuchungen als erledigt abhaken?\n\n${xs.map((x) => '• ' + x.t).join('\n')}`)) { xs.forEach((x) => { state.ekp[x.id] = Object.assign({}, state.ekp[x.id], { done: true }); }); save(); neuMitEntwurf(); toast('Abgehakt, zu finden unter „erledigt“'); } break; }
       case 'ekpdatum': ekpSheet(id); break;
       case 'fristdone': state.fristen[id] = b.checked; save(); neuMitEntwurf(); break;
       case 'termin': terminSheet(id); break;
@@ -1200,7 +1220,7 @@
       case 'itemdel': { const l = b.dataset.l; state.eigeneItems[l] = (state.eigeneItems[l] || []).filter((x) => x !== b.dataset.v); save(); neuMitEntwurf(); break; }
       case 'fotodel': if (confirm('Foto löschen?')) { await fotoDel(id); ladeFotos(); } break;
       case 'ssave': { const et = $('#s-et').value; if (!et || !L.status(et).valid) { toast('Ungültiger Termin.'); break; } Object.assign(state.settings, { et, baby: $('#s-n').value.trim(), zwillinge: $('#s-z').checked }); save(); toast('Gespeichert'); render(); break; }
-      case 'gsave': state.settings.geboren = $('#s-g').value || null; state.settings.lang = $('#s-l').checked; save(); toast(state.settings.geboren ? 'Herzlichen Glückwunsch!' : 'Gespeichert'); tab = 'heute'; render(); break;
+      case 'gsave': state.settings.geboren = $('#s-g').value || null; state.settings.lang = $('#s-l').checked; save(); toast(state.settings.geboren ? 'Herzlichen Glückwunsch!' : 'Gespeichert'); zuReiter('heute'); break;
       case 'pinOn': pinSheet(async (pin) => { cryptoSalt = crypto.getRandomValues(new Uint8Array(16)); cryptoKey = await deriveKey(pin, cryptoSalt); await save(); toast('PIN aktiv'); render(); }); break;
       case 'pinOff': if (confirm('PIN entfernen? Die Daten liegen dann unverschlüsselt im Browser.')) { cryptoKey = null; cryptoSalt = null; await save(); render(); } break;
       case 'lockNow': notizRaus(); await saveChain; cryptoKey = null; state = fresh(); showLock(); break;
@@ -1211,7 +1231,7 @@
       case 'sy-neu': if (!confirm('Neuen Familien-Code erstellen? Nur auf EINEM Handy machen, am anderen dann eingeben.')) break;
         b.disabled = true; try { await SY.neu(); toast('Code erstellt. Jetzt am anderen Handy eingeben.'); } catch (e) { toast('Nicht geklappt: ' + e.message); } render(); break;
       case 'sy-join': syJoinSheet(); break;
-      case 'sy-teilen': { const c = SY.code(), txt = `Babybauch Familien-Code: ${c}\nIn der App unter Mehr → Live-Abgleich → Code eingeben.`;
+      case 'sy-teilen': { const c = SY.code(), txt = `Babybauch Familien-Code: ${c}\nIn der App unter Mehr → Abgleich → Code eingeben.`;
         if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(c).then(() => toast('Code kopiert'), () => {}); break; }
       case 'sy-jetzt': { b.disabled = true; const n = await SY.runde(), s = SY.status();
         toast(s.art === 'ok' ? (n ? `${n} Änderung${n === 1 ? '' : 'en'} übernommen` : 'Alles aktuell') : 'Nicht geklappt: ' + (s.text || 'keine Verbindung')); render(); break; }
