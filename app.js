@@ -121,6 +121,7 @@
   }
   // Alles auf diesem Handy löschen: Einträge, Familien-Code, Fotos
   async function allesLoeschen() {
+    if (window.BabyPush) await Promise.race([BabyPush.ausschalten(), new Promise((ok) => setTimeout(ok, 2000))]);
     if (SY) SY.trennen();
     [ENC, PLAIN, 'babybauch_sync_v1'].forEach((k) => localStorage.removeItem(k));
     try { if (dbP) (await dbP).close(); } catch (e) { /* war nicht offen */ }
@@ -350,17 +351,38 @@
     const x = wunsch(), live = !!(SY && SY.code());
     if (!x) return papa() ? '' : `<button class="btn full los" data-act="wneu">${ic('heart')} Ich brauch was</button>`;
     const tag = L.todayStr(new Date(x.s)), wann = `${tag === L.todayStr() ? 'heute' : fmt(tag, 'kurz')}, ${uhr(x.s)}`;
-    if (papa()) return `<div class="wunsch${x.ok ? ' ok' : ''}"><div class="wunsch-l">${x.ok ? 'Du hast zugesagt' : 'Sie braucht was'} · ${wann}</div><p>${esc(x.t)}</p><button class="btn full" data-act="${x.ok ? 'wfertig' : 'wok'}">${ic('check')} ${x.ok ? 'Erledigt' : 'Mach ich'}</button></div>`;
+    if (papa()) return `<div class="wunsch${x.ok ? ' ok' : ''}"><div class="wunsch-l">${x.ok ? 'Du hast zugesagt' : 'Sie braucht was'} · ${wann}</div><p>${esc(x.t)}</p><button class="btn full" data-act="${x.ok ? 'wfertig' : 'wok'}">${ic('check')} ${x.ok ? 'Erledigt' : 'Mach ich'}</button></div>${PU() && BabyPush.kann() && !BabyPush.an() ? '<button class="btn sec full" data-act="pu-an" style="margin-bottom:16px">Künftig benachrichtigen</button>' : ''}`;
     return `<div class="wunsch ok"><div class="wunsch-l">${x.ok ? `${ic('check')} Papa hat gesagt: Mach ich` : `Dein Wunsch · ${wann}`}</div><p>${esc(x.t)}</p>
       ${x.ok ? '' : `<div class="small muted">${live ? 'Er sieht es, sobald er die App öffnet.' : geteilt() ? 'Er sieht es nach dem nächsten Abgleich.' : 'Kommt erst an, wenn eure Handys verbunden sind.'}</div>`}
       <div class="quick">${x.ok || live || geteilt() ? '' : '<button class="btn sec" data-act="tool" data-v="m-abgleich">Verbinden</button>'}<button class="btn sec" data-act="wfertig">Erledigt</button>${x.ok || live || geteilt() ? '<button class="btn sec" data-act="wneu">Was anderes</button>' : ''}</div></div>`;
+  }
+  /* Benachrichtigung am Papa-Handy (push.js). gn|push = Anmeldung des Papa-Handys, damit ihr Handy ihn erreicht. */
+  const PU = () => (window.BabyPush && BabyPush.eingerichtet() && SY && SY.code() ? BabyPush : null);
+  function pushMerken(p) { state.planNotiz = Object.assign({}, state.planNotiz, { push: p }); save(); }
+  function pushAus() { if (state.planNotiz) delete state.planNotiz.push; return window.BabyPush ? BabyPush.ausschalten() : Promise.resolve(); }
+  async function pushFrisch() {
+    if (!PU() || !papa() || !$('#lock').hidden) return;
+    try { const p = await BabyPush.auffrischen((state.planNotiz || {}).push); if (p && p !== (state.planNotiz || {}).push) pushMerken(p); } catch (e) { /* nächster Start versucht es wieder */ }
+  }
+  async function wunschMelden(t) {
+    const p = (state.planNotiz || {}).push; if (!PU() || !p) return;
+    const r = await BabyPush.senden(p, t);
+    if (r === 'weg' && (state.planNotiz || {}).push === p) { delete state.planNotiz.push; save(); }
+    toast(r === 'ok' ? 'Geschickt, sein Handy wird benachrichtigt' : 'Geschickt, aber ohne Benachrichtigung. Wenn es eilt, ruf an.');
+  }
+  function pushKarte() {
+    if (!PU() || !papa()) return '';
+    const an = BabyPush.an() && window.Notification && Notification.permission === 'granted';
+    return `<h3>Benachrichtigung</h3><div class="card">${!BabyPush.kann() ? '<p class="small" style="margin:0">Dieser Browser kann hier keine Benachrichtigungen. Am iPhone: Babybauch über „Teilen“ zum Home-Bildschirm legen und von dort öffnen (ab iOS 16.4).</p>'
+      : `<p class="small">${an ? `${ic('check')} Eingeschaltet. Schickt sie dir einen Wunsch, meldet sich dieses Handy.` : 'Dein Handy meldet sich, sobald sie dir einen Wunsch schickt, auch wenn die App zu ist.'}</p>
+        <button class="btn ${an ? 'ghost' : 'sec'} full" data-act="${an ? 'pu-aus' : 'pu-an'}">${an ? 'Ausschalten' : 'Benachrichtigung einschalten'}</button>`}</div>`;
   }
   function wunschSheet() {
     sheet('Ich brauch was', `<div class="chips" id="w-ideen">${WUENSCHE.map((x) => `<button class="chip" data-v="${x}">${x}</button>`).join('')}</div>
       <div class="field"><span class="fl">Oder selbst schreiben</span><input type="text" id="w-t" maxlength="200" enterkeyhint="send" placeholder="z. B. Salzstangerl mitnehmen"></div>
       <button class="btn full" id="w-ok">Schicken</button>
-      <p class="small muted" style="margin-top:12px">Dein Partner bekommt keine Benachrichtigung, er sieht es beim Öffnen der App. Wenn es eilt oder bei Warnzeichen: gleich anrufen.</p>`);
-    const los = (t) => { if (!t) { $('#w-t').focus(); return; } wunschWeg(); state.planNotiz = Object.assign({}, state.planNotiz, { wunsch: `${Date.now()} ${t}` }); save(); closeSheet(); neuMitEntwurf(); toast(SY && SY.code() ? 'Geschickt' : 'Gespeichert, geht beim Abgleich mit'); };
+      <p class="small muted" style="margin-top:12px">${PU() && (state.planNotiz || {}).push ? 'Sein Handy bekommt eine Benachrichtigung. Sie kann sich verspäten.' : 'Dein Partner bekommt keine Benachrichtigung, er sieht es beim Öffnen der App.'} Wenn es eilt oder bei Warnzeichen: gleich anrufen.</p>`);
+    const los = (t) => { if (!t) { $('#w-t').focus(); return; } wunschWeg(); state.planNotiz = Object.assign({}, state.planNotiz, { wunsch: `${Date.now()} ${t}` }); save(); closeSheet(); neuMitEntwurf(); toast(SY && SY.code() ? 'Geschickt' : 'Gespeichert, geht beim Abgleich mit'); wunschMelden(t); };
     $('#w-ideen').onclick = (e) => { const x = e.target.closest('.chip'); if (x) los(x.dataset.v); };
     $('#w-ok').onclick = () => los($('#w-t').value.trim());
     $('#w-t').onkeydown = (e) => { if (e.key === 'Enter') $('#w-ok').click(); };
@@ -997,7 +1019,7 @@
       <p class="small muted center">Babybauch ist kein Medizinprodukt und ersetzt keine Beratung durch Ärztin oder Hebamme. Größen sind Durchschnittswerte.</p>`;
   }
   function vAbgleich() {
-    return kopf('Abgleich') + `${syKarte()}
+    return kopf('Abgleich') + `${syKarte()}${pushKarte()}
       <h3>${SY && SY.code() ? 'Abgleich per Datei (ohne Internet)' : 'Abgleich mit dem zweiten Handy'}</h3><div class="card">
         <p class="small"><b>1.</b> Hier „Senden“ und die Datei dem anderen schicken. <b>2.</b> Dort „Laden“. <b>3.</b> Dann umgekehrt.</p>
         <div class="quick" style="margin:0"><button class="btn sec" data-act="senden">${ic('export')} Senden</button><label class="btn sec">${DATEIFELD}${ic('import')} Laden</label></div>
@@ -1161,7 +1183,7 @@
     lk.hidden = false; $('#view').innerHTML = ''; $('#tabs').hidden = true;
     const go = async () => {
       $('#unok').disabled = true;
-      try { state = normalize(await decrypt(localStorage.getItem(ENC), $('#unpin').value)); merken(); lk.hidden = true; lk.innerHTML = ''; render(); if (SY) SY.runde(); }
+      try { state = normalize(await decrypt(localStorage.getItem(ENC), $('#unpin').value)); merken(); lk.hidden = true; lk.innerHTML = ''; render(); if (SY) SY.runde(); pushFrisch(); }
       catch (e) { $('#unerr').textContent = 'Falsche PIN.'; $('#unok').disabled = false; $('#unpin').select(); }
     };
     $('#unok').onclick = go; $('#unpin').onkeydown = (e) => { if (e.key === 'Enter') go(); };
@@ -1174,7 +1196,7 @@
   $('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; wocheSel = null; zuReiter(b.dataset.tab); };
   $('#view').addEventListener('click', async (ev) => {
     const rolle = ev.target.closest('#s-ro .chip');
-    if (rolle) { state.settings.rolle = rolle.dataset.v; save(); render(); return; }
+    if (rolle) { if (papa() && rolle.dataset.v !== 'papa') pushAus(); state.settings.rolle = rolle.dataset.v; save(); render(); return; }
     const chip = ev.target.closest('#tb-m .chip, #tb-s .chip, #nm-g .chip');
     if (chip) {
       if (chip.closest('#tb-s')) chip.classList.toggle('on');
@@ -1217,7 +1239,8 @@
       case 'fristdone': state.fristen[id] = b.checked; save(); neuMitEntwurf(); break;
       case 'termin': terminSheet(id); break;
       case 'ics': ics(); break;
-      case 'senden': download(`babybauch-abgleich-${papa() ? 'papa' : 'mama'}-${L.todayStr()}.txt`, JSON.stringify(L.paket(state, L.todayStr())), 'text/plain'); break;
+      case 'senden': { const pk = L.paket(state, L.todayStr()); delete pk.werte['gn|push']; delete pk.zeit['gn|push'];   // Anmeldung nie in die unverschlüsselte Datei
+        download(`babybauch-abgleich-${papa() ? 'papa' : 'mama'}-${L.todayStr()}.txt`, JSON.stringify(pk), 'text/plain'); break; }
       case 'trittstart': state.trittAktiv = { s: now, n: 0 }; save(); render(); break;
       case 'tritt': state.trittAktiv.n++; if (navigator.vibrate) navigator.vibrate(30);
         if (state.trittAktiv.n >= 10) { state.tritte.push(Object.assign({ e: now }, state.trittAktiv)); const d = (now - state.trittAktiv.s) / 1000; state.trittAktiv = null; toast(`10 Bewegungen in ${L.fmtDauer(d)} geschafft.`); }
@@ -1239,6 +1262,8 @@
       case 'nmdel': state.namen = state.namen.filter((x) => x.id !== id); save(); neuMitEntwurf(); break;
       case 'wneu': wunschSheet(); break;
       case 'wok': { const x = wunsch(); if (x) { state.planNotiz.wunschok = String(x.s); save(); neuMitEntwurf(); toast(SY && SY.code() ? 'Sie sieht, dass du es machst' : 'Gespeichert, geht beim Abgleich mit'); } break; }
+      case 'pu-an': b.disabled = true; try { pushMerken(await BabyPush.einschalten((state.planNotiz || {}).push)); toast('Eingeschaltet'); } catch (e) { toast('Nicht geklappt: ' + e.message); } neuMitEntwurf(); break;
+      case 'pu-aus': b.disabled = true; await pushAus(); save(); neuMitEntwurf(); toast('Ausgeschaltet'); break;
       case 'wfertig': wunschWeg(); save(); neuMitEntwurf(); break;
       case 'aneu': aufgabeSheet(); break;
       case 'adone': { const x = (state.aufgaben || []).find((y) => y.id === id); if (x) x.done = b.checked; save(); neuMitEntwurf(); break; }
@@ -1270,7 +1295,7 @@
       case 'sy-jetzt': { b.disabled = true; const n = await SY.runde(), s = SY.status();
         toast(s.art === 'ok' ? (n ? `${n} Änderung${n === 1 ? '' : 'en'} übernommen` : 'Alles aktuell') : 'Nicht geklappt: ' + (s.text || 'keine Verbindung')); render(); break; }
       case 'sy-ersetzen': if (confirm('Die Daten am Server passen nicht zu eurem Code (beschädigt oder überschrieben). Mit dem Stand von diesem Handy ersetzen?')) { b.disabled = true; await SY.ersetzen(); toast(SY.status().art === 'ok' ? 'Server-Stand ersetzt' : 'Nicht geklappt: ' + (SY.status().text || 'keine Verbindung')); render(); } break;
-      case 'sy-aus': if (confirm('Live-Abgleich auf diesem Handy beenden? Die Daten bleiben hier, sie werden nur nicht mehr abgeglichen.')) { SY.trennen(); render(); } break;
+      case 'sy-aus': if (confirm('Live-Abgleich auf diesem Handy beenden? Die Daten bleiben hier, sie werden nur nicht mehr abgeglichen.')) { if (papa()) pushAus(); SY.trennen(); render(); } break;
       case 'wipe': if (confirm('Wirklich ALLES löschen (inkl. Fotos)? Das geht nicht rückgängig.')) await allesLoeschen(); break;
     }
   });
@@ -1354,4 +1379,5 @@
   if (localStorage.getItem(ENC)) showLock();
   else { try { state = normalize(JSON.parse(localStorage.getItem(PLAIN))); } catch (e) { state = fresh(); } merken(); render(); }
   if (SY) SY.starten();
+  pushFrisch();
 })();

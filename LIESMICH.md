@@ -53,7 +53,8 @@ Kein Medizinprodukt. Größen sind Durchschnittswerte. Eltern-Kind-Pass-Fenster 
 
 **Aufbau**
 - Heute: Zeichnung der Woche, „SSW 24+0“, Resttage, Linie mit drei Dritteln, Zeile „Warnzeichen und Notruf“, nächster Termin, eine Sache für heute (überfällige Aufgabe, dann Nährstoffe, dann nächste Aufgabe), zwei Knöpfe. Papa sieht statt „eine Sache“ die Karte „Heute für sie“ und was sie unter „Was dir gerade hilft“ geschrieben hat.
-- „Ich brauch was“ (`wunschKarte`): Sie schickt einen Wunsch, beim Papa steht er ganz oben mit „Mach ich“, das sieht sie. Liegt in `planNotiz` (gn|wunsch, gn|wunschok), geht also über den normalen Abgleich. Keine Push-Nachricht.
+- „Ich brauch was“ (`wunschKarte`): Sie schickt einen Wunsch, beim Papa steht er ganz oben mit „Mach ich“, das sieht sie. Liegt in `planNotiz` (gn|wunsch, gn|wunschok), geht also über den normalen Abgleich. Benachrichtigung siehe unten.
+- Benachrichtigung aufs Papa-Handy (`push.js`, `sw.js`, `bote/worker.js`): Papa schaltet sie unter Mehr → Abgleich ein. Die Anmeldung seines Handys (gn|push) geht über den verschlüsselten Live-Abgleich zu ihr, nie in die Abgleich-Datei. Ihr Handy verschlüsselt den Wunsch und schickt ihn über den Boten (Cloudflare Worker, gratis, speichert nichts) an Apple/Google. Adresse des Boten steht in `BOTE` in `push.js`; leer = Funktion unsichtbar. Test: `node test/push.test.js`.
 - Warnzeichen: eigene Seite (`vWarn`) mit Anrufknöpfen oben, erreichbar von Heute, Mehr, Tritte, Wehen-Timer und Arzttermin. Nach der Geburt zeigt sie die Wochenbett-Warnzeichen.
 - Termine: „Jetzt dran“ zuerst, dann Kommendes, Früheres eingeklappt mit „Alle abhaken“ (fragt nach), Erledigtes ganz unten.
 - Wir: gemeinsame Aufgaben (wer, bis wann), „Vor dem Baby noch gemeinsam“, Momente. Läuft über den Abgleich (Schlüssel a, ad, mo, Liste zweisam).
