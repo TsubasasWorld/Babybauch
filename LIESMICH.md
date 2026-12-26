@@ -4,7 +4,7 @@ Private Web-App (PWA) für die Schwangerschaft. Läuft im Handy-Browser, lässt 
 
 ## Funktionen
 
-- **Heute:** SSW (z. B. 24+3), Tage bis zum Termin, Drittel und Monat, Babygröße als Vergleich (Obst/Gemüse) mit cm und Gramm, nächste Termine und Fristen, Mutterschutz-Countdown.
+- **Heute:** SSW (z. B. 24+3), Tage bis zum Termin, Drittel und Monat, Babygröße als Vergleich (Obst/Gemüse) mit cm und Gramm, nächste Termine und Fristen. Karte „Mutterschutz“ mit Datum und Tagen, antippen öffnet Beginn, Ende und die Fristen Arbeitgeber und Wochengeld.
 - **Woche für Woche (4–42):** Baby, Mama, Tipp der Woche, eigener Teil für den Partner.
 - **Termine & Fristen:** Eltern-Kind-Pass-Zeitfenster (Programm ab 1.10.2026) zum Abhaken, eigene Termine, Behördenwege Österreich (Arbeitgeber, Spitalsanmeldung, Papamonat, Wochengeld, Vaterschaft, Karenz, Kinderbetreuungsgeld).
 - **Werkzeuge:** Tritte zählen, Wehen-Timer mit 5-1-1-Hinweis, Gewichtskurve mit IOM-Empfehlung, Tagebuch (Stimmung, Beschwerden), Bauchfotos, Namensliste mit Herzen für Mama und Papa, Kliniktasche, Erstausstattung, Arzttermin (Fragen mit Antworten, dazu Beschwerden, Gewicht und Tagebuch-Notizen seit dem letzten Termin; Antworten werden geteilt, Schlüssel qa, der Rest bleibt privat).

@@ -63,7 +63,7 @@
 
   /* ---------- Wege: Werkzeug öffnen und zurück ---------- */
   let weg = [], schweigen = 0;   // weg: woher jedes offene Werkzeug kam (je ein Eintrag im Browser-Verlauf); schweigen: selbst ausgelöste Sprünge
-  function oeffne(t) { weg.push({ tab, tool }); tab = t === 'warn' ? tab : t.startsWith('m-') ? 'mehr' : 'tools'; tool = t; history.pushState({ tool: t }, ''); render(); }
+  function oeffne(t) { weg.push({ tab, tool }); tab = t === 'warn' || t === 'mutterschutz' ? tab : t.startsWith('m-') ? 'mehr' : 'tools'; tool = t; history.pushState({ tool: t }, ''); render(); }
   function zuReiter(t) { if (weg.length) { schweigen++; history.go(-weg.length); weg = []; } tab = t; tool = null; render(); }
 
   /* ---------- Speichern / Verschlüsseln (wie Zyklus-App) ---------- */
@@ -310,7 +310,6 @@
 
   function vGeboren() {
     const g = state.settings.geboren, alt = L.diff(g, L.todayStr());
-    const ms = L.mutterschutz(state.settings.et, g, state.settings.lang);
     const w = Math.floor(alt / 7), d = alt % 7;
     return `${papa() ? wunschKarte() : ''}<div class="held"><h1>${babyName()} ist da!</h1>
       <div class="sub">geboren am ${fmt(g, 'jahr')} · ${alt === 0 ? 'heute' : `${w ? w + ' Wo. ' : ''}${d} Tag${d === 1 ? '' : 'e'} alt`}</div></div>
@@ -318,9 +317,29 @@
       ${babyKnoepfe()}<button class="btn ghost full" style="margin-bottom:12px" data-act="tool" data-v="baby">Protokoll und Tagesübersicht ›</button>
       ${alt <= 56 ? `<div class="card row" data-act="tool" data-v="wochenbett"><div>${ic('home')} <b>Wochenbett: Woche ${w + 1} von etwa 8</b><div class="small muted">${papa() ? 'Warnzeichen bei ihr, und wie es dir geht' : 'Was normal ist, Warnzeichen, Hebammenbesuche'}</div></div><span class="muted">›</span></div>` : ''}
       ${papa() ? fuerSieKarte() + hilftKarte() : ''}
-      <div class="card"><h2>${papa() ? 'Ihre Schutzfrist' : 'Schutzfrist'}</h2><p>Mutterschutz bis <b>${fmt(ms.ende, 'jahr')}</b> ${ms.ende >= L.todayStr() ? `(${rel(L.diff(L.todayStr(), ms.ende))})` : ''}</p>
-      <p class="small muted">${state.settings.lang ? '12 Wochen (Früh-, Mehrlings- oder Kaiserschnittgeburt).' : '8 Wochen. Bei Früh-, Mehrlings- oder Kaiserschnittgeburt 12 Wochen: umstellen unter Mehr, Schwangerschaft und Geburt.'}</p></div>
+      ${mutterschutzKarte()}
       ${vNaechste()}`;
+  }
+
+  /* ---------- Mutterschutz: Karte auf „Heute“ und eigene Seite ---------- */
+  const msDaten = () => L.mutterschutz(state.settings.et, state.settings.geboren, state.settings.lang);
+  function mutterschutzKarte() {
+    const t = L.todayStr(), ms = msDaten(), geb = !!state.settings.geboren, ziel = geb ? ms.ende : ms.start, n = L.diff(t, ziel);
+    const lang = fmt(ziel, 'jahr'), tag = Math.abs(n) > 300 ? lang : lang.replace(/ \d{4}$/, ''), wort = papa() ? 'Ihr Mutterschutz' : 'Mutterschutz';
+    const [oben, gross] = geb ? [`${wort} bis`, tag] : n > 0 ? [`${wort} ab`, tag] : n === 0 ? [wort, 'beginnt heute'] : [papa() ? 'Sie ist im Mutterschutz seit' : 'Im Mutterschutz seit', tag];
+    return `<button class="ms" data-act="tool" data-v="mutterschutz"><span><span class="ms-l">${oben}</span><span class="ms-d">${gross}</span></span>${n > 0 ? `<span class="ms-n"><span class="ms-z">${n}</span><span class="ms-l">${n === 1 ? 'Tag' : 'Tage'} noch</span></span>` : ''}</button>`;
+  }
+  function vMutterschutz() {
+    const ms = msDaten(), geb = state.settings.geboren, zeile = (l, d, sub) => `<div class="row"><div>${l}${sub ? `<div class="small muted">${sub}</div>` : ''}</div><b class="ms-r">${fmt(d, 'jahr')}</b></div>`;
+    const fr = D.fristen.filter((f) => ['ag', 'wg'].includes(f.id));
+    return kopf(papa() ? 'Ihr Mutterschutz' : 'Mutterschutz') + `<div class="card">
+        ${zeile('Beginn', ms.start, '8 Wochen vor dem Termin')}
+        ${zeile('Errechneter Termin', state.settings.et)}
+        ${geb ? zeile('Geburt', geb) : ''}
+        ${zeile(geb ? 'Ende' : 'Voraussichtliches Ende', ms.ende, geb ? '' : 'richtet sich nach der tatsächlichen Geburt')}</div>
+      <p class="small muted">${state.settings.lang ? 'Nach der Geburt 12 Wochen (Früh-, Mehrlings- oder Kaiserschnittgeburt).' : 'Nach der Geburt 8 Wochen. Bei Früh-, Mehrlings- oder Kaiserschnittgeburt 12 Wochen: umstellen unter Mehr, Schwangerschaft und Geburt.'}</p>
+      <h3>Zu erledigen</h3><div class="card">${fr.map(fristZeile).join('')}</div>
+      <p class="small muted">Angaben laut oesterreich.gv.at, Stand Dezember 2026. Fristen im Einzelfall bei Krankenkasse oder Arbeiterkammer prüfen.</p>`;
   }
 
   function vNaechste(anzahl = 4, ab = 0) {
@@ -418,7 +437,7 @@
     const zahlen = `<div class="held-ssw">SSW ${s.label}</div><div class="held-rest">${leftTxt}</div>`;
     if (papa() && w) return `<div class="held kompakt"><div class="held-kopf">${bildKnopf(92)}<div>${zahlen}</div></div>
       ${zeile}<p class="held-txt small">${babyName()} ist so groß wie: <b>${esc(w.vgl)}</b> <span class="muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</span></p></div>`;
-    return `<div class="held">${bildKnopf(158)}
+    return `<div class="held">${bildKnopf(125)}
       ${zahlen}
       ${zeile}
       ${w ? `<p class="held-txt">${babyName()} ist so groß wie: <b>${esc(w.vgl)}</b><br><span class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</span></p>` : `<p class="held-txt">${esc(D.fruehe.baby)}<br><span class="small">${esc(D.fruehe.tipp)}</span></p>`}</div>`;
@@ -430,6 +449,7 @@
     if (papa()) {
       const n = papaOffen(), hilft = ((state.planNotiz || {}).mhilft || '').trim(), m = meineAufgaben().length;
       return `${wunschKarte()}${held()}
+        ${mutterschutzKarte()}
         ${s.weeks >= 36 ? `<button class="btn full los" data-act="tool" data-v="einsatz">${ic('car')} Es geht los</button>` : ''}
         ${fuerSieKarte()}
         ${hilft ? `<div class="eins fest"><span><span class="kpi-l">Was ihr gerade hilft</span><b>${esc(hilft)}</b></span></div>` : ''}
@@ -438,6 +458,7 @@
         ${einsTermin()}`;
     }
     return `${held()}
+      ${mutterschutzKarte()}
       ${wunschKarte()}
       ${einsTermin()}
       ${einsHeute()}
@@ -577,6 +598,7 @@
 
   function vTool(id) {
     if (id === 'warn') return vWarn();
+    if (id === 'mutterschutz') return vMutterschutz();
     if (id === 'm-abgleich') return vAbgleich();
     if (id === 'm-ssw') return vSchwanger();
     if (id === 'm-daten') return vDaten();
@@ -605,6 +627,11 @@
 
   // Vergangene, noch offene Untersuchungen (ohne solche mit Termin in der Zukunft)
   const ekpFrueher = () => { const t = L.todayStr(); return ekpListe().filter((x) => !x.done && x.to < t && !(x.datum && x.datum >= t)); };
+  // Frist zum Abhaken, in Termine & Fristen und auf der Seite Mutterschutz
+  function fristZeile(f) {
+    const d = fristDatum(f), done = !!state.fristen[f.id];
+    return `<div class="row check"><input type="checkbox" data-act="fristdone" data-id="${f.id}" ${done ? 'checked' : ''} aria-label="${esc(f.t)} erledigt"><span><b>${esc(f.t)}</b> ${f.papa && !papa() ? '<span class="badge">Papa</span>' : ''} ${!done && d < L.todayStr() ? '<span class="badge w">fällig</span>' : ''}<div class="small muted">${fristWann(f, d)}: ${esc(f.txt)}</div></span></div>`;
+  }
   function vTermine() {
     const t = L.todayStr(), alle = ekpListe(), frueher = ekpFrueher(), offen = alle.filter((x) => !x.done && !frueher.some((y) => y.id === x.id)).sort((a, b) => ((a.datum || a.from) < (b.datum || b.from) ? -1 : 1));
     const ez = (x) => `<div class="row check"><input type="checkbox" data-act="ekpdone" data-id="${x.id}" ${x.done ? 'checked' : ''} aria-label="${esc(x.t)} erledigt">
@@ -613,8 +640,7 @@
     const jetzt = offen.filter((x) => x.from <= t), spaeter2 = offen.filter((x) => x.from > t);
     const eigen = (x) => `<div class="row"><div data-act="termin" data-id="${x.id}" style="flex:1"><b>${esc(x.t)}</b><div class="small muted">${fmt(x.datum)}${x.zeit ? ', ' + x.zeit : ''}${x.notiz ? ' · ' + esc(x.notiz) : ''}</div></div>${x.datum < t ? '' : `<span class="small muted">${rel(L.diff(t, x.datum))}</span>`}</div>`;
     const own = state.termine.slice().sort((a, b) => (a.datum + (a.zeit || '') < b.datum + (b.zeit || '') ? -1 : 1)), kommt = own.filter((x) => x.datum >= t), war = own.filter((x) => x.datum < t).reverse();
-    const fz = (f) => { const d = fristDatum(f), done = !!state.fristen[f.id];
-      return `<div class="row check"><input type="checkbox" data-act="fristdone" data-id="${f.id}" ${done ? 'checked' : ''} aria-label="${esc(f.t)} erledigt"><span><b>${esc(f.t)}</b> ${f.papa && !papa() ? '<span class="badge">Papa</span>' : ''} ${!done && d < t ? '<span class="badge w">fällig</span>' : ''}<div class="small muted">${fristWann(f, d)}: ${esc(f.txt)}</div></span></div>`; };
+    const fz = fristZeile;
     const fr = D.fristen.slice().sort((a, b) => (fristDatum(a) < fristDatum(b) ? -1 : 1)), frOffen = fr.filter((f) => !state.fristen[f.id]);
     const faellig = frOffen.filter((f) => fristDatum(f) < t), kommen = frOffen.filter((f) => fristDatum(f) >= t);
     const deine = papa() ? kommen.filter((f) => f.papa) : [], andere = kommen.filter((f) => !papa() || !f.papa);
