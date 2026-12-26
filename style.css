@@ -231,6 +231,8 @@ details summary { cursor: pointer; padding: 10px 0; min-height: 44px; }
 .fig .ding { fill: none; stroke: color-mix(in srgb, var(--accent) 34%, var(--bg)); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .fig .scheibe { fill: color-mix(in srgb, var(--accent) 20%, var(--bg)); }
 .fig .kissen { fill: var(--card); }
+.fig .papa .nah { fill: color-mix(in srgb, var(--accent) 58%, var(--mar)); }
+.fig .band { fill: none; stroke: var(--mar); stroke-width: 3; stroke-linecap: round; }
 .fig .boden { stroke: var(--line); stroke-width: 2; stroke-linecap: round; }
 .fig .pf { fill: none; stroke: var(--mar); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .uebl { display: grid; gap: 12px; margin: 16px 0 20px; }

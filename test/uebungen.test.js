@@ -5,10 +5,13 @@ t('Jede Übung ist vollständig und hat eine Quelle', () => alle.forEach(([k, u]
 t('Bereiche kennen nur vorhandene Übungen und Quellen', () => X.B.forEach((b) => { b.ab.forEach((a) => a.x.forEach((x) => assert(ids.has(x), x))); (b.extra || []).forEach((x) => assert(ids.has(x), x)); b.iq.concat(b.mq).forEach((q) => assert(X.Q[q], q)); }));
 t('Alle Übungen kommen vor', () => { const da = new Set(X.B.flatMap((b) => b.ab.flatMap((a) => a.x).concat(b.extra || []))); ids.forEach((k) => assert(da.has(k), k)); });
 t('Textquellen vorhanden', () => Object.entries(X.T).filter(([k]) => /Q$/.test(k)).forEach(([k, v]) => v.forEach((q) => assert(X.Q[q], k))));
-t('Bei Beckenschmerzen fallen Gesäß und Schrittstellung weg', () => { const l = X.liste(X.B[1].ab[0].x, true); assert(!l.includes('gesaess') && !l.includes('schritt')); assert.strictEqual(l.length, 5); });
+t('Bei Beckenschmerzen fallen Gesäß und Schrittstellung weg', () => { const l = X.liste(X.B.find((b) => b.id === 'huefte').ab[0].x, true); assert(!l.includes('gesaess') && !l.includes('schritt')); assert.strictEqual(l.length, 5); });
 t('Nach der Geburt bleiben nur die passenden', () => assert.deepStrictEqual(X.liste(['halten', 'impulse', 'unterarm', 'katze'], false, true), ['halten', 'impulse']));
-t('Yoga dauert etwa 10 Minuten', () => { const m = X.dauer(X.B[0].ab[0].x) / 60; assert(m > 8 && m < 11.5, m); });
+t('Yoga dauert etwa 10 Minuten', () => { const m = X.dauer(X.B.find((b) => b.id === 'yoga').ab[0].x) / 60; assert(m > 8 && m < 11.5, m); });
 t('Seitenwechsel und Wiederholungen', () => { const s = X.schritte(['seitsitz']); assert.deepStrictEqual(s.map((x) => x.t), ['vor', 'tun', 'wechsel', 'tun']); assert.strictEqual(X.schritte(['halten'], 1).filter((x) => x.t === 'tun').length, 10); assert.strictEqual(X.schritte(['halten'], 2).filter((x) => x.t === 'tun').length, 20); });
+t('Gruppen enthalten jeden Bereich genau einmal', () => assert.deepStrictEqual(X.G.flatMap((g) => g[1]).sort(), X.B.map((b) => b.id).sort()));
+t('Bei Beckenschmerzen: Muschel und Hüftdruck weg, im Vierfüßler nur der Arm', () => { assert(!X.liste(X.B.find((b) => b.id === 'kraft').ab[0].x, true).includes('muschel')); assert.strictEqual(X.U.hueftdruck.sym, 0); assert(!/Bein/.test(X.schritte(['armbein'], 1, true).map((x) => x.ansage).join())); });
+t('Zu zweit steht bei jedem Schritt, wer dran ist', () => ['zuzweit', 'schultern', 'kreuzkreise', 'tanz', 'hueftdruck'].forEach((k) => X.U[k].s.forEach((s) => assert(/^(Mama|Papa|Beide): /.test(s), k))));
 t('Figuren ohne Rechenfehler', () => Object.keys(X.F).forEach((f) => ['A', 'B'].forEach((p) => [true, false].forEach((b) => assert(!/NaN|undefined/.test(X.svg(f, p, b)), f)))));
 t('Nichts Unbelegtes oder Ausgeschlossenes', () => alle.forEach(([k, u]) => assert(!/öffnet das Becken|leichtere Geburt|Harnstrahl/.test(JSON.stringify(u)), k)));
 t('Im Offline-Speicher und in index.html', () => ['sw.js', 'index.html'].forEach((f) => assert(fs.readFileSync(path.join(__dirname, '..', f), 'utf8').includes('uebungen.js'), f)));

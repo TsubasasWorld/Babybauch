@@ -595,14 +595,17 @@
   const uListe = (xs) => `<ul>${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const uFach = (k, titel, html, auf, sub) => `<details class="fach" data-k="${k}"${auf ? ' open' : ''}><summary><span><b>${titel}</b>${sub ? `<span class="small muted">${sub}</span>` : ''}</span></summary><div class="innen">${html}</div></details>`;
   const uIds = (b, a) => UE.liste(a.x, ueb().becken, !!state.settings.geboren);
-  const uMin = (ids) => Math.max(1, Math.round(UE.dauer(ids, ueb().stufe) / 60));
-  const uFig = (id, f, um) => `<div class="figur">${UE.svg(UE.U[id].fig, f, !state.settings.geboren, um)}</div>`;
-  const uDauer = (u0) => { const u = UE.fassung(u0, ueb().stufe); return u.takt ? `${u.wdh}-mal${u.stufen && u.wdh * u.takt[0][1] > 10 ? `, ${u.takt[0][1]} Sekunden halten` : ''}` : u.sek ? `${u.sek >= 60 ? (u.sek / 60) + (u.sek === 60 ? ' Minute' : ' Minuten') : u.sek + ' Sekunden'}${u.seite ? ' je Seite' : ''}` : 'im Alltag'; };
+  const uMin = (ids) => Math.max(1, Math.round(UE.dauer(ids, ueb().stufe, ueb().becken) / 60));
+  const uU = (id) => UE.fassung(UE.U[id], ueb().stufe, ueb().becken);
+  const uFig = (id, f, um) => `<div class="figur">${UE.svg(uU(id).fig, f, !state.settings.geboren, um)}</div>`;
+  const uDauer = (u) => { return u.takt ? `${u.wdh}-mal${u.stufen && u.wdh * u.takt[0][1] > 10 ? `, ${u.takt[0][1]} Sekunden halten` : ''}` : u.sek ? `${u.sek >= 60 ? (u.sek / 60) + (u.sek === 60 ? ' Minute' : ' Minuten') : u.sek + ' Sekunden'}${u.seite ? ' je Seite' : ''}` : 'im Alltag'; };
   function vUeben() {
-    const geb = !!state.settings.geboren, bs = UE.B.filter((b) => !geb || b.id === 'becken'), figur = { yoga: 'palme', huefte: 'ball', ruecken: 'katze', becken: 'seitlage' };
-    return `<h1>Übungen</h1><p>${papa() ? 'Für sie geschrieben. Du kannst mitmachen, ansagen oder daneben sein, wenn sie Halt braucht.' : geb ? 'Nach der Geburt fängst du beim Beckenboden an, ganz sanft.' : 'Ruhig atmen und nur so weit gehen, wie es angenehm ist.'}</p>
-      <div class="uebl">${bs.map((b) => `<button class="uebk" data-act="tool" data-v="u-${b.id}">${uFig2(figur[b.id])}<span><b>${b.n}</b><span class="small">${geb ? 'Sanft beginnen, nach der Geburt' : b.k}</span><span class="small muted">${b.ab.length > 1 ? 'ab ' : 'etwa '}${uMin(uIds(b, b.ab[0]))} ${uMin(uIds(b, b.ab[0])) === 1 ? 'Minute' : 'Minuten'}</span></span></button>`).join('')}</div>
-      ${geb ? '<p class="small muted">Yoga, Hüfte und Rücken waren für die Schwangerschaft gedacht. Womit du jetzt weitermachst, sagt dir die Hebamme oder ein Rückbildungskurs.</p>' : ''}
+    const geb = !!state.settings.geboren, figur = { yoga: 'palme', huefte: 'ball', kraft: 'aufstehen', dehnen: 'wade', ruecken: 'katze', becken: 'seitlage', zweit: 'tanz', geburt: 'wiegen' };
+    const karte = (id) => { const b = UE.B.find((x) => x.id === id), min = uMin(uIds(b, b.ab[0])); return `<button class="uebk" data-act="tool" data-v="u-${id}">${uFig2(figur[id])}<span><b>${b.n}</b><span class="small">${geb ? 'Sanft beginnen, nach der Geburt' : b.k}</span><span class="small muted">${b.ab.length > 1 ? 'ab ' : 'etwa '}${min} ${min === 1 ? 'Minute' : 'Minuten'}</span></span></button>`; };
+    const nachGeburt = ['becken'], gruppen = geb ? [['', nachGeburt]] : papa() ? [UE.G[2], UE.G[0], UE.G[1]] : UE.G;   // beim Papa steht „zu zweit“ oben
+    return `<h1>Übungen</h1><p>${papa() && !geb ? 'Oben findest du, was ihr zu zweit macht. Beim Rest kannst du mitmachen, ansagen oder ihr Halt geben.' : geb ? (papa() ? 'Nach der Geburt fängt sie beim Beckenboden an, ganz sanft.' : 'Nach der Geburt fängst du beim Beckenboden an, ganz sanft.') : 'Ruhig atmen und nur so weit gehen, wie es angenehm ist.'}</p>
+      ${gruppen.map(([t, ids]) => `${t ? `<h3>${t}</h3>` : ''}<div class="uebl">${ids.map(karte).join('')}</div>`).join('')}
+      ${geb ? '<p class="small muted">Die anderen Übungen waren für die Schwangerschaft gedacht. Womit du jetzt weitermachst, sagt dir die Hebamme oder ein Rückbildungskurs.</p>' : ''}
       <button class="warnzeile" data-act="tool" data-v="u-stopp">${ic('ask')}<span>Vorher fragen, wann aufhören?</span><span aria-hidden="true">›</span></button>`;
   }
   const uFig2 = (f) => `<span class="figur">${UE.svg(f, 'B', !state.settings.geboren)}</span>`;
@@ -610,8 +613,8 @@
   function vUebBereich(id) {
     const b = UE.B.find((x) => x.id === id), geb = !!state.settings.geboren, T = UE.T, p = papa(), becken = !!ueb().becken; if (!b || (geb && id !== 'becken')) return vUeben();
     const alle = [...new Set(b.ab.flatMap((a) => a.x).concat(b.extra || []))].filter((x) => !geb || UE.U[x].nach), gut = UE.liste(alle, becken, geb), raus = alle.filter((x) => !gut.includes(x));
-    const los = b.ab.map((a, i) => `<button class="btn ${i ? 'sec' : ''} full" data-act="ulos" data-v="${id}:${i}">${esc(a.n)} · ${uMin(uIds(b, a))} Min.</button>`).join('');
-    const eine = (x) => { const u = UE.U[x]; return uFach('u-' + x, esc(u.n), `<div class="figpaar">${uFig(x, 'A')}${uFig(x, 'B')}</div><ol>${u.s.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+    const los = b.ab.map((a, i) => (!uIds(b, a).length ? '' : `<button class="btn ${i ? 'sec' : ''} full" data-act="ulos" data-v="${id}:${i}">${esc(a.n)} · ${uMin(uIds(b, a))} Min.</button>`)).join('');
+    const eine = (x) => { const u = uU(x); return uFach('u-' + x, esc(u.n), `<div class="figpaar">${uFig(x, 'A')}${uFig(x, 'B')}</div><ol>${u.s.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       ${geb ? '' : `<p><b>Mit großem Bauch:</b> ${esc(u.b)}</p>`}<p><b>Achte darauf:</b> ${esc(u.a)}</p>${u.takt || u.sek || u.stufen ? `<button class="btn sec full" data-act="ulos" data-v="${x}">Nur diese Übung</button>` : ''}${uQ(u.q)}`, false, `${esc(u.w)} · ${uDauer(u)}`); };
     return kopf(b.n) + `<p>${esc(geb ? T.nach[0] : b.intro)}</p>
       ${id === 'ruecken' ? `<div class="card tip"><p>${esc(T.rueckenAnruf)}</p>${uQ(T.rueckenAnrufQ)}</div>${p ? `<h3>Das kannst du tun</h3>${uListe(T.partner)}` : ''}<h3>Schnelle Hilfe</h3>${uListe(T.sofortRuecken)}<h3>Übungen</h3>` : ''}
@@ -625,7 +628,7 @@
       ${id === 'becken' ? (geb ? uFach('u-nach', 'Nach der Geburt', uListe(T.nach.slice(1)) + uQ(T.nachQ)) : uFach('u-damm', 'Dammmassage ab Woche 34', uListe(T.damm) + uQ(T.dammQ)) + uFach('u-nach', 'Nach der Geburt', uListe(T.nach) + uQ(T.nachQ))) + uFach('u-physio', 'Wann zur Ärztin oder Physiotherapie', uListe(T.physio) + uQ(T.physioQ)) : ''}
       ${uFach('u-meiden', 'Was du besser lässt', uListe(b.meiden.filter((x) => !geb || !/Woche|Drittel/.test(x))) + uQ(b.mq))}</div>
       <button class="warnzeile" data-act="tool" data-v="u-stopp">${ic('ask')}<span>Vorher fragen, wann aufhören?</span><span aria-hidden="true">›</span></button>
-      ${uQ(b.iq)}<p class="small muted">Recherche vom 26.12.2026. Ersetzt keine Hebamme und keine Physiotherapie.</p>`;
+      ${uQ(b.iq)}<p class="small muted">Recherche vom 26.12.2026. Manche Zeiten und Wiederholungen sind unser Vorschlag. Ersetzt keine Hebamme und keine Physiotherapie.</p>`;
   }
   function vUebStopp() {
     const T = UE.T, geb = !!state.settings.geboren;
@@ -640,7 +643,7 @@
   async function wachBleiben() { try { if (navigator.wakeLock && !wach) { wach = await navigator.wakeLock.request('screen'); wach.addEventListener('release', () => { wach = null; }); if (!lauf) wach.release(); } } catch (e) { wach = null; } }
   function laufEnde() { if (!lauf) return; lauf = null; if (wach) { wach.release().catch(() => {}); wach = null; } }
   function laufStart(v) {
-    const [id, i] = v.split(':'), b = UE.B.find((x) => x.id === id), ids = i != null && b ? uIds(b, b.ab[+i]) : [id], st = UE.schritte(ids, state.settings.geboren ? 1 : ueb().stufe); if (!st.length) return;
+    const [id, i] = v.split(':'), b = UE.B.find((x) => x.id === id), ids = i != null && b ? uIds(b, b.ab[+i]) : [id], st = UE.schritte(ids, state.settings.geboren ? 1 : ueb().stufe, ueb().becken); if (!st.length) return;
     try { tonK = tonK || new (window.AudioContext || window.webkitAudioContext)(); tonK.resume(); } catch (e) { tonK = null; }
     lauf = { st, i: 0, n: ids.length, name: i != null ? b.ab[+i].n : UE.U[id].n, ende: Date.now() + st[0].sek * 1000, rest: null }; wachBleiben(); oeffne('u-los');
   }
@@ -654,7 +657,7 @@
   function vLauf() {
     const x = lauf.st[lauf.i];
     if (!x) return `<div class="lauf"><div class="lauf-kopf"><b>${esc(lauf.name)}</b></div><div class="lauf-mitte"><h1>Geschafft!</h1><p>Trink einen Schluck und bleib noch kurz sitzen.</p></div><button class="btn full" data-act="back">Fertig</button></div>`;
-    const u = UE.U[x.id], ruhe = x.t !== 'tun';
+    const u = uU(x.id), ruhe = x.t !== 'tun';
     return `<div class="lauf"><div class="lauf-kopf"><button class="btn sm ghost" data-act="back">Beenden</button><span class="small muted">Übung ${x.i + 1} von ${lauf.n}</span><button class="btn sm ghost" data-act="uton" aria-pressed="${ueb().ton !== false}">${ueb().ton === false ? 'Ton aus' : 'Ton an'}</button></div>
       <div class="lauf-balken">${Array.from({ length: lauf.n }, (_, k) => `<i class="${k < x.i ? 'fertig' : k === x.i ? 'jetzt' : ''}"></i>`).join('')}</div>
       <div class="lauf-mitte">${uFig(x.id, x.f || 'A', x.s === 1)}<h1>${esc(u.n)}</h1>

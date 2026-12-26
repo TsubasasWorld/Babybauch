@@ -1,8 +1,9 @@
-/* Übungen für die Schwangerschaft: Yoga, Hüfte, Rücken, Beckenboden. Dazu die gezeichneten Figuren.
+/* Übungen für die Schwangerschaft: Yoga, Hüfte, Kraft, Dehnen, Rücken, Beckenboden, zu zweit, Geburt. Dazu die gezeichneten Figuren.
    Recherche 26.12.2026 (Quellen je Übung in q). Eigene Texte und Zeichnungen, nichts übernommen.
    Bewusst weggelassen: Rückenlage, Bauchlage, tiefe Hocke, Umkehrhaltungen, Hohlkreuz, Üben mit dem Harnstrahl.
    Nicht versprechen: „öffnet das Becken“, „leichtere Geburt“ (nicht belegt).
    takt = [Ansage, Sekunden, Figur A|B], wdh = Wiederholungen, sek = einmal halten, seite = beide Seiten,
+   mild = sanftere Fassung bei Schmerzen an Schambein oder Becken, ansage = eigener Text beim Halten,
    sym = 0: bei Schmerzen an Schambein oder Becken weglassen, nach = auch nach der Geburt. */
 (function (root) {
   const Q = {
@@ -37,6 +38,24 @@
     gvnach: { t: 'gesundheit.gv.at: Sport nach der Geburt', u: 'https://www.gesundheit.gv.at/leben/eltern/nach-der-geburt/sport-nach-der-geburt.html' },
     gvbb: { t: 'gesundheit.gv.at: Beckenboden-Übungen', u: 'https://www.gesundheit.gv.at/leben/eltern/nach-der-geburt/beckenboden-uebungen.html' },
     damm: { t: 'Cambridge (NHS): Dammmassage', u: 'https://www.cuh.nhs.uk/patient-information/antenatal-perineal-massage-explained/' },
+    bathkraft: { t: 'RUH Bath (NHS): Kräftigung in der Schwangerschaft, 2024', u: 'https://www.ruh.nhs.uk/patients/patient_information/PHY086_Pregnancy_Strengthening_Exercises.pdf' },
+    georgekurs: { t: 'St George’s (NHS): Übungskurs in der Schwangerschaft, 2025', u: 'https://www.stgeorges.nhs.uk/wp-content/uploads/2025/03/MAT_PEC.pdf' },
+    torbay: { t: 'Torbay (NHS): Übungen in der Schwangerschaft, 2024', u: 'https://www.torbayandsouthdevon.nhs.uk/uploads/25836.pdf' },
+    pogpring: { t: 'POGP: Beckenringschmerz, 2023', u: 'https://thepogp.co.uk/_userfiles/pages/files/resources/23xxxpogppelvic_girdle_pain_final.pdf' },
+    oxford: { t: 'Oxford (NHS): Beckenschmerz, 2025', u: 'https://www.ouh.nhs.uk/media/jm4omt4w/103503pain.pdf' },
+    krampf: { t: 'NHS: Wadenkrämpfe', u: 'https://www.nhs.uk/conditions/leg-cramps/' },
+    southampton: { t: 'Southampton (NHS): Karpaltunnel in der Schwangerschaft, 2024', u: 'https://www.uhs.nhs.uk/Media/UHS-website-2019/Patientinformation/Pregnancyandbirth/Carpal-tunnel-syndrome-during-pregnancy-703-PIL.pdf' },
+    lothian: { t: 'NHS Lothian: Der Körper in der Schwangerschaft, 2023', u: 'https://services.nhslothian.scot/womanshealthphysiotherapy/wp-content/uploads/sites/152/2024/12/Care-of-the-body-in-pregnancy-V5.1-A4-leaflet-1.pdf' },
+    pogpbirth: { t: 'POGP: Fit für die Geburt, 2024', u: 'https://thepogp.co.uk/_userfiles/pages/files/resources/23xxxx_pogpffbirth_final_1.pdf' },
+    hseatmen: { t: 'HSE Irland: Atmen und entspannen, 2023', u: 'https://hse.ie/pregnancy-birth/labour/preparing/breathing-self-help-techniques/' },
+    hseaufrecht: { t: 'HSE Irland: Aufrechte Haltungen, 2023', u: 'https://www.hse.ie/pregnancy-birth/labour/preparing/staying-active-upright-positions/' },
+    nhsball: { t: 'NHS: Der Geburtsball', u: 'https://www.nhs.uk/start-for-life/pregnancy/preparing-for-labour-and-birth/how-to-use-a-birthing-ball' },
+    southtees: { t: 'South Tees (NHS): Beckenringschmerz, 2023', u: 'https://www.southtees.nhs.uk/resources/pelvic-girdle-pain-in-pregnancy/' },
+    camden: { t: 'Camden: Massagegriffe einer Massagetherapeutin', u: 'https://families.camden.gov.uk/documents/418/Massage_Techniques_2.pdf' },
+    berkgeburt: { t: 'Royal Berkshire (NHS): Haltungen für die Geburt, 2024', u: 'https://royalberkshire.nhs.uk/media/ykul0pto/biomechanics-for-birth-patient.pdf' },
+    massage: { t: 'Cochrane: Massage während der Wehen, 2018', u: 'https://www.cochrane.org/de/CD009290/massage-reflexzonentherapie-und-andere-manuelle-formen-der-schmerztherapie-wahrend-der-wehen' },
+    uw: { t: 'UW Medicine: Erleichterung in den Wehen, 2017', u: 'https://healthonline.washington.edu/sites/default/files/record_pdfs/BB1-pp55-56-Comfort-Measures-Labor.pdf' },
+    nhspartner: { t: 'NHS: Tipps für die Begleitperson', u: 'https://www.nhs.uk/pregnancy/labour-and-birth/what-happens/tips-for-your-birth-partner/' },
     dammc: { t: 'Cochrane: Dammmassage', u: 'https://www.cochrane.org/CD005123/PREG_perineal-massage-towards-end-pregnancy-reduce-perineal-trauma' },
   };
 
@@ -50,7 +69,38 @@
   const liegt = (x) => Object.assign({ huefte: [76, 92], schulter: [126, 88], kopf: [149, 86], dreh: 85, beinH: { knie: [44, 108], fuss: [8, 98], zehe: [-3, 102] }, bein: { knie: [50, 122], fuss: [13, 118], zehe: [3, 124] }, arm: { ell: [120, 113], hand: [100, 117] }, armH: { ell: [144, 110], hand: [160, 100] } }, x);
   const LIEGE = { matte: 'M-8 62H176Q184 62 184 70V138Q184 146 176 146H-8Q-16 146 -16 138V70Q-16 62 -8 62Z', kissen: 'M138 68H172V106H138ZM22 104H52V120H22Z', blick: [-22, 6, 212] };
   const SV = 'M58 114H122M62 114V152M118 114V152M62 114V58H118V114';
+  const HOCKER = 'M50 117H96M53 117V152M93 117V152', HOCKER2 = 'M84 117H130M87 117V152M127 117V152', WANDR = 'M152 -40V153';
+  const amHocker = { huefte: [104, 107], schulter: [106, 57], kopf: [108, 34], bein: { knie: [143, 104], fuss: [142, 146] }, arm: { hand: [130, 90] } };
+  const lehnt = { kreis: [[126, 121, 30]], huefte: [52, 107], schulter: [98, 88], kopf: [117, 77], dreh: 60, bein: { knie: [54, 146], fuss: [16, 149], zehe: [5, 150] }, arm: { ell: [112, 100], hand: [134, 90] } };
+  const kniet = (hand) => ({ vorn: 1, huefte: [2, 106], schulter: [12, 57], kopf: [17, 34], bein: { knie: [4, 146], fuss: [-34, 149], zehe: [-45, 150] }, arm: { hand } });
+  const sitztHinten = (hand) => ({ vorn: 1, huefte: [38, 107], schulter: [46, 58], kopf: [51, 35], bein: { knie: [77, 106], fuss: [74, 146], zehe: [84, 150] }, arm: { hand } });
+  const stehtHinten = (hand) => ({ vorn: 1, huefte: [64, 68], schulter: [70, 19], kopf: [75, -4], bein: { fuss: [60, 146] }, arm: { hand } });
+  const tanzt = (d) => ({ huefte: [64 + d, 68], schulter: [68 + d * 1.6, 19], kopf: [72 + d * 1.8, -4], bein: { fuss: [62, 146] }, arm: { hand: [110 + d, 18] }, zwei: { um: 196, huefte: [66 - d, 68], schulter: [68 - d * 1.6, 18], kopf: [71 - d * 1.8, -6], bein: { fuss: [64, 146] }, arm: { hand: [104 - d, 50] } } });
+  const beugt = { huefte: [46, 72], schulter: [95, 70], kopf: [118, 72], dreh: 90, bogen: [0, 2], bein: { fuss: [60, 146] }, arm: { hand: [144, 62] } };
+  const drueckt = (hand) => ({ vorn: 1, huefte: [-4, 70], schulter: [6, 22], kopf: [11, 0], bein: { fuss: [-8, 146] }, arm: { hand } });
   const F = {
+    streichen: { ding: 'M14 117H60M17 117V152M57 117V152' + HOCKER2, A: Object.assign({}, amHocker, { zwei: sitztHinten([92, 60]) }), B: Object.assign({}, amHocker, { zwei: sitztHinten([90, 86]), pfeil: 'M152 58v28m-6-7 6 7 6-7' }) },
+    schultern: { blick: [-10, -36, 200], ding: HOCKER2, A: Object.assign({}, amHocker, { zwei: stehtHinten([102, 50]) }), B: Object.assign({}, amHocker, { zwei: stehtHinten([110, 53]), pfeil: 'M126 40q12-10 24 0m-1-9 1 9-9 1' }) },
+    kreuz: { blick: [-54, 4, 220], A: Object.assign({}, lehnt, { zwei: kniet([50, 88]) }), B: Object.assign({}, lehnt, { zwei: kniet([47, 97]), pfeil: 'M42 62a11 11 0 1 1 15 7m9 0-9 0 2-9' }) },
+    tanz: { blick: STEH, A: tanzt(0), B: Object.assign(tanzt(6), { pfeil: 'M80 -36Q98 -44 116 -36m-5-8 5 8-9 2M85 -44l-5 8 9 2' }) },
+    hueftdruck: { blick: [-56, -36, 252], ding: TISCH, A: Object.assign({}, beugt, { zwei: drueckt([32, 58]) }), B: Object.assign({}, beugt, { zwei: drueckt([40, 66]), pfeil: 'M34 28L48 46m1-9-1 9-9-2' }) },
+    verkehrt: { ding: 'M50 117H100M53 117V152M97 117V152M99 117L107 66', A: { huefte: [66, 107], schulter: [76, 58], kopf: [83, 36], bein: { knie: [103, 112], fuss: [96, 146] }, arm: { hand: [106, 68] } }, B: { huefte: [64, 107], schulter: [84, 63], kopf: [101, 50], dreh: 40, bein: { knie: [103, 112], fuss: [96, 146] }, arm: { ell: [88, 87], hand: [109, 70], finger: [114, 66] } } },
+    abstand: { blick: HOCH, ding: SV, A: sitztVorn({ armH: { ell: [66, 76], hand: [72, 100] }, armV: { ell: [114, 76], hand: [108, 100] } }), B: sitztVorn({ armH: { ell: [62, 76], hand: [62, 100] }, armV: { ell: [118, 76], hand: [118, 100] }, bein: { knie: [56, 109], fuss: [58, 146], zehe: [51, 150] }, bein2: { knie: [124, 109], fuss: [122, 146], zehe: [129, 150] }, pfeil: 'M38 109H18m7-6-7 6 7 6M142 109h20m-7-6 7 6-7 6' }) },
+    aufstehen: { blick: HOCH, ding: STUHL, A: { huefte: [72, 107], schulter: [95, 63], kopf: [108, 44], dreh: 25, bein: { knie: [110, 104], fuss: [98, 146] }, arm: { hand: [116, 98] } }, B: { huefte: [94, 68], schulter: [96, 18], kopf: [98, -5], bein: { fuss: [98, 146] }, arm: { hand: [108, 65] }, pfeil: 'M150 84V52m-6 7 6-7 6 7' } },
+    wandstuetz: { blick: STEH, ding: WANDR, A: { huefte: [92, 71], schulter: [104, 23], kopf: [111, 1], bein: { fuss: [74, 146] }, arm: { hand: [147, 32], finger: [148, 22] } }, B: { huefte: [100, 72], schulter: [120, 27], kopf: [130, 6], bein: { fuss: [74, 146] }, arm: { ell: [128, 51], hand: [147, 34], finger: [148, 24] }, pfeil: 'M56 40h26m-7-6 7 6-7 6' } },
+    rudern: { ding: STUHL, A: sitz({ arm: { hand: [116, 80] }, band: 'M116 81L110 148' }), B: sitz({ arm: { ell: [54, 75], hand: [78, 82] }, band: 'M79 83L110 148', pfeil: 'M124 72H98m7-6-7 6 7 6' }) },
+    bogen: { ding: STUHL, A: sitz({ arm: { hand: [120, 54] }, armH: { hand: [120, 57] } }), B: sitz({ arm: { ell: [48, 61], hand: [72, 60], finger: [78, 59] }, armH: { hand: [120, 54] }, pfeil: 'M136 34H110m7-6-7 6 7 6' }) },
+    zehen: { blick: STEH, ding: 'M136 72H178M140 72V152M174 72V152', A: { huefte: [92, 69], schulter: [94, 19], kopf: [97, -4], bein: { fuss: [90, 146] }, arm: { hand: [137, 62] } }, B: { huefte: [94, 59], schulter: [96, 9], kopf: [99, -14], bein: { fuss: [92, 136], zehe: [102, 149] }, arm: { hand: [138, 62] }, pfeil: 'M44 76V46m-6 7 6-7 6 7' } },
+    armbein: { blick: [-42, 0, 210], A: vier({}), B: vier({ arm: { hand: [154, 90] }, armH: { ell: [107, 124], hand: [106, 147], finger: [116, 150] }, beinH: { knie: [17, 106], fuss: [-22, 104], zehe: [-33, 108] }, kopf: [128, 100] }) },
+    vierarm: { blick: [-10, 0, 180], A: vier({}), B: vier({ arm: { hand: [154, 90] }, armH: { ell: [107, 124], hand: [106, 147], finger: [116, 150] }, kopf: [128, 100] }) },
+    muschel: Object.assign({}, LIEGE, { kissen: 'M138 68H172V106H138Z', A: liegt({ beinH: { knie: [42, 112], fuss: [12, 114], zehe: [2, 118] } }), B: liegt({ beinH: { knie: [42, 112], fuss: [12, 114], zehe: [2, 118] }, bein: { knie: [64, 130], fuss: [27, 120], zehe: [16, 125] }, pfeil: 'M40 128v12m-5-5 5 5 5-5' }) }),
+    wade: { blick: STEH, ding: WANDR, A: { huefte: [100, 69], schulter: [106, 20], kopf: [111, -3], bein: { fuss: [96, 146] }, arm: { hand: [147, 36], finger: [148, 26] } }, B: { huefte: [96, 76], schulter: [111, 29], kopf: [119, 7], beinH: { fuss: [116, 146] }, bein: { fuss: [54, 146], zehe: [67, 150] }, arm: { hand: [147, 40], finger: [148, 30] }, pfeil: 'M30 118v22m-6-7 6 7 6-7' } },
+    brust: { ding: HOCKER, A: sitz({ arm: { hand: [120, 54] }, schulter: [75, 58], kopf: [82, 37], dreh: 20, bogen: [-5, 0] }), B: sitz({ arm: { ell: [54, 75], hand: [44, 98], finger: [40, 104] }, pfeil: 'M22 76v24m-6-7 6 7 6-7' }) },
+    drehung: { blick: HOCH, ding: SV, A: sitztVorn({ vorne: 1, armH: { ell: [70, 72], hand: [97, 60] }, armV: { ell: [110, 72], hand: [83, 60] } }), B: sitztVorn({ vorne: 1, schulter: [95, 50], kopf: [102, 27], armH: { ell: [80, 73], hand: [106, 62] }, armV: { ell: [117, 70], hand: [92, 60] }, pfeil: 'M66 4Q92 -12 122 4m-3-9 3 9-9 1' }) },
+    marsch: { ding: STUHL, A: sitz({ bein: { knie: [109, 104], fuss: [108, 145], zehe: [119, 139] }, pfeil: 'M136 118v24m-6-7 6 7 6-7' }), B: sitz({ bein: { knie: [109, 101], fuss: [107, 137], zehe: [117, 149] }, pfeil: 'M136 118v24m-6-7 6 7 6-7' }) },
+    handtuch: { ding: STUHL, A: sitz({ huefte: [70, 101], schulter: [72, 51], kopf: [74, 28], kreis: [[71, 113, 5]] }), B: sitz({ huefte: [70, 100], schulter: [72, 49], kopf: [74, 26], kreis: [[71, 113, 5]], pfeil: 'M128 108V82m-6 7 6-7 6 7' }) },
+    fersen: { A: { huefte: [58, 107], schulter: [106, 114], kopf: [128, 122], dreh: 70, bein: { knie: [56, 146], fuss: [18, 149], zehe: [7, 150] }, arm: { ell: [108, 143], hand: [132, 147], finger: [138, 148] } }, B: { huefte: [40, 122], schulter: [89, 119], kopf: [110, 129], dreh: 70, bein: { knie: [64, 146], fuss: [26, 149], zehe: [15, 150] }, arm: { ell: [104, 142], hand: [128, 147], finger: [134, 148] }, pfeil: 'M38 92H18m7-6-7 6 7 6' } },
+    haende: { ding: HOCKER + 'M80 90H108M98 90V152', A: sitz({ arm: { ell: [82, 82], hand: [108, 83], finger: [119, 74] } }), B: sitz({ arm: { ell: [82, 82], hand: [108, 83], finger: [116, 95] }, pfeil: 'M142 72v26m-6-7 6 7 6-7M136 79l6-7 6 7' }) },
     atmen: { ding: STUHL, A: sitz({}), B: sitz({ schulter: [71, 55], kopf: [73, 32], dick: 3, pfeil: 'M128 84h16m-6-6 6 6-6 6' }) },
     sitz: { ding: STUHL, A: sitz({ arm: { hand: [98, 97] } }), B: sitz({ arm: { hand: [98, 97] }, pfeil: 'M124 104V80m-6 7 6-7 6 7' }) },
     seitsitz: { blick: HOCH, ding: SV, A: sitztVorn({ armH: { ell: [62, 30], hand: [76, 6] }, armV: { ell: [122, 74], hand: [118, 100] } }), B: sitztVorn({ schulter: [102, 52], kopf: [113, 30], armH: { ell: [84, 20], hand: [108, 4] }, armV: { ell: [128, 78], hand: [121, 104] }, pfeil: 'M118 -14Q142 -10 154 10m0-10v10h-10' }) },
@@ -100,11 +150,12 @@
   const kopf = (n, d) => `<ellipse class="nah" cx="${n[0]}" cy="${n[1]}" rx="9.4" ry="11.2" transform="rotate(${d || 0} ${n[0]} ${n[1]})"/>`;
   function vorn(p, bb) {
     const [hx, hy] = p.huefte, [sx, sy] = p.schulter, bx = hx + (sx - hx) * 0.3, by = hy + (sy - hy) * 0.3;
-    return g('fern', arm([sx - 13, sy + 2], p.armH)) + g('fern', arm([sx + 13, sy + 2], p.armV))
+    const arme = [[-13, p.armH], [13, p.armV]].map(([d, a]) => (p.vorne ? g('rand', arm([sx + d, sy + 2], a)) + g('nah', arm([sx + d, sy + 2], a)) : g('fern', arm([sx + d, sy + 2], a)))).join('');
+    return (p.vorne ? '' : arme)
       + g('nah', `M${sx - 13} ${sy - 5}Q${sx} ${sy - 9} ${sx + 13} ${sy - 5}Q${sx + 20} ${sy - 2} ${sx + 17} ${sy + 8}Q${(sx + hx) / 2 + 11} ${(sy + hy) / 2} ${hx + 15} ${hy + 4}Q${hx + 14} ${hy + 13} ${hx} ${hy + 13}Q${hx - 14} ${hy + 13} ${hx - 15} ${hy + 4}Q${(sx + hx) / 2 - 11} ${(sy + hy) / 2} ${sx - 17} ${sy + 8}Q${sx - 20} ${sy - 2} ${sx - 13} ${sy - 5}Z`)
       + g('nah', limb([sx, sy - 3], p.kopf, 5.6, 5)) + kopf(p.kopf)
       + [[p.bein, -8], [p.bein2, 8]].map(([b, d]) => g('rand', bein([hx + d, hy], b)) + g('nah', bein([hx + d, hy], b))).join('')
-      + (bb ? `<circle class="nah" cx="${r(bx)}" cy="${r(by)}" r="18"/>${g('rand', `M${r(bx - 14)} ${r(by + 7)}A16 16 0 0 0 ${r(bx + 14)} ${r(by + 7)}`)}` : '');
+      + (bb ? `<circle class="nah" cx="${r(bx)}" cy="${r(by)}" r="18"/>${g('rand', `M${r(bx - 14)} ${r(by + 7)}A16 16 0 0 0 ${r(bx + 14)} ${r(by + 7)}`)}` : '') + (p.vorne ? arme : '');
   }
   function seite(p, bb) {
     let o = ''; const c = p.bogen || [0, 0];
@@ -116,10 +167,12 @@
     return o + g('rand', arm(p.schulter, p.arm)) + g('nah', arm(p.schulter, p.arm));
   }
   const kreise = (a) => (a || []).map((q) => `<circle class="scheibe" cx="${q[0]}" cy="${q[1]}" r="${q[2]}"/>`).join('');
+  // zweite Person (Papa): um = an dieser Achse gespiegelt, vorn = vor der Mama gezeichnet
+  const papa = (z) => (z ? `<g class="papa"${z.um ? ` transform="translate(${z.um} 0) scale(-1 1)"` : ''}>${seite(z, false)}</g>` : '');
   /* Eine Haltung zeichnen. bauch = mit Babybauch, dreh = gespiegelt (andere Seite) */
   function svg(name, t, bauch, spiegel) {
     const f = F[name], p = f[t], b = f.blick || [0, 0, 180];
-    return `<svg class="fig${spiegel ? ' um' : ''}" viewBox="${b[0]} ${b[1]} ${b[2]} ${157 - b[1]}" aria-hidden="true">${f.matte ? g('scheibe', f.matte) + g('kissen', f.kissen) : ''}${f.ding ? g('ding', f.ding) : ''}${kreise(f.kreis)}${f.matte ? '' : g('boden', `M${b[0] + 10} 153H${b[0] + b[2] - 10}`)}${p.front ? vorn(p, bauch) : seite(p, bauch)}${kreise(p.kreis)}${p.pfeil ? g('pf', p.pfeil) : ''}</svg>`;
+    return `<svg class="fig${spiegel ? ' um' : ''}" viewBox="${b[0]} ${b[1]} ${b[2]} ${157 - b[1]}" aria-hidden="true">${f.matte ? g('scheibe', f.matte) + g('kissen', f.kissen) : ''}${f.ding ? g('ding', f.ding) : ''}${kreise(f.kreis)}${f.matte ? '' : g('boden', `M${b[0] + 10} 153H${b[0] + b[2] - 10}`)}${p.zwei && !p.zwei.vorn ? papa(p.zwei) : ''}${p.front ? vorn(p, bauch) : seite(p, bauch)}${kreise(p.kreis)}${p.zwei && p.zwei.vorn ? papa(p.zwei) : ''}${p.band ? g('band', p.band) : ''}${p.pfeil ? g('pf', p.pfeil) : ''}</svg>`;
   }
 
   /* ---------- Übungen ---------- */
@@ -154,15 +207,58 @@
     loslassen: { n: 'Loslassen in Seitenlage', w: 'Weich werden, wichtig vor der Geburt', fig: 'seitlage', takt: [['Einatmen, weich werden', 4, 'B'], ['Ausatmen, weich bleiben', 6, 'A']], wdh: 10, nach: 1, s: ['Leg dich bequem auf die Seite, ein Polster zwischen die Knie.', 'Spür beim Einatmen, wie der Beckenboden weich wird und sinkt.', 'Lass ihn beim Ausatmen weich, ohne zu drücken.'], b: 'Polster unter den Bauch.', a: 'Es soll sich angenehm anfühlen.', q: ['george', 'pogp'] },
   };
 
-  /* ---------- Vier Bereiche ---------- */
+  Object.assign(U, {
+    zuzweit: { n: 'Gemeinsam atmen', w: 'Zur Ruhe kommen, Vorübung für die Wehen', fig: 'streichen', takt: [['Einatmen', 3, 'A'], ['Ausatmen, Rücken hinunterstreichen', 4, 'B']], wdh: 18, s: ['Mama: Setz dich bequem hin, der Rücken ist frei.', 'Papa: Setz dich dahinter und atme hörbar mit.', 'Papa: Streich beim Ausatmen mit lockeren Händen vom Nacken bis zum Kreuz, einmal links, einmal rechts.'], b: 'Geht auch in Seitenlage mit Polster.', a: 'Wird jemandem schwindlig, normal weiteratmen.', q: ['berkgeburt', 'camden'] },
+    schultern: { n: 'Schultern und Nacken massieren', w: 'Löst Verspannungen, gern auch getauscht', fig: 'schultern', sek: 180, ansage: 'Sanft streichen und kneten', s: ['Mama: Setz dich hin oder leg dich auf die Seite.', 'Papa: Streich Schultern und Nacken zuerst warm.', 'Papa: Knete dann sanft die Muskeln, nicht auf der Wirbelsäule.', 'Mama: Sag, ob es fester oder sanfter sein soll.'], b: 'Lieber in Seitenlage mit Polster unter dem Bauch.', a: 'Massage darf nie wehtun. Nicht bei Fieber und nicht auf verletzter Haut.', q: ['camden'] },
+    kreuzkreise: { n: 'Kreuzbein-Kreise', w: 'Gegendruck fürs Kreuz, auch in den Wehen', fig: 'kreuz', sek: 120, ansage: 'Langsam kreisen, ruhig atmen', s: ['Mama: Knie dich hin und lehn dich über Ball oder Sessel.', 'Papa: Leg den Handballen auf den flachen Knochen unten am Kreuz.', 'Papa: Kreise langsam und nimm dafür dein Gewicht, nicht die Kraft im Arm.', 'Mama: Sag, wie fest es sein darf.'], b: 'Knie nur so weit auseinander, wie es angenehm ist.', a: 'Bei Schmerzen im Becken nur ganz sanft. Tut es weh, aufhören.', q: ['camden', 'massage'] },
+    tanz: { n: 'Halten und wiegen', w: 'Langsamer Tanz, tut auch in den Wehen gut', fig: 'tanz', sek: 120, ansage: 'Sanft hin und her wiegen', s: ['Papa: Stell dich stabil hin, am besten nahe an eine Wand.', 'Mama: Leg die Arme auf seine Schultern und lehn dich an.', 'Beide: Verlagert das Gewicht langsam von einem Fuß auf den anderen.'], b: 'Etwas seitlich zueinander stehen, dann hat der Bauch Platz.', a: 'Bei Schmerzen im Becken kleine Bewegungen oder lieber sitzen.', q: ['uw', 'nhspartner'] },
+    hueftdruck: { n: 'Hüftdruck von beiden Seiten', w: 'Für die Wehen, vorher nur sanft üben', fig: 'hueftdruck', takt: [['Sanft nach innen und oben drücken', 30, 'B'], ['Langsam lösen', 10, 'A']], wdh: 3, sym: 0, s: ['Mama: Lehn dich im Stehen nach vorne an einen festen Tisch.', 'Papa: Leg beide Hände seitlich an ihre Hüftknochen.', 'Papa: Drück gleichmäßig nach innen und leicht nach oben, dann langsam lösen.', 'Mama: Sag, wie fest es sein darf.'], b: 'Höher aufstützen oder kniend über den Ball lehnen.', a: 'Erst im letzten Drittel und nur sanft üben. Bei Schmerzen im Becken vorher die Hebamme fragen.', q: ['berkgeburt', 'uw'] },
+
+    welle: { n: 'Wehenwelle atmen', w: 'Eine Minute lang ruhig ausatmen', fig: 'atmen', takt: [['Langsam einatmen', 4, 'B'], ['Lang ausatmen, wie ein Seufzer', 6, 'A']], wdh: 6, s: ['Mach es dir bequem, Kiefer und Schultern sind locker.', 'Atme langsam durch die Nase ein.', 'Atme länger wieder aus, wie bei einem Seufzer.', 'Bleib so, bis die Minute vorbei ist.'], b: 'Im Stehen, Sitzen oder in Seitenlage.', a: 'Nie die Luft anhalten. Wird dir schwindlig, atme normal weiter.', q: ['hseatmen', 'pogpbirth'] },
+    ballknien: { n: 'Über den Ball lehnen', w: 'Haltung für die Wehen, entlastet das Kreuz', fig: 'wiegen', sek: 120, ansage: 'Sanft wiegen, ruhig atmen', s: ['Knie dich auf eine weiche Unterlage, der Ball liegt vor dir an der Wand.', 'Leg Arme und Oberkörper auf den Ball.', 'Wieg dich sanft hin und her.', 'Steh langsam über ein Knie wieder auf und halt dich dabei an.'], b: 'Knie so weit auseinander, dass der Bauch frei ist und nichts wehtut.', a: 'Den Ball bei der Geburt nur nutzen, wenn du vorher damit geübt hast.', q: ['nhsball', 'southtees'] },
+    anlehnen: { n: 'Aufrecht anlehnen', w: 'Pause zwischen den Wehen', fig: 'verkehrt', sek: 60, ansage: 'Anlehnen und locker lassen', s: ['Setz dich verkehrt herum auf einen stabilen Sessel.', 'Leg ein Polster auf die Lehne und Arme und Kopf darauf.', 'Lass Schultern und Kiefer locker.'], b: 'Passt der Bauch nicht, lehn dich im Stehen an Tisch oder Partner.', a: 'Tut das Öffnen der Beine weh, nimm die Haltung im Stehen.', q: ['hseaufrecht'] },
+    abstand: { n: 'Schmerzfreier Knieabstand', w: 'Einmal messen, wichtig bei Beckenschmerzen', fig: 'abstand', s: ['Setz dich vorne auf einen stabilen Sessel.', 'Öffne die Knie langsam und bleib stehen, bevor es wehtut.', 'Miss den Abstand, zum Beispiel in Handbreiten.', 'Schreib ihn in den Geburtsplan und sag ihn der Hebamme.'], b: 'Aufrecht sitzen, Füße flach am Boden.', a: 'Nicht weiter dehnen. Der Abstand soll auch bei der Geburt eingehalten werden.', q: ['southtees', 'berkshire'] },
+
+    aufstehen: { n: 'Aufstehen vom Sessel', w: 'Kräftigt Beine und Gesäß', fig: 'aufstehen', takt: [['Ausatmen und aufstehen', 4, 'B'], ['Langsam hinsetzen', 4, 'A']], wdh: 8, s: ['Setz dich vorne an die Sesselkante, die Füße unter den Knien.', 'Neig dich beim Ausatmen vor, spann das Gesäß an und steh auf.', 'Setz dich langsam wieder hin.'], b: 'Höheren Sessel nehmen, Hände auf die Oberschenkel stützen.', a: 'Der Sessel darf nicht wegrutschen.', q: ['torbay', 'bathkraft'] },
+    wandstuetz: { n: 'Liegestütz an der Wand', w: 'Kräftigt Arme und oberen Rücken', fig: 'wandstuetz', takt: [['Zur Wand', 3, 'B'], ['Ausatmen, wegdrücken', 3, 'A']], wdh: 8, s: ['Stell dich vor die Wand, die Hände schulterbreit auf Brusthöhe.', 'Beug die Ellbogen und bring den Oberkörper zur Wand.', 'Drück dich wieder weg, der Bauch bleibt sanft angespannt.'], b: 'Näher zur Wand stehen.', a: 'Nicht ins Hohlkreuz fallen, rutschfeste Schuhe tragen.', q: ['bathkraft'] },
+    rudern: { n: 'Rudern mit Band', w: 'Kräftigt den oberen Rücken', fig: 'rudern', takt: [['Ausatmen, nach hinten ziehen', 3, 'B'], ['Langsam zurück', 3, 'A']], wdh: 10, s: ['Setz dich aufrecht hin und leg das Band unter beide Füße.', 'Zieh die Ellbogen eng am Körper nach hinten.', 'Zieh dabei die Schulterblätter zusammen.', 'Lass langsam wieder nach vorne.'], b: 'Das Band kürzer oder länger nehmen, damit es nicht am Bauch reibt.', a: 'Das Band muss fest unter den Füßen liegen. Ohne Band geht die Bewegung auch so.', q: ['bathkraft'] },
+    bogen: { n: 'Bogenschießen im Sitzen', w: 'Macht den oberen Rücken beweglich', fig: 'bogen', takt: [['Ellbogen zurückziehen', 3, 'B'], ['Wieder nach vorne', 3, 'A']], wdh: 5, seite: 1, s: ['Setz dich aufrecht hin und streck beide Arme nach vorne.', 'Zieh einen Ellbogen zurück, als würdest du einen Bogen spannen.', 'Dreh den Oberkörper sanft mit.', 'Komm zurück, danach kommt die andere Seite.'], b: 'Nur oben und nur ein kleines Stück drehen.', a: 'Das Becken bleibt ruhig. Bei Schmerzen im Becken Sessel statt Ball.', q: ['pogpring'] },
+    zehen: { n: 'Wadenheben', w: 'Kräftigt die Waden', fig: 'zehen', takt: [['Auf die Zehen', 2, 'B'], ['Langsam senken', 3, 'A']], wdh: 10, s: ['Halt dich an Tisch oder Lehne fest.', 'Geh mit beiden Füßen auf die Zehen.', 'Halt kurz und senk die Fersen langsam.'], b: 'Füße hüftbreit, aufrecht bleiben.', a: 'Immer mit Halt.', q: ['bathkraft'] },
+    armbein: { n: 'Arm und Bein strecken', w: 'Kräftigt Rücken und Gesäß', fig: 'armbein', takt: [['Arm und anderes Bein strecken', 4, 'B'], ['Zurück, Seite wechseln', 3, 'A']], wdh: 10, s: ['Komm auf Hände und Knie, der Rücken ist gerade.', 'Fang leicht an: zuerst nur einen Arm nach vorne strecken.', 'Klappt das gut, schieb den anderen Fuß am Boden nach hinten.', 'Erst wenn du stabil bist, heb Arm und Bein.'], mild: { n: 'Arm strecken im Vierfüßler', fig: 'vierarm', takt: [['Einen Arm nach vorne strecken', 4, 'B'], ['Zurück, Arm wechseln', 3, 'A']], s: ['Komm auf Hände und Knie, der Rücken ist gerade.', 'Streck einen Arm nach vorne, die Knie bleiben am Boden.', 'Komm zurück und wechsle den Arm.'] }, b: 'Unterarme auf einen festen Sessel stützen.', a: 'Der Rücken hängt nicht durch. Wölbt sich der Bauch in der Mitte vor, hör auf.', q: ['georgekurs', 'torbay'] },
+    muschel: { n: 'Muschel in Seitenlage', w: 'Kräftigt Hüfte und Gesäß', fig: 'muschel', takt: [['Ausatmen, oberes Knie heben', 3, 'B'], ['Langsam senken', 3, 'A']], wdh: 10, seite: 1, sym: 0, s: ['Leg dich auf die Seite, Hüften und Knie leicht gebeugt.', 'Die Füße bleiben zusammen.', 'Heb beim Ausatmen das obere Knie und senk es langsam wieder.', 'Dreh dich danach auf die andere Seite.'], b: 'Polster unter Bauch und Kopf.', a: 'Nur so weit öffnen, wie das Becken ruhig bleibt.', q: ['georgekurs'] },
+
+    wade: { n: 'Waden dehnen', w: 'Kann Wadenkrämpfe verringern', fig: 'wade', sek: 30, seite: 1, s: ['Stütz dich an der Wand ab und stell einen Fuß nach hinten.', 'Beug das vordere Knie, das hintere Bein bleibt gestreckt.', 'Die hintere Ferse bleibt am Boden.', 'Wechsle die Seite.'], b: 'Kleinerer Schritt, aufrecht bleiben.', a: 'Ist ein Bein rot, heiß oder geschwollen, nicht dehnen und gleich ärztlich abklären.', q: ['bathflex', 'krampf'] },
+    brust: { n: 'Brust und oberer Rücken', w: 'Tut nach langem Sitzen gut', fig: 'brust', takt: [['Hände vorne, Arme nach vorne schieben', 15, 'A'], ['Hände hinten, sanft nach unten', 15, 'B']], wdh: 2, s: ['Setz dich aufrecht hin.', 'Verschränk die Hände vorne, schieb die Arme nach vorne und senk das Kinn leicht.', 'Verschränk dann die Hände hinter dem Rücken und schieb sie sanft nach unten.'], b: 'Geht auch im Stehen.', a: 'Nicht ins Hohlkreuz gehen.', q: ['oxford'] },
+    drehung: { n: 'Sanfte Drehung im Sitzen', w: 'Lockert den oberen Rücken', fig: 'drehung', sek: 20, seite: 1, s: ['Setz dich aufrecht hin und kreuz die Arme vor der Brust.', 'Dreh nur den Oberkörper und schau über die Schulter.', 'Atme dreimal tief, dann wechsle.'], b: 'Nur so weit drehen, dass am Bauch nichts drückt.', a: 'Knie und Becken bleiben ruhig.', q: ['bathflex'] },
+    haende: { n: 'Hände und Handgelenke', w: 'Bei Kribbeln und steifen Fingern', fig: 'haende', takt: [['Hand heben', 2, 'A'], ['Hand sinken lassen', 2, 'B']], wdh: 10, seite: 1, s: ['Leg den Unterarm auf den Tisch, die Hand ragt über die Kante.', 'Beweg die Hand langsam auf und ab.', 'Mach danach zehnmal eine Faust und streck die Finger.', 'Tipp zum Schluss mit dem Daumen jeden Finger an.'], b: 'Aufrecht sitzen, der Arm liegt locker.', a: 'Plötzlich geschwollene Hände oder Gesicht, dazu Kopfweh oder Sehstörungen: gleich anrufen.', q: ['southampton', 'lothian'] },
+  });
+
+  Object.assign(U, {
+    uhr: { n: 'Die Uhr', w: 'Becken und Beckenboden spüren', fig: 'ball', sek: 60, ansage: 'Langsam im Kreis rollen', s: ['Setz dich aufrecht auf Ball oder Sessel.', 'Stell dir unter dem Becken ein Zifferblatt und darauf eine Kugel vor.', 'Lass die Kugel zwischen 12 und 6 rollen, dann zwischen 3 und 9.', 'Roll zum Schluss langsam rundherum, in beide Richtungen.'], b: 'Füße breiter stellen, der Ball steht in einer Zimmerecke.', a: 'Kleine, langsame Bewegungen. Bei Schmerzen im Becken nur vor und zurück.', q: ['oegk'] },
+    marsch: { n: 'Sesselmarsch', w: 'Aktiviert den Beckenboden vorne und hinten', fig: 'marsch', takt: [['Fersen in den Boden drücken', 5, 'A'], ['Locker lassen', 4, 'A'], ['Zehen in den Boden drücken', 5, 'B'], ['Locker lassen', 4, 'B']], wdh: 4, s: ['Setz dich vorne auf einen stabilen Sessel, die Füße hüftbreit.', 'Drück die Fersen fest in den Boden, halt kurz und lass locker.', 'Drück dann die Zehen in den Boden, halt kurz und lass locker.'], b: 'Aufrecht bleiben, Hände seitlich am Sessel.', a: 'Weiteratmen und nicht nach unten pressen.', q: ['oegk', 'gvbb'] },
+    handtuch: { n: 'Handtuchrolle', w: 'Anspannen und Loslassen mit dem Atem', fig: 'handtuch', takt: [['Ausatmen, umschließen und heben', 5, 'B'], ['Einatmen, ganz loslassen', 5, 'A']], wdh: 6, s: ['Roll ein Handtuch der Länge nach und setz dich im Reitersitz darauf.', 'Der Rücken ist gerade, die Füße stehen hüftbreit.', 'Stell dir beim Ausatmen vor, du umschließt die Rolle und hebst sie hoch.', 'Lass beim Einatmen wieder ganz los.'], b: 'Eine dünnere Rolle nehmen.', a: 'Po und Oberschenkel bleiben locker. Drückt die Rolle, lass sie weg.', q: ['oegk'] },
+    toenen: { n: 'Kiefer lösen und tönen', w: 'Lockerer Mund, lockerer Beckenboden', fig: 'atmen', takt: [['Einatmen, Kiefer locker', 4, 'B'], ['Ausatmen mit „Ahhh“ oder „Mhhh“', 6, 'A']], wdh: 6, s: ['Setz dich bequem hin.', 'Fahr mit der Zunge an den Zähnen entlang, bis der Mund locker ist.', 'Atme aus und töne dabei laut „Ahhh“, „Mhhh“ oder „Ommm“.'], b: 'Geht auch in Seitenlage.', a: 'Nicht pressen. Bei Schwindel normal weiteratmen.', q: ['oegk'] },
+    fersen: { n: 'Becken zu den Fersen', w: 'Entlastet und lässt los', fig: 'fersen', sek: 60, ansage: 'Ruhig atmen, weich werden', s: ['Geh auf Knie und Unterarme, der Kopf ruht auf den Händen.', 'Schieb das Becken langsam Richtung Fersen und bleib dort.', 'Wenn es angenehm ist, wechsle sanft zwischen rechter und linker Ferse.', 'Komm langsam wieder nach vorne.'], b: 'Knie öffnen, damit der Bauch Platz hat, und ein Polster unter die Brust legen.', a: 'Bei Schmerzen am Schambein oder Becken die Knie nur hüftbreit.', q: ['oegk'] },
+  });
+
+  /* ---------- Bereiche, im Reiter in drei Gruppen ---------- */
+  const G = [['Beweglich und stark', ['yoga', 'huefte', 'kraft', 'dehnen']], ['Wenn etwas zwickt', ['ruecken', 'becken']], ['Zu zweit und für die Geburt', ['zweit', 'geburt']]];
   const B = [
+    { id: 'kraft', n: 'Sanft kräftigen', k: 'Beine, Rücken und Arme', intro: 'Kräftige Beine und ein starker Rücken helfen beim Tragen. Lass dir die Übungen am besten zuerst von einer Physiotherapeutin zeigen, das raten auch zwei der Kliniken, von denen sie stammen.', iq: ['bathkraft', 'georgekurs'], ab: [{ n: 'Kraft-Ablauf', x: ['aufstehen', 'wandstuetz', 'rudern', 'bogen', 'zehen', 'armbein', 'muschel'] }],
+      meiden: ['Luft anhalten und pressen', 'Schwere Gewichte', 'Länger flach am Rücken liegen, vor allem ab Woche 16', 'Übungen, bei denen sich der Bauch in der Mitte vorwölbt', 'Alles, was wehtut'], mq: ['nhssport', 'lothian'] },
+    { id: 'dehnen', n: 'Dehnen und Hände', k: 'Waden, Brust, Handgelenke', intro: 'Kurze Übungen für zwischendurch, fast alle gehen auch in der Arbeit.', iq: ['bathflex', 'oxford'], ab: [{ n: 'Dehn-Ablauf', x: ['wade', 'brust', 'drehung', 'haende'] }],
+      meiden: ['Wippen und bis zum Anschlag dehnen', 'Alles, was wehtut'], mq: ['gvsport'] },
+    { id: 'zweit', n: 'Übungen zu zweit', k: 'Atmen, massieren, wiegen', intro: 'Zeit füreinander und eine gute Vorübung für die Geburt. Massage kann bei Wehen helfen, die Belege dafür sind schwach.', iq: ['massage'], ab: [{ n: 'Ablauf zu zweit', x: ['zuzweit', 'schultern', 'kreuzkreise', 'tanz'] }], extra: ['hueftdruck'],
+      meiden: ['Massage am Bauch oder fest an den Beinen', 'Den Bauch anheben, wie es auf TikTok gezeigt wird', 'Aneinander ziehen oder in eine Dehnung drücken', 'Bei der Geburt ihre Füße gegen deine Hüfte oder die der Hebamme stemmen'], mq: ['camden', 'berkshire'] },
+    { id: 'geburt', n: 'Für die Geburt üben', k: 'Atmen und Haltungen für die Wehen', intro: 'Was du vorher geübt hast, fällt dir in den Wehen leichter ein. Gut für die letzten Wochen. Aufrechte Haltungen können die Geburt etwas verkürzen.', iq: ['hseaufrecht', 'hseatmen'], ab: [{ n: 'Wehen-Übung', x: ['welle', 'ballknien', 'welle', 'anlehnen', 'welle'] }], extra: ['abstand'],
+      meiden: ['Pressen üben', 'Übungen, die Wehen auslösen sollen. Dafür haben wir keinen Beleg gefunden', 'Am Randstein gehen oder ein Bein über die Bettkante hängen lassen, da kannst du stürzen', 'Tiefe Hocke bei Beckenschmerzen'], mq: ['southtees', 'pogpbirth'] },
     { id: 'yoga', n: 'Schwangerschafts\u00ADyoga', k: 'Atmen, dehnen, entspannen', intro: 'Yoga kann Stress und Anspannung lindern. Die Studien dazu sind noch schwach, aber viele fühlen sich danach besser.', iq: ['yogameta'], ab: [{ n: 'Yoga-Ablauf', x: ['atmen', 'seitsitz', 'katze', 'kindstuhl', 'palme', 'stuhl', 'tisch', 'seitlage'] }],
       meiden: ['Hot Yoga und Überhitzen', 'Kopfstand, Handstand und alles, wobei du stürzen kannst', 'Sehr intensives Dehnen', 'Länger flach am Rücken liegen, vor allem ab Woche 16', 'Bauchlage ab dem 2. Drittel'], mq: ['nhssport', 'gvsport'] },
     { id: 'huefte', n: 'Hüfte mobilisieren', k: 'Hüfte und Becken lockern', intro: 'Sanfte Bewegung hält Hüfte und Becken locker und kann Schmerzen etwas lindern. Dass solche Übungen das Becken für die Geburt öffnen, ist nicht belegt.', iq: ['bathflex', 'norwich'], ab: [{ n: 'Hüft-Ablauf', x: ['ball', 'katze', 'kindball', 'pendel', 'wand', 'gesaess', 'schritt'] }],
       meiden: ['Alles, was wehtut', 'Intensives Dehnen, das Gewebe ist jetzt nachgiebiger', 'Tiefe Hocke, solange nicht klar ist, wie das Baby liegt: zuerst die Hebamme fragen', 'Bei Schmerzen an Schambein oder Becken: Einbeinstand, Beine weit spreizen oder überkreuzen'], mq: ['gvsport', 'berkshire', 'mkpgp'] },
     { id: 'ruecken', n: 'Hilfe bei Rückenschmerzen', k: 'Schnelle Hilfe, Übungen, Schlaf', intro: 'Sanfte Bewegung kann Kreuzschmerzen lindern. Die Belege sind eher schwach, also nimm, was dir guttut.', iq: ['nhsrueck'], ab: [{ n: 'Rücken-Ablauf', x: ['kippsitz', 'katze', 'wiegen', 'seitsitz', 'tiefbauch', 'ablehnen'] }],
       meiden: ['Schwer heben, Bücken mit Drehen', 'Langes Stehen oder Sitzen, spätestens nach 30 Minuten wechseln', 'Länger flach am Rücken liegen, vor allem ab Woche 16'], mq: ['nhsrueck', 'nhssport'] },
-    { id: 'becken', n: 'Beckenboden', k: 'Kräftigen und loslassen', intro: 'Am besten belegt: Wer in der Schwangerschaft übt, verliert später seltener Harn. Laut ÖGK zeigt dir am Anfang am besten eine Hebamme oder Physiotherapeutin, wie es geht.', iq: ['cochrane', 'oegk'], ab: [{ n: 'Kurze Runde, 3× am Tag', x: ['halten', 'impulse'] }, { n: 'Abendrunde', x: ['halten', 'impulse', 'atmen', 'loslassen'] }], extra: ['aufzug', 'unterarm', 'knack'],
+    { id: 'becken', n: 'Beckenboden', k: 'Kräftigen und loslassen', intro: 'Am besten belegt: Wer in der Schwangerschaft übt, verliert später seltener Harn. Laut ÖGK zeigt dir am Anfang am besten eine Hebamme oder Physiotherapeutin, wie es geht.', iq: ['cochrane', 'oegk'], ab: [{ n: 'Kurze Runde, 3× am Tag', x: ['halten', 'impulse'] }, { n: 'Abendrunde', x: ['halten', 'impulse', 'atmen', 'loslassen'] }, { n: 'Abwechslung', x: ['uhr', 'marsch', 'handtuch', 'toenen', 'fersen'] }], extra: ['aufzug', 'unterarm', 'knack'],
       meiden: ['Luft anhalten, Po oder Oberschenkel zusammenkneifen', 'Nach unten drücken statt nach oben ziehen', 'Den Harnstrahl zum Üben stoppen, das kann die Blase stören', 'Am Klo stark pressen. Ein Hocker unter den Füßen hilft'], mq: ['pogp', 'oegk', 'mkuh'] },
   ];
 
@@ -185,23 +281,23 @@
 
   /* ---------- Ablauf in Schritte zerlegen ---------- */
   const VOR = 10, WECHSEL = 6;
-  const fassung = (u, stufe) => (u.stufen ? Object.assign({}, u, u.stufen[stufe === 2 ? 1 : 0]) : u);
+  const fassung = (u, stufe, becken) => (u.stufen ? Object.assign({}, u, u.stufen[stufe === 2 ? 1 : 0]) : becken && u.mild ? Object.assign({}, u, u.mild) : u);
   const liste = (ids, becken, nach) => ids.filter((id) => !(becken && U[id].sym === 0) && !(nach && !U[id].nach));
-  function schritte(ids, stufe) {
+  function schritte(ids, stufe, becken) {
     const st = [];
     ids.forEach((id, i) => {
-      const u = fassung(U[id], stufe); if (!u.takt && !u.sek) return;
+      const u = fassung(U[id], stufe, becken); if (!u.takt && !u.sek) return;
       st.push({ t: 'vor', id, i, sek: VOR });
       for (let s = 0; s < (u.seite ? 2 : 1); s++) {
         if (s) st.push({ t: 'wechsel', id, i, s, sek: WECHSEL });
-        if (u.sek) st.push({ t: 'tun', id, i, s, ansage: 'Halten und ruhig atmen', sek: u.sek, f: 'B' });
+        if (u.sek) st.push({ t: 'tun', id, i, s, ansage: u.ansage || 'Halten und ruhig atmen', sek: u.sek, f: 'B' });
         else for (let n = 0; n < u.wdh; n++) u.takt.forEach(([ansage, sek, f]) => st.push({ t: 'tun', id, i, s, n: n + 1, von: u.wdh, ansage, sek, f }));
       }
     });
     return st;
   }
-  const dauer = (ids, stufe) => schritte(ids, stufe).reduce((a, x) => a + x.sek, 0);
+  const dauer = (ids, stufe, becken) => schritte(ids, stufe, becken).reduce((a, x) => a + x.sek, 0);
 
-  const api = { Q, F, U, B, T, svg, fassung, liste, schritte, dauer };
+  const api = { Q, F, U, B, G, T, svg, fassung, liste, schritte, dauer };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Uebungen = api;
 })(typeof window !== 'undefined' ? window : globalThis);
