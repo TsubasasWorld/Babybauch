@@ -123,7 +123,7 @@
   async function allesLoeschen() {
     if (window.BabyPush) await Promise.race([BabyPush.ausschalten(), new Promise((ok) => setTimeout(ok, 2000))]);
     if (SY) SY.trennen();
-    [ENC, PLAIN, 'babybauch_sync_v1'].forEach((k) => localStorage.removeItem(k));
+    [ENC, PLAIN, 'babybauch_sync_v1', 'babybauch-rolle'].forEach((k) => localStorage.removeItem(k));
     try { if (dbP) (await dbP).close(); } catch (e) { /* war nicht offen */ }
     await new Promise((ok) => { try { const r = indexedDB.deleteDatabase('babybauch'); r.onsuccess = r.onerror = r.onblocked = ok; } catch (e) { ok(); } setTimeout(ok, 2000); });
     location.reload();
@@ -204,8 +204,14 @@
   }
 
   /* ---------- Ansichten ---------- */
+  // Farbsatz nach Rolle. Die Rolle liegt extra (index.html liest sie vor dem ersten Bild), sonst blitzt der falsche auf.
+  function farben() {
+    const r = papa() ? 'papa' : 'mama'; document.documentElement.dataset.rolle = r;
+    try { localStorage.setItem('babybauch-rolle', r); } catch (e) { /* dann erst beim Zeichnen */ }
+    document.querySelectorAll('meta[name=theme-color]').forEach((m) => { m.content = m.dataset[r]; });
+  }
   function render() {
-    clearInterval(tick); tick = null;
+    clearInterval(tick); tick = null; farben();
     document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
     const v = $('#view');
     if (!state.settings.et) { $('#tabs').hidden = true; v.innerHTML = vOnboarding(); return bindOnboarding(); }
@@ -285,7 +291,7 @@
     };
     const showF = () => { $('#ob-f').innerHTML = felder[m]; $('#ob-f').oninput = calc; $('#ob-f').onclick = (e) => { const c = e.target.closest('#ob-ed .chip'); if (c) { document.querySelectorAll('#ob-ed .chip').forEach((x) => x.classList.toggle('on', x === c)); calc(); } }; calc(); };
     $('#ob-m').onclick = (e) => { const c = e.target.closest('.chip'); if (!c) return; m = c.dataset.v; document.querySelectorAll('#ob-m .chip').forEach((x) => x.classList.toggle('on', x === c)); showF(); };
-    $('#ob-ro').onclick = (e) => { const c = e.target.closest('.chip'); if (!c) return; state.settings.rolle = c.dataset.v; document.querySelectorAll('#ob-ro .chip').forEach((x) => x.classList.toggle('on', x === c)); };
+    $('#ob-ro').onclick = (e) => { const c = e.target.closest('.chip'); if (!c) return; state.settings.rolle = c.dataset.v; farben(); document.querySelectorAll('#ob-ro .chip').forEach((x) => x.classList.toggle('on', x === c)); };
     $('#ob-go').onclick = () => {
       const et = calc();
       if (!et || !L.status(et).valid) { toast('Bitte ein gültiges Datum eingeben.'); return; }
@@ -407,9 +413,14 @@
   function held() {
     const s = st(), w = s.weeks >= 4 ? D.woche(s.weeks) : null, tri = ['erstes', 'zweites', 'drittes'][s.tri - 1];
     const leftTxt = s.left > 0 ? `noch ${s.left} ${s.left === 1 ? 'Tag' : 'Tage'}` : s.left === 0 ? 'Heute ist der Termin!' : `${-s.left} ${s.left === -1 ? 'Tag' : 'Tage'} über dem Termin`;
-    return `<div class="held">${w ? `<button class="held-bild" data-act="goto" data-v="woche" aria-label="Diese Woche ansehen">${bild(w, 200)}</button>` : ''}
-      <div class="held-ssw">SSW ${s.label}</div><div class="held-rest">${leftTxt}</div>
-      ${linie(s.day)}<div class="small muted">${tri} Drittel · Termin ${fmt(state.settings.et, 'jahr').replace(/ (\d{4})$/, '')}</div>
+    const zeile = `${linie(s.day)}<div class="small muted">${tri} Drittel · Termin ${fmt(state.settings.et, 'jahr').replace(/ (\d{4})$/, '')}</div>`;
+    const bildKnopf = (px) => (w ? `<button class="held-bild" data-act="goto" data-v="woche" aria-label="Diese Woche ansehen">${bild(w, px)}</button>` : '');
+    const zahlen = `<div class="held-ssw">SSW ${s.label}</div><div class="held-rest">${leftTxt}</div>`;
+    if (papa() && w) return `<div class="held kompakt"><div class="held-kopf">${bildKnopf(92)}<div>${zahlen}</div></div>
+      ${zeile}<p class="held-txt small">${babyName()} ist so groß wie: <b>${esc(w.vgl)}</b> <span class="muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</span></p></div>`;
+    return `<div class="held">${bildKnopf(158)}
+      ${zahlen}
+      ${zeile}
       ${w ? `<p class="held-txt">${babyName()} ist so groß wie: <b>${esc(w.vgl)}</b><br><span class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</span></p>` : `<p class="held-txt">${esc(D.fruehe.baby)}<br><span class="small">${esc(D.fruehe.tipp)}</span></p>`}</div>`;
   }
 
@@ -420,11 +431,11 @@
       const n = papaOffen(), hilft = ((state.planNotiz || {}).mhilft || '').trim(), m = meineAufgaben().length;
       return `${wunschKarte()}${held()}${warnZeile()}
         ${s.weeks >= 36 ? `<button class="btn full los" data-act="tool" data-v="einsatz">${ic('car')} Es geht los</button>` : ''}
-        ${einsTermin()}
-        ${hilft ? `<div class="eins fest"><span><span class="kpi-l">Was ihr gerade hilft</span><b>${esc(hilft)}</b></span></div>` : ''}
         ${fuerSieKarte()}
-        <div class="quick"><button class="btn sec" data-act="tool" data-v="paufg">${ic('list')} Papa-Aufgaben${n ? ` (${n})` : ''}</button>
-          <button class="btn sec" data-act="goto" data-v="wir">${ic('check')} Aufgaben${m ? ` (${m})` : ''}</button></div>`;
+        ${hilft ? `<div class="eins fest"><span><span class="kpi-l">Was ihr gerade hilft</span><b>${esc(hilft)}</b></span></div>` : ''}
+        <div class="quick eng"><button class="btn sec" data-act="tool" data-v="paufg">${ic('list')} Papa-Aufgaben${n ? ` (${n})` : ''}</button>
+          <button class="btn sec" data-act="goto" data-v="wir">${ic('check')} Aufgaben${m ? ` (${m})` : ''}</button></div>
+        ${einsTermin()}`;
     }
     return `${held()}${warnZeile()}
       ${wunschKarte()}
@@ -555,8 +566,8 @@
     return '';
   }
   function vTools() {
-    // Was gerade zählt, steht oben: ab SSW 36 die Geburt, nach der Geburt das Baby. Jedes Werkzeug kommt genau einmal vor.
-    const folge = state.settings.geboren ? ['danach', 'alltag', 'geburt'] : st().weeks >= 36 ? ['geburt', 'alltag', 'danach'] : ['alltag', 'geburt', 'danach'];
+    // Was gerade zählt, steht oben: ab SSW 36 (beim Papa immer) die Geburt, nach der Geburt das Baby. Jedes Werkzeug kommt genau einmal vor.
+    const folge = state.settings.geboren ? ['danach', 'alltag', 'geburt'] : papa() || st().weeks >= 36 ? ['geburt', 'alltag', 'danach'] : ['alltag', 'geburt', 'danach'];
     const weg2 = papa() ? ['tritte', 'gewicht', 'tagebuch'] : [], oben = wichtig();
     const zeile = (id) => { const [, icn, t, sub] = TOOLS.find((x) => x[0] === id); return `<button class="wz" data-act="tool" data-v="${id}">${ic(icn)}<span><b>${t}</b><span class="small muted">${stand2(id) || sub}</span></span><span class="muted" aria-hidden="true">›</span></button>`; };
     const gruppe = (t, ids) => (ids.length ? `<h3>${t}</h3><div class="wzl">${ids.map(zeile).join('')}</div>` : '');
