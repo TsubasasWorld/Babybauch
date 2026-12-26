@@ -60,6 +60,7 @@ Kein Medizinprodukt. Größen sind Durchschnittswerte. Eltern-Kind-Pass-Fenster 
 - Wir: gemeinsame Aufgaben (wer, bis wann), „Vor dem Baby noch gemeinsam“, Momente. Läuft über den Abgleich (Schlüssel a, ad, mo, Liste zweisam).
 - Werkzeuge: Liste mit Stand. Oben die drei, die in dieser Phase zählen (`wichtig()`), jedes Werkzeug nur einmal. Neues Werkzeug in `TOOLS` und `GRUPPEN` eintragen.
 - Mehr: Unterseiten Abgleich, Schwangerschaft und Geburt, Daten und Kalender (`m-…`).
+- Updates: `sw.js` fragt immer beim Server nach, die App lädt sich bei neuer Fassung selbst neu (nicht beim Tippen, nicht in einem Werkzeug). Dafür bei jeder Änderung `CACHE` erhöhen.
 - Zählweise überall „SSW 24+0“.
 
 **Aussehen: Mama und Papa**

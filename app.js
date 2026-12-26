@@ -1387,7 +1387,15 @@
   const benennen = new MutationObserver(beschriften); ['#view', '#sheet'].forEach((x) => benennen.observe($(x), { childList: true, subtree: true })); beschriften();
   let lastDay = L.todayStr();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && L.todayStr() !== lastDay && $('#lock').hidden) { lastDay = L.todayStr(); neuMitEntwurf(); } });
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Neue Fassung: beim Öffnen und Zurückkommen nachsehen, dann neu laden, aber nie beim Tippen oder in einem offenen Werkzeug
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    const hatte = !!navigator.serviceWorker.controller; let neueFassung = false;
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    }).catch(() => {});
+    navigator.serviceWorker.addEventListener('controllerchange', () => { neueFassung = hatte; });
+    setInterval(() => { if (neueFassung && !tool && state.settings.et && !tippt()) { neueFassung = false; location.reload(); } }, 1000);
+  }
   if (localStorage.getItem(ENC)) showLock();
   else { try { state = normalize(JSON.parse(localStorage.getItem(PLAIN))); } catch (e) { state = fresh(); } merken(); render(); }
   if (SY) SY.starten();
