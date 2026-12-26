@@ -66,7 +66,7 @@ Kein Medizinprodukt. Größen sind Durchschnittswerte. Eltern-Kind-Pass-Fenster 
 **Aussehen: Mama und Papa**
 - Zwei Farbsätze als Variablen oben in `style.css`: Mama Rosé und Beere, Papa Salbei und Petrol. `farben()` setzt `html[data-rolle]` und die Statusleiste, vor der Rollenwahl gilt Mama. Koralle (`--mar`) im Hellen nur als Fläche, Schrift darauf immer `--auf-mar`. Rot (`--period`) nur für Warnzeichen und Notruf. Schrift mindestens 4,5:1.
 - Papa hat auf „Heute“ einen kompakten Kopf und eine eigene Reihenfolge: Wunsch, Woche, (ab SSW 36 „Es geht los“), Heute für sie, Was ihr hilft, Aufgaben, Termin. Bei den Werkzeugen steht „Vorbereiten und Geburt“ vor „Alltag“.
-- Kaum Karten: Text direkt auf dem Hintergrund, Trennung durch Abstand und Linien. Knöpfe rund, Zeichnung auf weicher Fläche.
+- Seite „Woche“ in Karten (Klasse `.woche`), der Tipp farbig unterlegt, Wochen als Raster zu sechst. Sonst kaum Karten: Text direkt auf dem Hintergrund, Trennung durch Abstand und Linien. Knöpfe rund, Zeichnung auf weicher Fläche.
 - Schriften lokal in `schrift/` (SIL OFL 1.1): Gabriela für Überschriften, nur Stärke 400, kein künstliches Fett (`OFL-Gabriela.txt`), Figtree für alles andere (`OFL.txt`).
 - `bilder.js`: eigene Zeichnungen (SVG) zum Größenvergleich, eine je `vgl` in `daten.js`; `test/bilder.test.js` prüft das. Weich und rund, keine Gitterlinien, erkennbar auf allen vier Hintergründen.
 - App-Symbol: Vorlage `icon.svg` (Mama mit Bauch und Herz, eines für beide), daraus `icon-512.png`, `icon-192.png`, `icon-180.png`. Motiv im inneren Kreis lassen, Android schneidet rund zu.

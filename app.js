@@ -501,18 +501,18 @@
     const s = st(), cur = Math.max(4, Math.min(42, s.weeks));
     const k = wocheSel || cur, w = D.woche(k);
     const von = L.dateAt(state.settings.et, k, 0), bis = L.addDays(von, 6);
-    return `<h1>Woche für Woche</h1>
+    return `<div class="woche"><h1>Woche für Woche</h1>
       <div class="calnav"><button data-act="wo" data-v="-1" aria-label="Woche zurück">‹</button><div class="m center">SSW ${k}+0 bis ${k}+6<div class="small muted" style="font-weight:400">${k === cur ? 'diese Woche' : `${k + 1}. Woche`} · ${fmt(von, 'kurz')} – ${fmt(bis, 'kurz')}</div></div><button data-act="wo" data-v="1" aria-label="Woche vor">›</button></div>
-      <div class="size"><div class="fruit">${bild(w, 120)}</div><div><div class="kpi-l">so groß wie</div><div class="kpi">${esc(w.vgl)}</div><div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>
+      <div class="size"><div class="fruit">${bild(w, 80)}</div><div><div class="kpi-l">so groß wie</div><div class="kpi">${esc(w.vgl)}</div><div class="small muted">ca. ${laengeStr(w.cm)} · ${gewichtStr(w.g)}</div></div></div>
       ${papa() ? `${papaKarte('Für dich', w.partner)}
       <div class="card"><h2>Bei ihr</h2><p>${esc(w.mama)}</p></div>
       <div class="card"><h2>${babyName()}</h2><p>${esc(w.baby)}</p></div>
-      <div class="card"><h2>Tipp für sie</h2><p>${esc(w.tipp)}</p></div>` : `<div class="card"><h2>${babyName()}</h2><p>${esc(w.baby)}</p></div>
+      <div class="card tip"><h2>Tipp für sie</h2><p>${esc(w.tipp)}</p></div>` : `<div class="card"><h2>${babyName()}</h2><p>${esc(w.baby)}</p></div>
       <div class="card"><h2>Mama</h2><p>${esc(w.mama)}</p></div>
       <div class="card tip"><h2>Tipp der Woche</h2><p>${esc(w.tipp)}</p></div>
       <div class="card"><h2>Für den Partner</h2><p>${esc(w.partner)}</p></div>`}
       ${k !== cur ? `<button class="btn ghost full" data-act="wo" data-v="0">Zur aktuellen Woche</button>` : ''}
-      <h3>Alle Wochen (SSW)</h3><div class="weeks">${Object.keys(D.wochen).map((n) => `<button class="wk${+n === k ? ' on' : ''}${+n === cur ? ' cur' : ''}" data-act="wo" data-set="${n}">${n}+0${groesse(D.wochen[n].cm, 22)}</button>`).join('')}</div>`;
+      <h3>Alle Wochen (SSW)</h3><div class="weeks">${Object.keys(D.wochen).map((n) => `<button class="wk${+n === k ? ' on' : ''}${+n === cur ? ' cur' : ''}" data-act="wo" data-set="${n}" aria-label="SSW ${n}+0 bis ${n}+6"${+n === k ? ' aria-current="true"' : ''}>${n}</button>`).join('')}</div></div>`;
   }
 
   const TOOLS = [
