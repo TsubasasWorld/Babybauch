@@ -156,7 +156,7 @@
 
   /* ---------- Vier Bereiche ---------- */
   const B = [
-    { id: 'yoga', n: 'Schwangerschaftsyoga', k: 'Atmen, dehnen, entspannen', intro: 'Yoga kann Stress und Anspannung lindern. Die Studien dazu sind noch schwach, aber viele fühlen sich danach besser.', iq: ['yogameta'], ab: [{ n: 'Yoga-Ablauf', x: ['atmen', 'seitsitz', 'katze', 'kindstuhl', 'palme', 'stuhl', 'tisch', 'seitlage'] }],
+    { id: 'yoga', n: 'Schwangerschafts\u00ADyoga', k: 'Atmen, dehnen, entspannen', intro: 'Yoga kann Stress und Anspannung lindern. Die Studien dazu sind noch schwach, aber viele fühlen sich danach besser.', iq: ['yogameta'], ab: [{ n: 'Yoga-Ablauf', x: ['atmen', 'seitsitz', 'katze', 'kindstuhl', 'palme', 'stuhl', 'tisch', 'seitlage'] }],
       meiden: ['Hot Yoga und Überhitzen', 'Kopfstand, Handstand und alles, wobei du stürzen kannst', 'Sehr intensives Dehnen', 'Länger flach am Rücken liegen, vor allem ab Woche 16', 'Bauchlage ab dem 2. Drittel'], mq: ['nhssport', 'gvsport'] },
     { id: 'huefte', n: 'Hüfte mobilisieren', k: 'Hüfte und Becken lockern', intro: 'Sanfte Bewegung hält Hüfte und Becken locker und kann Schmerzen etwas lindern. Dass solche Übungen das Becken für die Geburt öffnen, ist nicht belegt.', iq: ['bathflex', 'norwich'], ab: [{ n: 'Hüft-Ablauf', x: ['ball', 'katze', 'kindball', 'pendel', 'wand', 'gesaess', 'schritt'] }],
       meiden: ['Alles, was wehtut', 'Intensives Dehnen, das Gewebe ist jetzt nachgiebiger', 'Tiefe Hocke, solange nicht klar ist, wie das Baby liegt: zuerst die Hebamme fragen', 'Bei Schmerzen an Schambein oder Becken: Einbeinstand, Beine weit spreizen oder überkreuzen'], mq: ['gvsport', 'berkshire', 'mkpgp'] },
