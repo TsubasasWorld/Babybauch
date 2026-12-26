@@ -29,7 +29,7 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
 html, body { margin: 0; background: var(--bg); color: var(--text); }
-body { font: 400 1rem/1.5 Figtree, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding-bottom: calc(76px + env(safe-area-inset-bottom)); min-height: 100vh; }
+body { font: 400 1rem/1.5 Figtree, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding-bottom: calc(64px + env(safe-area-inset-bottom)); min-height: 100vh; }
 button, input, select, textarea { font: inherit; color: inherit; }
 html, body, button, a, input, select, textarea, label, .card, [data-act] { touch-action: manipulation; }
 input, select, textarea { font-size: max(16px, 1rem); }
@@ -211,12 +211,12 @@ details summary { cursor: pointer; padding: 10px 0; min-height: 44px; }
 .sheet .in { background: var(--bg); width: 100%; max-width: 560px; max-height: 92vh; overflow: auto; border-radius: 20px 20px 0 0; padding: 18px 20px calc(18px + env(safe-area-inset-bottom)); }
 .sheet .hd { display: flex; align-items: center; justify-content: space-between; position: sticky; top: -18px; background: var(--bg); padding: 4px 0 8px; z-index: 1; }
 .sheet .x { background: none; border: 1.5px solid var(--rand); width: 44px; height: 44px; border-radius: 50%; cursor: pointer; flex: none; }
-.tabs { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; background: var(--bg); border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); z-index: 20; }
-.tabs button { flex: 1; max-width: 140px; background: none; border: 0; padding: 6px 0; font-size: .75rem; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; min-height: 52px; }
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; background: var(--bg); border-top: 1px solid var(--line); padding: 4px 8px max(4px, calc(env(safe-area-inset-bottom) - 14px)); z-index: 20; }
+.tabs button { flex: 1; max-width: 140px; background: none; border: 0; padding: 4px 0; font-size: .75rem; line-height: 1.3; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; min-height: 48px; }
 .tabs .ti { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .tabs button.on { color: var(--akt); font-weight: 700; }
 .tabs button.on .ti { stroke-width: 2.2; }
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(86px + env(safe-area-inset-bottom)); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 12px; z-index: 40; font-size: .875rem; max-width: calc(100% - 32px); }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(68px + env(safe-area-inset-bottom)); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 12px; z-index: 40; font-size: .875rem; max-width: calc(100% - 32px); }
 .lock { position: fixed; inset: 0; background: var(--bg); z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px; }
 .lock .box { width: 100%; max-width: 340px; text-align: center; }
 .lock input { text-align: center; letter-spacing: .3em; margin: 16px 0 12px; }
@@ -258,7 +258,7 @@ td { padding: 8px 4px; border-top: 1px solid var(--line); }
 .bot-not { display: flex; gap: 10px; align-items: flex-start; border: 2px solid var(--period); border-radius: 12px; padding: 12px 14px; margin: 8px 0; }
 .bot-not > .i { color: var(--period); }
 .bot-l { margin: 10px 0 4px; }
-.bot-in { position: sticky; bottom: calc(var(--tabh, 64px) + 8px); display: flex; gap: 8px; margin: 16px 0 8px; background: var(--bg); padding: 6px 0; }
+.bot-in { position: sticky; bottom: calc(60px + max(4px, env(safe-area-inset-bottom) - 14px)); display: flex; gap: 8px; margin: 16px 0 8px; background: var(--bg); padding: 6px 0; }
 .bot-in input { flex: 1; min-width: 0; }
 
 /* Essen, Präparat, Zeitleiste */
