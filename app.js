@@ -639,12 +639,35 @@
   }
   /* Geführter Ablauf: lauf = { st: Schritte, i, ende: Zeitpunkt, rest: Sekunden in der Pause } */
   let lauf = null, wach = null, tonK = null;
-  const ton = (hz, s = 0.16) => { if (ueb().ton === false || !tonK) return; try { const o = tonK.createOscillator(), v = tonK.createGain(), t = tonK.currentTime; o.frequency.value = hz; v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(0.25, t + 0.02); v.gain.exponentialRampToValueAtTime(0.0001, t + s); o.connect(v).connect(tonK.destination); o.start(t); o.stop(t + s + 0.02); } catch (e) { /* ohne Ton weiter */ } };
+  /* Ton am iPhone: „playback“ lässt ihn auch bei Stummschalter durch (ältere iPhones: stille Tonschleife). Muss in einem Fingertipp starten. */
+  let stille = null;
+  function tonAn() {
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = 'playback';
+      else if (/iPhone|iPad/.test(navigator.userAgent)) {
+        if (!stille) { const n = 8000, d = new DataView(new ArrayBuffer(44 + n)), t = (o, x) => [...x].forEach((c, k) => d.setUint8(o + k, c.charCodeAt(0))); t(0, 'RIFF'); d.setUint32(4, 36 + n, true); t(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true); t(36, 'data'); d.setUint32(40, n, true); for (let k = 0; k < n; k++) d.setUint8(44 + k, 128); stille = new Audio(URL.createObjectURL(new Blob([d], { type: 'audio/wav' }))); stille.loop = true; }
+        stille.play().catch(() => {});
+      }
+      if (!tonK || tonK.state === 'closed') tonK = new (window.AudioContext || window.webkitAudioContext)();
+      if (tonK.state !== 'running') tonK.resume().catch(() => {});
+    } catch (e) { /* ohne Ton weiter */ }
+  }
+  function tonAus() { if (stille) stille.pause(); try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (e) { /* egal */ } if (tonK) { const k = tonK; tonK = null; setTimeout(() => k.close().catch(() => {}), 700); } }
+  async function ton(hz, s = 0.3) {
+    const k = tonK; if (ueb().ton === false || !k) return;
+    try {
+      if (k.state !== 'running') await Promise.race([k.resume(), new Promise((ok) => setTimeout(ok, 800))]);
+      if (k.state !== 'running') return;
+      const o = k.createOscillator(), v = k.createGain(), t = k.currentTime + 0.02; o.type = 'triangle'; o.frequency.value = hz;
+      v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(0.7, t + 0.02); v.gain.exponentialRampToValueAtTime(0.0001, t + s);
+      o.connect(v).connect(k.destination); o.start(t); o.stop(t + s + 0.02);
+    } catch (e) { /* ohne Ton weiter */ }
+  }
   async function wachBleiben() { try { if (navigator.wakeLock && !wach) { wach = await navigator.wakeLock.request('screen'); wach.addEventListener('release', () => { wach = null; }); if (!lauf) wach.release(); } } catch (e) { wach = null; } }
-  function laufEnde() { if (!lauf) return; lauf = null; if (wach) { wach.release().catch(() => {}); wach = null; } }
+  function laufEnde() { if (!lauf) return; lauf = null; tonAus(); if (wach) { wach.release().catch(() => {}); wach = null; } }
   function laufStart(v) {
     const [id, i] = v.split(':'), b = UE.B.find((x) => x.id === id), ids = i != null && b ? uIds(b, b.ab[+i]) : [id], st = UE.schritte(ids, state.settings.geboren ? 1 : ueb().stufe, ueb().becken); if (!st.length) return;
-    try { tonK = tonK || new (window.AudioContext || window.webkitAudioContext)(); tonK.resume(); } catch (e) { tonK = null; }
+    if (ueb().ton !== false) { tonAn(); ton(784); }   // gleich ein Ton, damit man hört, dass er geht
     lauf = { st, i: 0, n: ids.length, name: i != null ? b.ab[+i].n : UE.U[id].n, ende: Date.now() + st[0].sek * 1000, rest: null }; wachBleiben(); oeffne('u-los');
   }
   function laufStarten(v) {
@@ -668,7 +691,7 @@
       <div class="lauf-kn"><button class="btn sec" data-act="uzur">Zurück</button><button class="btn" data-act="upause">${lauf.rest != null ? 'Weiter' : 'Pause'}</button><button class="btn sec" data-act="uvor">Nächste</button></div></div>`;
   }
   const laufRest = () => (lauf.rest != null ? lauf.rest : (lauf.ende - Date.now()) / 1000);
-  function laufAuf(i) { const war = lauf.rest != null; lauf.i = Math.max(0, i); const x = lauf.st[lauf.i]; if (x) { lauf.ende = Date.now() + x.sek * 1000; if (war) lauf.rest = x.sek; ton(x.t === 'tun' ? (x.f === 'A' ? 440 : 587) : 392); } else { ton(660, 0.5); if (wach) wach.release().catch(() => {}); } render(); }
+  function laufAuf(i) { const war = lauf.rest != null; lauf.i = Math.max(0, i); const x = lauf.st[lauf.i]; if (x) { lauf.ende = Date.now() + x.sek * 1000; if (war) lauf.rest = x.sek; ton(x.t === 'tun' ? (x.f === 'A' ? 659 : 880) : 523); } else { ton(988, 0.7); if (wach) wach.release().catch(() => {}); } render(); }
   function laufZeigen() {
     const z = $('#lz'); if (!z) return; const zeig = () => { z.textContent = Math.max(1, Math.ceil(laufRest())); };
     zeig(); tick = setInterval(() => {
@@ -1346,8 +1369,8 @@
       case 'fsok': case 'fsneu': { const t = L.todayStr(); if (!state.fuerSie || state.fuerSie.d !== t) state.fuerSie = { d: t, n: 0, ok: false }; if (act === 'fsok') state.fuerSie.ok = true; else state.fuerSie.n++; save(); neuMitEntwurf(); break; }
       case 'tool': if (b.dataset.v === 'frag') chat = []; oeffne(b.dataset.v); break; // Frag nach startet immer leer
       case 'ulos': laufStarten(b.dataset.v); break;
-      case 'uton': ueb().ton = ueb().ton === false; save(); render(); break;
-      case 'upause': if (lauf.rest != null) { lauf.ende = Date.now() + lauf.rest * 1000; lauf.rest = null; wachBleiben(); } else lauf.rest = Math.max(0.5, laufRest()); render(); break;
+      case 'uton': ueb().ton = ueb().ton === false; if (ueb().ton) { tonAn(); ton(784); } save(); render(); break;
+      case 'upause': if (lauf.rest != null) { lauf.ende = Date.now() + lauf.rest * 1000; lauf.rest = null; if (ueb().ton !== false) tonAn(); wachBleiben(); } else lauf.rest = Math.max(0.5, laufRest()); render(); break;
       case 'uvor': laufSprung(1); break;
       case 'uzur': laufSprung(-1); break;
       case 'ubecken': ueb().becken = b.checked; save(); neuMitEntwurf(); break;
