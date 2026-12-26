@@ -4,7 +4,7 @@
    Ohne Adresse in BOTE ist die Funktion unsichtbar. */
 (function (root) {
   'use strict';
-  const BOTE = '';   // Adresse des Cloudflare Workers, z. B. https://babybauch-bote.NAME.workers.dev
+  const BOTE = 'https://kleiner-bote.pages.dev';   // Adresse des Boten
   const ABSENDER = 'https://tsubasasworld.github.io/Babybauch/', MERKER = 'babybauch_push_v1';
   const te = new TextEncoder(), S = () => root.crypto.subtle;
   const roh = (u8) => { let s = ''; u8.forEach((b) => { s += String.fromCharCode(b); }); return btoa(s); };
