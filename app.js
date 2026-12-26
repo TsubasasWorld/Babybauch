@@ -63,7 +63,11 @@
 
   /* ---------- Wege: Werkzeug öffnen und zurück ---------- */
   let weg = [], schweigen = 0;   // weg: woher jedes offene Werkzeug kam (je ein Eintrag im Browser-Verlauf); schweigen: selbst ausgelöste Sprünge
-  function oeffne(t) { weg.push({ tab, tool }); tab = t === 'warn' || t === 'mutterschutz' ? tab : t.startsWith('m-') ? 'mehr' : t.startsWith('u-') ? 'ueben' : 'tools'; tool = t; history.pushState({ tool: t }, ''); render(); }
+  // Stelle auf der Seite: Scrollhöhe und aufgeklappte Teile, damit „Zurück“ dort landet, wo man war
+  const stelle = () => ({ y: window.scrollY, auf: [...document.querySelectorAll('#view details')].map((d, i) => [d.dataset.k || String(i), d.open]) });
+  function zurStelle(s) { if (!s || !s.auf) return; const m = new Map(s.auf); document.querySelectorAll('#view details').forEach((d, i) => { const k = d.dataset.k || String(i); if (m.has(k)) d.open = m.get(k); }); window.scrollTo(0, s.y || 0); }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function oeffne(t) { weg.push(Object.assign({ tab, tool }, stelle())); tab = t === 'warn' || t === 'mutterschutz' ? tab : t.startsWith('m-') ? 'mehr' : t.startsWith('u-') ? 'ueben' : 'tools'; tool = t; history.pushState({ tool: t }, ''); render(); }
   function zuReiter(t) { if (weg.length) { schweigen++; history.go(-weg.length); weg = []; } tab = t; tool = null; render(); }
 
   /* ---------- Speichern / Verschlüsseln (wie Zyklus-App) ---------- */
@@ -1349,7 +1353,7 @@
   }
 
   /* ---------- Ereignisse ---------- */
-  window.addEventListener('popstate', () => { if (schweigen) { schweigen--; return; } const z = weg.pop(); if (!z) return; tab = z.tab; tool = z.tool; render(); });
+  window.addEventListener('popstate', () => { if (schweigen) { schweigen--; return; } const z = weg.pop(); if (!z) return; tab = z.tab; tool = z.tool; render(); zurStelle(z); });
   $('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; wocheSel = null; zuReiter(b.dataset.tab); };
   $('#view').addEventListener('click', async (ev) => {
     const rolle = ev.target.closest('#s-ro .chip');
@@ -1539,17 +1543,21 @@
   const benennen = new MutationObserver(beschriften); ['#view', '#sheet'].forEach((x) => benennen.observe($(x), { childList: true, subtree: true })); beschriften();
   let lastDay = L.todayStr();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && L.todayStr() !== lastDay && $('#lock').hidden) { lastDay = L.todayStr(); neuMitEntwurf(); } });
-  // Neue Fassung: beim Öffnen und Zurückkommen nachsehen, dann neu laden, aber nie beim Tippen oder in einem offenen Werkzeug
+  // Neue Fassung: beim Öffnen und Zurückkommen nachsehen, dann neu laden, aber nie beim Tippen oder in einem offenen Werkzeug.
+  // Wer schon tippt oder scrollt, wird nicht gestört: dann erst beim nächsten Zurückkommen. Reiter und Stelle bleiben erhalten.
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    const hatte = !!navigator.serviceWorker.controller; let neueFassung = false;
+    const hatte = !!navigator.serviceWorker.controller; let neueFassung = false, beruehrt = false;
+    ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach((x) => document.addEventListener(x, () => { beruehrt = true; }, { capture: true, passive: true }));
+    const neuLaden = () => { if (!neueFassung || beruehrt || tool || !state.settings.et || tippt() || document.visibilityState !== 'visible') return; neueFassung = false; try { sessionStorage.setItem('babybauch-stelle', JSON.stringify(Object.assign({ tab }, stelle()))); } catch (e) { /* dann eben Heute */ } location.reload(); };
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
-      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return; beruehrt = false; neuLaden(); reg.update().catch(() => {}); });
     }).catch(() => {});
     navigator.serviceWorker.addEventListener('controllerchange', () => { neueFassung = hatte; });
-    setInterval(() => { if (neueFassung && !tool && state.settings.et && !tippt()) { neueFassung = false; location.reload(); } }, 1000);
+    setInterval(neuLaden, 1000);
   }
   if (localStorage.getItem(ENC)) showLock();
-  else { try { state = normalize(JSON.parse(localStorage.getItem(PLAIN))); } catch (e) { state = fresh(); } merken(); render(); }
+  else { try { state = normalize(JSON.parse(localStorage.getItem(PLAIN))); } catch (e) { state = fresh(); } merken(); let vor = null; try { vor = JSON.parse(sessionStorage.getItem('babybauch-stelle')); } catch (e) { /* normaler Start */ } if (vor && ['heute', 'woche', 'wir', 'ueben', 'tools', 'mehr'].includes(vor.tab)) tab = vor.tab; render(); zurStelle(vor); }
+  try { sessionStorage.removeItem('babybauch-stelle'); } catch (e) { /* egal */ }
   if (SY) SY.starten();
   pushFrisch();
 })();
