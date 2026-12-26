@@ -63,7 +63,7 @@
 
   /* ---------- Wege: Werkzeug öffnen und zurück ---------- */
   let weg = [], schweigen = 0;   // weg: woher jedes offene Werkzeug kam (je ein Eintrag im Browser-Verlauf); schweigen: selbst ausgelöste Sprünge
-  function oeffne(t) { weg.push({ tab, tool }); tab = t === 'warn' || t === 'mutterschutz' ? tab : t.startsWith('m-') ? 'mehr' : 'tools'; tool = t; history.pushState({ tool: t }, ''); render(); }
+  function oeffne(t) { weg.push({ tab, tool }); tab = t === 'warn' || t === 'mutterschutz' ? tab : t.startsWith('m-') ? 'mehr' : t.startsWith('u-') ? 'ueben' : 'tools'; tool = t; history.pushState({ tool: t }, ''); render(); }
   function zuReiter(t) { if (weg.length) { schweigen++; history.go(-weg.length); weg = []; } tab = t; tool = null; render(); }
 
   /* ---------- Speichern / Verschlüsseln (wie Zyklus-App) ---------- */
@@ -220,10 +220,12 @@
     else if (tab === 'heute') v.innerHTML = vHeute();
     else if (tab === 'woche') v.innerHTML = vWoche();
     else if (tab === 'wir') v.innerHTML = vWir();
+    else if (tab === 'ueben') v.innerHTML = vUeben();
     else if (tab === 'tools') v.innerHTML = vTools();
     else v.innerHTML = vMehr();
     if (tab === 'tools' && tool === 'wehen' && state.wehen.some((w) => !w.e)) tick = setInterval(() => { const el = $('#wlive'); if (el) { const a = state.wehen.find((w) => !w.e); el.textContent = a ? L.fmtDauer((Date.now() - a.s) / 1000) : ''; } }, 500);
     if (tab === 'tools' && tool === 'tritte' && state.trittAktiv) tick = setInterval(() => { const el = $('#tlive'); if (el) el.textContent = L.fmtDauer((Date.now() - state.trittAktiv.s) / 1000); }, 1000);
+    if (tool === 'u-los' && lauf) laufZeigen(); else laufEnde();
     if (tab === 'tools' && tool === 'fotos') ladeFotos();
     if (state.babyAktiv && $('#blive')) tick = setInterval(() => { const el = $('#blive'); if (el && state.babyAktiv) el.textContent = L.fmtDauer((Date.now() - state.babyAktiv.s) / 1000); }, 1000);
     if (tab === 'tools' && tool === 'rechner') bindRechner();
@@ -586,6 +588,94 @@
     if (id === 'gewicht' && state.gewicht.length) { const x = state.gewicht.slice().sort((a, b) => (a.d < b.d ? 1 : -1))[0]; return `${zahl(x.kg)} kg am ${fmt(x.d, 'kurz')}`; }
     return '';
   }
+  /* ---------- Reiter „Übungen“: Yoga, Hüfte, Rücken, Beckenboden (Daten und Figuren: uebungen.js) ----------
+     state.uebung bleibt auf diesem Handy: ok = Vorab-Fragen gelesen, becken = Schmerzen an Schambein/Becken, stufe = Beckenboden 1|2, ton. */
+  const UE = window.Uebungen, ueb = () => (state.uebung = state.uebung || { ton: true });
+  const uQ = (ids) => quellen([...new Set(ids)].map((q) => UE.Q[q]));
+  const uListe = (xs) => `<ul>${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  const uFach = (k, titel, html, auf, sub) => `<details class="fach" data-k="${k}"${auf ? ' open' : ''}><summary><span><b>${titel}</b>${sub ? `<span class="small muted">${sub}</span>` : ''}</span></summary><div class="innen">${html}</div></details>`;
+  const uIds = (b, a) => UE.liste(a.x, ueb().becken, !!state.settings.geboren);
+  const uMin = (ids) => Math.max(1, Math.round(UE.dauer(ids, ueb().stufe) / 60));
+  const uFig = (id, f, um) => `<div class="figur">${UE.svg(UE.U[id].fig, f, !state.settings.geboren, um)}</div>`;
+  const uDauer = (u0) => { const u = UE.fassung(u0, ueb().stufe); return u.takt ? `${u.wdh}-mal${u.stufen && u.wdh * u.takt[0][1] > 10 ? `, ${u.takt[0][1]} Sekunden halten` : ''}` : u.sek ? `${u.sek >= 60 ? (u.sek / 60) + (u.sek === 60 ? ' Minute' : ' Minuten') : u.sek + ' Sekunden'}${u.seite ? ' je Seite' : ''}` : 'im Alltag'; };
+  function vUeben() {
+    const geb = !!state.settings.geboren, bs = UE.B.filter((b) => !geb || b.id === 'becken'), figur = { yoga: 'palme', huefte: 'ball', ruecken: 'katze', becken: 'seitlage' };
+    return `<h1>Übungen</h1><p>${papa() ? 'Für sie geschrieben. Du kannst mitmachen, ansagen oder daneben sein, wenn sie Halt braucht.' : geb ? 'Nach der Geburt fängst du beim Beckenboden an, ganz sanft.' : 'Ruhig atmen und nur so weit gehen, wie es angenehm ist.'}</p>
+      <div class="uebl">${bs.map((b) => `<button class="uebk" data-act="tool" data-v="u-${b.id}">${uFig2(figur[b.id])}<span><b>${b.n}</b><span class="small">${geb ? 'Sanft beginnen, nach der Geburt' : b.k}</span><span class="small muted">${b.ab.length > 1 ? 'ab ' : 'etwa '}${uMin(uIds(b, b.ab[0]))} ${uMin(uIds(b, b.ab[0])) === 1 ? 'Minute' : 'Minuten'}</span></span></button>`).join('')}</div>
+      ${geb ? '<p class="small muted">Yoga, Hüfte und Rücken waren für die Schwangerschaft gedacht. Womit du jetzt weitermachst, sagt dir die Hebamme oder ein Rückbildungskurs.</p>' : ''}
+      <button class="warnzeile" data-act="tool" data-v="u-stopp">${ic('ask')}<span>Vorher fragen, wann aufhören?</span><span aria-hidden="true">›</span></button>`;
+  }
+  const uFig2 = (f) => `<span class="figur">${UE.svg(f, 'B', !state.settings.geboren)}</span>`;
+  const beckenSchalter = () => `<label class="uebs"><span><b>${papa() ? 'Sie hat' : 'Ich habe'} Schmerzen am Schambein oder Becken</b><span class="small muted">Dann fallen unpassende Übungen weg</span></span><input type="checkbox" class="switch" data-act="ubecken" ${ueb().becken ? 'checked' : ''}></label>`;
+  function vUebBereich(id) {
+    const b = UE.B.find((x) => x.id === id), geb = !!state.settings.geboren, T = UE.T, p = papa(), becken = !!ueb().becken; if (!b || (geb && id !== 'becken')) return vUeben();
+    const alle = [...new Set(b.ab.flatMap((a) => a.x).concat(b.extra || []))].filter((x) => !geb || UE.U[x].nach), gut = UE.liste(alle, becken, geb), raus = alle.filter((x) => !gut.includes(x));
+    const los = b.ab.map((a, i) => `<button class="btn ${i ? 'sec' : ''} full" data-act="ulos" data-v="${id}:${i}">${esc(a.n)} · ${uMin(uIds(b, a))} Min.</button>`).join('');
+    const eine = (x) => { const u = UE.U[x]; return uFach('u-' + x, esc(u.n), `<div class="figpaar">${uFig(x, 'A')}${uFig(x, 'B')}</div><ol>${u.s.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+      ${geb ? '' : `<p><b>Mit großem Bauch:</b> ${esc(u.b)}</p>`}<p><b>Achte darauf:</b> ${esc(u.a)}</p>${u.takt || u.sek || u.stufen ? `<button class="btn sec full" data-act="ulos" data-v="${x}">Nur diese Übung</button>` : ''}${uQ(u.q)}`, false, `${esc(u.w)} · ${uDauer(u)}`); };
+    return kopf(b.n) + `<p>${esc(geb ? T.nach[0] : b.intro)}</p>
+      ${id === 'ruecken' ? `<div class="card tip"><p>${esc(T.rueckenAnruf)}</p>${uQ(T.rueckenAnrufQ)}</div>${p ? `<h3>Das kannst du tun</h3>${uListe(T.partner)}` : ''}<h3>Schnelle Hilfe</h3>${uListe(T.sofortRuecken)}<h3>Übungen</h3>` : ''}
+      ${id === 'becken' ? uFach('u-finden', 'So findest du die richtigen Muskeln', `<p>${esc(T.finden)}</p>${uQ(T.findenQ)}`, !ueb().ok) : beckenSchalter()}
+      ${id === 'becken' && !geb ? `<div class="chips" id="u-stufe"><button class="chip${ueb().stufe === 2 ? '' : ' on'}" data-act="ustufe" data-v="1">Start: 5 Sekunden</button><button class="chip${ueb().stufe === 2 ? ' on' : ''}" data-act="ustufe" data-v="2">Ziel: 10 Sekunden</button></div>` : ''}
+      <div class="uebb">${los}</div>
+      <h3>Einzelne Übungen</h3><div class="fachl">${gut.map(eine).join('')}</div>
+      ${raus.length ? `<p class="small muted">Weggelassen wegen der Schmerzen: ${raus.map((x) => esc(UE.U[x].n)).join(', ')}. Lass dir von einer Physiotherapeutin zeigen, was dir hilft.</p>` : ''}
+      <h3>Gut zu wissen</h3><div class="fachl">
+      ${id === 'ruecken' ? uFach('u-alltag', 'Alltag und Schlaf', uListe(T.alltag) + uQ(T.alltagQ)) + (p ? '' : uFach('u-partner', 'Das kann dein Partner tun', uListe(['Dein Kreuz und den Po sanft massieren, während du seitlich liegst oder am Ball lehnst. Nicht am Bauch und nicht fest an den Beinen.', T.partner[1], T.partner[2], T.partner[3]]))) + uFach('u-mittel', 'Schmerzmittel', `<p>${esc(T.schmerzmittel)}</p>${uQ(T.schmerzmittelQ)}`) : ''}
+      ${id === 'becken' ? (geb ? uFach('u-nach', 'Nach der Geburt', uListe(T.nach.slice(1)) + uQ(T.nachQ)) : uFach('u-damm', 'Dammmassage ab Woche 34', uListe(T.damm) + uQ(T.dammQ)) + uFach('u-nach', 'Nach der Geburt', uListe(T.nach) + uQ(T.nachQ))) + uFach('u-physio', 'Wann zur Ärztin oder Physiotherapie', uListe(T.physio) + uQ(T.physioQ)) : ''}
+      ${uFach('u-meiden', 'Was du besser lässt', uListe(b.meiden.filter((x) => !geb || !/Woche|Drittel/.test(x))) + uQ(b.mq))}</div>
+      <button class="warnzeile" data-act="tool" data-v="u-stopp">${ic('ask')}<span>Vorher fragen, wann aufhören?</span><span aria-hidden="true">›</span></button>
+      ${uQ(b.iq)}<p class="small muted">Recherche vom 26.12.2026. Ersetzt keine Hebamme und keine Physiotherapie.</p>`;
+  }
+  function vUebStopp() {
+    const T = UE.T, geb = !!state.settings.geboren;
+    return kopf('Vorher fragen, wann aufhören') + `${geb ? '' : `<h3>Vorher mit der Ärztin reden bei</h3>${uListe(T.fragen)}${uQ(T.fragenQ)}`}
+      <h3>Aufhören und anrufen bei</h3>${uListe(geb ? T.stoppNach : T.stopp)}${uQ(geb ? T.stoppNachQ : T.stoppQ)}
+      <p>${esc(geb ? T.notfallNach : T.notfall)}</p>${uQ(geb ? ['nhsnach', 'nhsrueck'] : T.notfallQ)}
+      <button class="btn sec full" data-act="tool" data-v="warn">${ic('phone')} Nummern zum Anrufen</button>`;
+  }
+  /* Geführter Ablauf: lauf = { st: Schritte, i, ende: Zeitpunkt, rest: Sekunden in der Pause } */
+  let lauf = null, wach = null, tonK = null;
+  const ton = (hz, s = 0.16) => { if (ueb().ton === false || !tonK) return; try { const o = tonK.createOscillator(), v = tonK.createGain(), t = tonK.currentTime; o.frequency.value = hz; v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(0.25, t + 0.02); v.gain.exponentialRampToValueAtTime(0.0001, t + s); o.connect(v).connect(tonK.destination); o.start(t); o.stop(t + s + 0.02); } catch (e) { /* ohne Ton weiter */ } };
+  async function wachBleiben() { try { if (navigator.wakeLock && !wach) { wach = await navigator.wakeLock.request('screen'); wach.addEventListener('release', () => { wach = null; }); if (!lauf) wach.release(); } } catch (e) { wach = null; } }
+  function laufEnde() { if (!lauf) return; lauf = null; if (wach) { wach.release().catch(() => {}); wach = null; } }
+  function laufStart(v) {
+    const [id, i] = v.split(':'), b = UE.B.find((x) => x.id === id), ids = i != null && b ? uIds(b, b.ab[+i]) : [id], st = UE.schritte(ids, state.settings.geboren ? 1 : ueb().stufe); if (!st.length) return;
+    try { tonK = tonK || new (window.AudioContext || window.webkitAudioContext)(); tonK.resume(); } catch (e) { tonK = null; }
+    lauf = { st, i: 0, n: ids.length, name: i != null ? b.ab[+i].n : UE.U[id].n, ende: Date.now() + st[0].sek * 1000, rest: null }; wachBleiben(); oeffne('u-los');
+  }
+  function laufStarten(v) {
+    if (ueb().ok) return laufStart(v);
+    const T = UE.T;
+    sheet('Einmal vorab', `<p>Trifft davon etwas zu? Dann zuerst mit der Ärztin oder Hebamme reden.</p>${uListe(state.settings.geboren ? ['Kaiserschnitt oder Dammriss, der noch heilt', 'Schmerzen beim Anspannen', 'Die Hebamme hat noch kein OK gegeben'] : T.fragen)}
+      <button class="btn full" id="u-ok">Nichts davon, los geht's</button><p class="small muted" style="margin-top:12px">Diese Frage kommt nur einmal. Du findest sie unter „Vorher fragen, wann aufhören?“.</p>`);
+    $('#u-ok').onclick = () => { ueb().ok = true; save(); closeSheet(); laufStart(v); };
+  }
+  function vLauf() {
+    const x = lauf.st[lauf.i];
+    if (!x) return `<div class="lauf"><div class="lauf-kopf"><b>${esc(lauf.name)}</b></div><div class="lauf-mitte"><h1>Geschafft!</h1><p>Trink einen Schluck und bleib noch kurz sitzen.</p></div><button class="btn full" data-act="back">Fertig</button></div>`;
+    const u = UE.U[x.id], ruhe = x.t !== 'tun';
+    return `<div class="lauf"><div class="lauf-kopf"><button class="btn sm ghost" data-act="back">Beenden</button><span class="small muted">Übung ${x.i + 1} von ${lauf.n}</span><button class="btn sm ghost" data-act="uton" aria-pressed="${ueb().ton !== false}">${ueb().ton === false ? 'Ton aus' : 'Ton an'}</button></div>
+      <div class="lauf-balken">${Array.from({ length: lauf.n }, (_, k) => `<i class="${k < x.i ? 'fertig' : k === x.i ? 'jetzt' : ''}"></i>`).join('')}</div>
+      <div class="lauf-mitte">${uFig(x.id, x.f || 'A', x.s === 1)}<h1>${esc(u.n)}</h1>
+        <div class="lauf-an" aria-live="polite">${x.t === 'vor' ? 'Gleich geht es los' : x.t === 'wechsel' ? 'Seite wechseln' : esc(x.ansage)}</div>
+        <div class="lauf-z" id="lz"></div>
+        <div class="small muted">${x.n ? `${x.n} von ${x.von}` : u.seite && !ruhe ? (x.s ? 'Andere Seite' : 'Erste Seite') : '&nbsp;'}</div>
+        ${x.t === 'vor' ? `<p class="lauf-text">${esc(u.s.slice(0, 2).join(' '))}</p>` : ''}</div>
+      <div class="lauf-kn"><button class="btn sec" data-act="uzur">Zurück</button><button class="btn" data-act="upause">${lauf.rest != null ? 'Weiter' : 'Pause'}</button><button class="btn sec" data-act="uvor">Nächste</button></div></div>`;
+  }
+  const laufRest = () => (lauf.rest != null ? lauf.rest : (lauf.ende - Date.now()) / 1000);
+  function laufAuf(i) { const war = lauf.rest != null; lauf.i = Math.max(0, i); const x = lauf.st[lauf.i]; if (x) { lauf.ende = Date.now() + x.sek * 1000; if (war) lauf.rest = x.sek; ton(x.t === 'tun' ? (x.f === 'A' ? 440 : 587) : 392); } else { ton(660, 0.5); if (wach) wach.release().catch(() => {}); } render(); }
+  function laufZeigen() {
+    const z = $('#lz'); if (!z) return; const zeig = () => { z.textContent = Math.max(1, Math.ceil(laufRest())); };
+    zeig(); tick = setInterval(() => {
+      if (!lauf || lauf.rest != null) return; const r = laufRest();
+      if (r < -3) { lauf.rest = lauf.st[lauf.i].sek; return render(); }   // Handy war gesperrt: anhalten statt weiterspringen
+      if (r <= 0) return laufAuf(lauf.i + 1); zeig();
+    }, 200);
+  }
+  const laufSprung = (d) => { const x = lauf.st[lauf.i], ziel = x ? x.i + d : lauf.n - 1; if (ziel < 0) return laufAuf(0); const k = lauf.st.findIndex((y) => y.i === ziel); laufAuf(k < 0 ? lauf.st.length : k); };
+
   function vTools() {
     // Was gerade zählt, steht oben: ab SSW 36 (beim Papa immer) die Geburt, nach der Geburt das Baby. Jedes Werkzeug kommt genau einmal vor.
     const folge = state.settings.geboren ? ['danach', 'alltag', 'geburt'] : papa() || st().weeks >= 36 ? ['geburt', 'alltag', 'danach'] : ['alltag', 'geburt', 'danach'];
@@ -599,6 +689,9 @@
   function vTool(id) {
     if (id === 'warn') return vWarn();
     if (id === 'mutterschutz') return vMutterschutz();
+    if (id === 'u-stopp') return vUebStopp();
+    if (id === 'u-los') return lauf ? vLauf() : vUeben();
+    if (id.startsWith('u-')) return vUebBereich(id.slice(2));
     if (id === 'm-abgleich') return vAbgleich();
     if (id === 'm-ssw') return vSchwanger();
     if (id === 'm-daten') return vDaten();
@@ -1249,6 +1342,13 @@
       case 'goto': if (b.dataset.v === 'termine') oeffne('termine'); else zuReiter(b.dataset.v); break;
       case 'fsok': case 'fsneu': { const t = L.todayStr(); if (!state.fuerSie || state.fuerSie.d !== t) state.fuerSie = { d: t, n: 0, ok: false }; if (act === 'fsok') state.fuerSie.ok = true; else state.fuerSie.n++; save(); neuMitEntwurf(); break; }
       case 'tool': if (b.dataset.v === 'frag') chat = []; oeffne(b.dataset.v); break; // Frag nach startet immer leer
+      case 'ulos': laufStarten(b.dataset.v); break;
+      case 'uton': ueb().ton = ueb().ton === false; save(); render(); break;
+      case 'upause': if (lauf.rest != null) { lauf.ende = Date.now() + lauf.rest * 1000; lauf.rest = null; wachBleiben(); } else lauf.rest = Math.max(0.5, laufRest()); render(); break;
+      case 'uvor': laufSprung(1); break;
+      case 'uzur': laufSprung(-1); break;
+      case 'ubecken': ueb().becken = b.checked; save(); neuMitEntwurf(); break;
+      case 'ustufe': ueb().stufe = +b.dataset.v; save(); neuMitEntwurf(); break;
       case 'kneu': kontaktSheet(null, b.dataset.v); break;
       case 'kedit': kontaktSheet(id); break;
       case 'gp': { state.plan = state.plan || {}; if (b.checked) state.plan[b.dataset.v] = true; else delete state.plan[b.dataset.v]; save(); break; }

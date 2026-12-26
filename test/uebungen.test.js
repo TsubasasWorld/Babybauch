@@ -1,0 +1,15 @@
+const assert = require('assert'), fs = require('fs'), path = require('path'), X = require('../uebungen.js');
+let n = 0; const t = (name, f) => { f(); n++; console.log('ok ' + name); };
+const alle = Object.entries(X.U), ids = new Set(alle.map(([k]) => k));
+t('Jede Übung ist vollständig und hat eine Quelle', () => alle.forEach(([k, u]) => { assert(u.n && u.w && u.b && u.a && u.s.length >= 3 && u.s.length <= 5, k); assert(u.q.length && u.q.every((q) => X.Q[q]), k); assert(X.F[u.fig], k); }));
+t('Bereiche kennen nur vorhandene Übungen und Quellen', () => X.B.forEach((b) => { b.ab.forEach((a) => a.x.forEach((x) => assert(ids.has(x), x))); (b.extra || []).forEach((x) => assert(ids.has(x), x)); b.iq.concat(b.mq).forEach((q) => assert(X.Q[q], q)); }));
+t('Alle Übungen kommen vor', () => { const da = new Set(X.B.flatMap((b) => b.ab.flatMap((a) => a.x).concat(b.extra || []))); ids.forEach((k) => assert(da.has(k), k)); });
+t('Textquellen vorhanden', () => Object.entries(X.T).filter(([k]) => /Q$/.test(k)).forEach(([k, v]) => v.forEach((q) => assert(X.Q[q], k))));
+t('Bei Beckenschmerzen fallen Gesäß und Schrittstellung weg', () => { const l = X.liste(X.B[1].ab[0].x, true); assert(!l.includes('gesaess') && !l.includes('schritt')); assert.strictEqual(l.length, 5); });
+t('Nach der Geburt bleiben nur die passenden', () => assert.deepStrictEqual(X.liste(['halten', 'impulse', 'unterarm', 'katze'], false, true), ['halten', 'impulse']));
+t('Yoga dauert etwa 10 Minuten', () => { const m = X.dauer(X.B[0].ab[0].x) / 60; assert(m > 8 && m < 11.5, m); });
+t('Seitenwechsel und Wiederholungen', () => { const s = X.schritte(['seitsitz']); assert.deepStrictEqual(s.map((x) => x.t), ['vor', 'tun', 'wechsel', 'tun']); assert.strictEqual(X.schritte(['halten'], 1).filter((x) => x.t === 'tun').length, 10); assert.strictEqual(X.schritte(['halten'], 2).filter((x) => x.t === 'tun').length, 20); });
+t('Figuren ohne Rechenfehler', () => Object.keys(X.F).forEach((f) => ['A', 'B'].forEach((p) => [true, false].forEach((b) => assert(!/NaN|undefined/.test(X.svg(f, p, b)), f)))));
+t('Nichts Unbelegtes oder Ausgeschlossenes', () => alle.forEach(([k, u]) => assert(!/öffnet das Becken|leichtere Geburt|Harnstrahl/.test(JSON.stringify(u)), k)));
+t('Im Offline-Speicher und in index.html', () => ['sw.js', 'index.html'].forEach((f) => assert(fs.readFileSync(path.join(__dirname, '..', f), 'utf8').includes('uebungen.js'), f)));
+console.log(n + ' Tests ok');
