@@ -304,9 +304,10 @@
     const g = state.settings.geboren, alt = L.diff(g, L.todayStr());
     const ms = L.mutterschutz(state.settings.et, g, state.settings.lang);
     const w = Math.floor(alt / 7), d = alt % 7;
-    return `<div class="held"><h1>${babyName()} ist da!</h1>
+    return `${papa() ? wunschKarte() : ''}<div class="held"><h1>${babyName()} ist da!</h1>
       <div class="sub">geboren am ${fmt(g, 'jahr')} · ${alt === 0 ? 'heute' : `${w ? w + ' Wo. ' : ''}${d} Tag${d === 1 ? '' : 'e'} alt`}</div></div>
       ${warnZeile()}
+      ${papa() ? '' : wunschKarte()}
       ${babyKnoepfe()}<button class="btn ghost full" style="margin-bottom:12px" data-act="tool" data-v="baby">Protokoll und Tagesübersicht ›</button>
       ${alt <= 56 ? `<div class="card row" data-act="tool" data-v="wochenbett"><div>${ic('home')} <b>Wochenbett: Woche ${w + 1} von etwa 8</b><div class="small muted">${papa() ? 'Warnzeichen bei ihr, und wie es dir geht' : 'Was normal ist, Warnzeichen, Hebammenbesuche'}</div></div><span class="muted">›</span></div>` : ''}
       ${papa() ? fuerSieKarte() + hilftKarte() : ''}
@@ -336,6 +337,35 @@
     if (papa()) return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Was ihr gerade hilft</div>${t ? `<p>${esc(t)}</p>` : '<p class="small muted">Noch nichts eingetragen. Sie kann es in ihrer App im Reiter Wir schreiben, du siehst es nach dem Abgleich.</p>'}</div>`;
     return `<div class="card hilft"><div class="kpi-l">${ic('heart')} Sag's dem Papa: Was dir gerade hilft</div><textarea data-gn="mhilft" rows="2" maxlength="1000" placeholder="z. B. Fußmassage am Abend">${esc(t)}</textarea>${SY && SY.code() ? '<p class="small muted">Dein Partner sieht das in ein paar Sekunden.</p>' : geteilt() ? '<p class="small muted">Dein Partner sieht das nach dem nächsten Abgleich.</p>' : ohneKnopf ? '' : '<p class="small muted">Damit er es sieht: den Live-Abgleich einschalten.</p><button class="btn sm sec" data-act="tool" data-v="m-abgleich">Zum Live-Abgleich</button>'}</div>`;
   }
+  /* ---------- „Ich brauch was“: ein Wunsch an den Papa ----------
+     Liegt in planNotiz (Schlüssel gn|wunsch, gn|wunschok), damit auch ältere Versionen ihn beim Abgleich durchlassen.
+     wunsch = „Zeitpunkt Text“, wunschok = Zeitpunkt des Wunsches, zu dem „Mach ich“ gehört. */
+  const WUENSCHE = ['Massage', 'Was zu essen', 'Was zu trinken', 'Ruhe', 'Eine Umarmung', 'Hilfe im Haushalt', 'Ruf mich an', 'Komm bitte heim'];
+  function wunsch() {
+    const n = state.planNotiz || {}, m = /^(\d{13}) ([\s\S]+)$/.exec(n.wunsch || '');
+    return m ? { s: +m[1], t: m[2], ok: n.wunschok === m[1] } : null;
+  }
+  function wunschWeg() { if (state.planNotiz) { delete state.planNotiz.wunsch; delete state.planNotiz.wunschok; } }
+  function wunschKarte() {
+    const x = wunsch(), live = !!(SY && SY.code());
+    if (!x) return papa() ? '' : `<button class="btn full los" data-act="wneu">${ic('heart')} Ich brauch was</button>`;
+    const tag = L.todayStr(new Date(x.s)), wann = `${tag === L.todayStr() ? 'heute' : fmt(tag, 'kurz')}, ${uhr(x.s)}`;
+    if (papa()) return `<div class="wunsch${x.ok ? ' ok' : ''}"><div class="wunsch-l">${x.ok ? 'Du hast zugesagt' : 'Sie braucht was'} · ${wann}</div><p>${esc(x.t)}</p><button class="btn full" data-act="${x.ok ? 'wfertig' : 'wok'}">${ic('check')} ${x.ok ? 'Erledigt' : 'Mach ich'}</button></div>`;
+    return `<div class="wunsch ok"><div class="wunsch-l">${x.ok ? `${ic('check')} Papa hat gesagt: Mach ich` : `Dein Wunsch · ${wann}`}</div><p>${esc(x.t)}</p>
+      ${x.ok ? '' : `<div class="small muted">${live ? 'Er sieht es, sobald er die App öffnet.' : geteilt() ? 'Er sieht es nach dem nächsten Abgleich.' : 'Kommt erst an, wenn eure Handys verbunden sind.'}</div>`}
+      <div class="quick">${x.ok || live || geteilt() ? '' : '<button class="btn sec" data-act="tool" data-v="m-abgleich">Verbinden</button>'}<button class="btn sec" data-act="wfertig">Erledigt</button>${x.ok || live || geteilt() ? '<button class="btn sec" data-act="wneu">Was anderes</button>' : ''}</div></div>`;
+  }
+  function wunschSheet() {
+    sheet('Ich brauch was', `<div class="chips" id="w-ideen">${WUENSCHE.map((x) => `<button class="chip" data-v="${x}">${x}</button>`).join('')}</div>
+      <div class="field"><span class="fl">Oder selbst schreiben</span><input type="text" id="w-t" maxlength="200" enterkeyhint="send" placeholder="z. B. Salzstangerl mitnehmen"></div>
+      <button class="btn full" id="w-ok">Schicken</button>
+      <p class="small muted" style="margin-top:12px">Dein Partner bekommt keine Benachrichtigung, er sieht es beim Öffnen der App. Wenn es eilt oder bei Warnzeichen: gleich anrufen.</p>`);
+    const los = (t) => { if (!t) { $('#w-t').focus(); return; } wunschWeg(); state.planNotiz = Object.assign({}, state.planNotiz, { wunsch: `${Date.now()} ${t}` }); save(); closeSheet(); neuMitEntwurf(); toast(SY && SY.code() ? 'Geschickt' : 'Gespeichert, geht beim Abgleich mit'); };
+    $('#w-ideen').onclick = (e) => { const x = e.target.closest('.chip'); if (x) los(x.dataset.v); };
+    $('#w-ok').onclick = () => los($('#w-t').value.trim());
+    $('#w-t').onkeydown = (e) => { if (e.key === 'Enter') $('#w-ok').click(); };
+  }
+
   /* ---------- Startseite: Zeichnung, Warnzeichen, nächster Termin, eine Sache für heute ---------- */
   const papaOffen = () => PA.aufgaben.filter((y) => !(state.haken.paufg || {})[y.id] && (y.ab == null || y.ab <= st().weeks)).length;
   const eins = (act, v, label, gross, klein) => `<button class="eins" data-act="${act}" data-v="${v}"><span><span class="kpi-l">${label}</span><b>${gross}</b>${klein ? `<span class="small muted">${klein}</span>` : ''}</span><span class="muted" aria-hidden="true">›</span></button>`;
@@ -366,7 +396,7 @@
     const s = st(), tb = state.tagebuch[L.todayStr()];
     if (papa()) {
       const n = papaOffen(), hilft = ((state.planNotiz || {}).mhilft || '').trim(), m = meineAufgaben().length;
-      return `${held()}${warnZeile()}
+      return `${wunschKarte()}${held()}${warnZeile()}
         ${s.weeks >= 36 ? `<button class="btn full los" data-act="tool" data-v="einsatz">${ic('car')} Es geht los</button>` : ''}
         ${einsTermin()}
         ${hilft ? `<div class="eins fest"><span><span class="kpi-l">Was ihr gerade hilft</span><b>${esc(hilft)}</b></span></div>` : ''}
@@ -375,6 +405,7 @@
           <button class="btn sec" data-act="goto" data-v="wir">${ic('check')} Aufgaben${m ? ` (${m})` : ''}</button></div>`;
     }
     return `${held()}${warnZeile()}
+      ${wunschKarte()}
       ${einsTermin()}
       ${einsHeute()}
       <div class="quick">
@@ -1206,6 +1237,9 @@
       case 'nmadd': { const n = $('#nm').value.trim(); if (!n) break; state.namen.push({ id: uid(), n, g: $('#nm-g .on') ? $('#nm-g .on').dataset.v : '?', a: 0, b: 0 }); save(); render(); break; }
       case 'vote': { const n = state.namen.find((x) => x.id === id); n[b.dataset.k] = ((n[b.dataset.k] || 0) + 1) % 4; save(); neuMitEntwurf(); break; }
       case 'nmdel': state.namen = state.namen.filter((x) => x.id !== id); save(); neuMitEntwurf(); break;
+      case 'wneu': wunschSheet(); break;
+      case 'wok': { const x = wunsch(); if (x) { state.planNotiz.wunschok = String(x.s); save(); neuMitEntwurf(); toast(SY && SY.code() ? 'Sie sieht, dass du es machst' : 'Gespeichert, geht beim Abgleich mit'); } break; }
+      case 'wfertig': wunschWeg(); save(); neuMitEntwurf(); break;
       case 'aneu': aufgabeSheet(); break;
       case 'adone': { const x = (state.aufgaben || []).find((y) => y.id === id); if (x) x.done = b.checked; save(); neuMitEntwurf(); break; }
       case 'adel': state.aufgaben = (state.aufgaben || []).filter((x) => x.id !== id); save(); neuMitEntwurf(); break;

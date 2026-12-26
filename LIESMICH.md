@@ -53,6 +53,7 @@ Kein Medizinprodukt. Größen sind Durchschnittswerte. Eltern-Kind-Pass-Fenster 
 
 **Aufbau**
 - Heute: Zeichnung der Woche, „SSW 24+0“, Resttage, Linie mit drei Dritteln, Zeile „Warnzeichen und Notruf“, nächster Termin, eine Sache für heute (überfällige Aufgabe, dann Nährstoffe, dann nächste Aufgabe), zwei Knöpfe. Papa sieht statt „eine Sache“ die Karte „Heute für sie“ und was sie unter „Was dir gerade hilft“ geschrieben hat.
+- „Ich brauch was“ (`wunschKarte`): Sie schickt einen Wunsch, beim Papa steht er ganz oben mit „Mach ich“, das sieht sie. Liegt in `planNotiz` (gn|wunsch, gn|wunschok), geht also über den normalen Abgleich. Keine Push-Nachricht.
 - Warnzeichen: eigene Seite (`vWarn`) mit Anrufknöpfen oben, erreichbar von Heute, Mehr, Tritte, Wehen-Timer und Arzttermin. Nach der Geburt zeigt sie die Wochenbett-Warnzeichen.
 - Termine: „Jetzt dran“ zuerst, dann Kommendes, Früheres eingeklappt mit „Alle abhaken“ (fragt nach), Erledigtes ganz unten.
 - Wir: gemeinsame Aufgaben (wer, bis wann), „Vor dem Baby noch gemeinsam“, Momente. Läuft über den Abgleich (Schlüssel a, ad, mo, Liste zweisam).
