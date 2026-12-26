@@ -88,7 +88,8 @@ h3 .badge { margin-left: 4px; }
 .linie { display: flex; gap: 4px; margin: 0 0 8px; }
 .linie span { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .linie i { display: block; height: 100%; background: var(--mar); }
-.warnzeile { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 0; margin: 0; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: none; color: var(--period); font-weight: 650; text-align: left; cursor: pointer; }
+.warnzeile { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 0; margin: 0; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: none; font-weight: 600; text-align: left; cursor: pointer; }
+.warnzeile .i { color: var(--akt); }
 .warnzeile span:nth-of-type(1) { flex: 1; }
 .eins { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; }
 .eins > span:first-child { min-width: 0; flex: 1; }
@@ -114,7 +115,6 @@ h3 .badge { margin-left: 4px; }
 .wunsch:not(.ok) .btn { background: var(--auf-mar); color: #fff; }
 .wunsch.ok { background: none; color: inherit; border: 2px solid var(--mar); }
 .wunsch.ok .quick { margin: 12px 0 0; }
-.warnzeile + .wunsch { margin-top: 16px; }
 
 /* Knöpfe */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1.5px solid transparent; border-radius: 999px; padding: 11px 16px; background: var(--accent); color: var(--on); font-weight: 650; text-align: center; line-height: 1.25; cursor: pointer; min-height: 48px; text-decoration: none; }

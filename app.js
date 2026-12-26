@@ -305,7 +305,8 @@
     const teile = [[0, 91], [91, 189], [189, 280]];
     return `<div class="linie" role="img" aria-label="${Math.round(Math.min(1, Math.max(0, tag / 280)) * 100)} Prozent geschafft">${teile.map(([a, b]) => `<span style="flex:${b - a}"><i style="width:${Math.max(0, Math.min(1, (tag - a) / (b - a))) * 100}%"></i></span>`).join('')}</div>`;
   }
-  const warnZeile = () => `<button class="warnzeile" data-act="tool" data-v="warn">${ic('alert')}<span>Warnzeichen und Notruf</span><span aria-hidden="true">›</span></button>`;
+  // Bewusst ruhig und nicht auf „Heute“: ein dauernder roter Hinweis beunruhigt (Wunsch vom 26.12.2026)
+  const warnZeile = () => `<button class="warnzeile" data-act="tool" data-v="warn">${ic('phone')}<span>Wann soll ich anrufen?</span><span aria-hidden="true">›</span></button>`;
 
   function vGeboren() {
     const g = state.settings.geboren, alt = L.diff(g, L.todayStr());
@@ -313,7 +314,6 @@
     const w = Math.floor(alt / 7), d = alt % 7;
     return `${papa() ? wunschKarte() : ''}<div class="held"><h1>${babyName()} ist da!</h1>
       <div class="sub">geboren am ${fmt(g, 'jahr')} · ${alt === 0 ? 'heute' : `${w ? w + ' Wo. ' : ''}${d} Tag${d === 1 ? '' : 'e'} alt`}</div></div>
-      ${warnZeile()}
       ${papa() ? '' : wunschKarte()}
       ${babyKnoepfe()}<button class="btn ghost full" style="margin-bottom:12px" data-act="tool" data-v="baby">Protokoll und Tagesübersicht ›</button>
       ${alt <= 56 ? `<div class="card row" data-act="tool" data-v="wochenbett"><div>${ic('home')} <b>Wochenbett: Woche ${w + 1} von etwa 8</b><div class="small muted">${papa() ? 'Warnzeichen bei ihr, und wie es dir geht' : 'Was normal ist, Warnzeichen, Hebammenbesuche'}</div></div><span class="muted">›</span></div>` : ''}
@@ -394,7 +394,7 @@
     $('#w-t').onkeydown = (e) => { if (e.key === 'Enter') $('#w-ok').click(); };
   }
 
-  /* ---------- Startseite: Zeichnung, Warnzeichen, nächster Termin, eine Sache für heute ---------- */
+  /* ---------- Startseite: Zeichnung, nächster Termin, eine Sache für heute ---------- */
   const papaOffen = () => PA.aufgaben.filter((y) => !(state.haken.paufg || {})[y.id] && (y.ab == null || y.ab <= st().weeks)).length;
   const eins = (act, v, label, gross, klein) => `<button class="eins" data-act="${act}" data-v="${v}"><span><span class="kpi-l">${label}</span><b>${gross}</b>${klein ? `<span class="small muted">${klein}</span>` : ''}</span><span class="muted" aria-hidden="true">›</span></button>`;
   function einsTermin() {
@@ -429,7 +429,7 @@
     const s = st(), tb = state.tagebuch[L.todayStr()];
     if (papa()) {
       const n = papaOffen(), hilft = ((state.planNotiz || {}).mhilft || '').trim(), m = meineAufgaben().length;
-      return `${wunschKarte()}${held()}${warnZeile()}
+      return `${wunschKarte()}${held()}
         ${s.weeks >= 36 ? `<button class="btn full los" data-act="tool" data-v="einsatz">${ic('car')} Es geht los</button>` : ''}
         ${fuerSieKarte()}
         ${hilft ? `<div class="eins fest"><span><span class="kpi-l">Was ihr gerade hilft</span><b>${esc(hilft)}</b></span></div>` : ''}
@@ -437,7 +437,7 @@
           <button class="btn sec" data-act="goto" data-v="wir">${ic('check')} Aufgaben${m ? ` (${m})` : ''}</button></div>
         ${einsTermin()}`;
     }
-    return `${held()}${warnZeile()}
+    return `${held()}
       ${wunschKarte()}
       ${einsTermin()}
       ${einsHeute()}
@@ -446,10 +446,10 @@
         <button class="btn sec" data-act="tool" data-v="${s.weeks >= 36 ? 'wehen' : s.weeks >= 20 ? 'tritte' : 'fragen'}">${s.weeks >= 36 ? ic('timer') + ' Wehen-Timer' : s.weeks >= 20 ? ic('feet') + ' Tritte zählen' : ic('ask') + ' Arzt-Fragen'}</button></div>`;
   }
 
-  /* ---------- Warnzeichen: eigene Seite, von überall mit einem Tipp erreichbar ---------- */
+  /* ---------- Wann anrufen (Warnzeichen): eigene Seite, erreichbar über Mehr, Tritte, Wehen-Timer und Arzttermin ---------- */
   function vWarn() {
     const k = kreisssaal(), W2 = PA.wochenbett, geb = !!state.settings.geboren;
-    return kopf('Warnzeichen') + `<p><b>Sofort Ärztin oder Kreißsaal anrufen.</b></p>
+    return kopf('Wann anrufen?') + `<p><b>Sofort Ärztin oder Kreißsaal anrufen.</b></p>
       <div class="notruf">${k ? `<a class="btn p full" href="${telHref(k.tel)}">${ic('phone')} Kreißsaal anrufen</a>` : ''}
         <div class="grid2"><a class="btn p" href="tel:144">${ic('phone')} Notruf 144</a><a class="btn rand" href="tel:1450">${ic('phone')} 1450</a></div>
         ${k ? '' : `<button class="btn sec full" data-act="tool" data-v="nummern">${ic('phone')} Kreißsaal-Nummer eintragen</button>`}
@@ -1022,9 +1022,10 @@
 
   function vMehr() {
     const s = state.settings, z = (v, icn, t, sub) => `<button class="wz" data-act="tool" data-v="${v}">${ic(icn)}<span><b>${t}</b><span class="small muted">${sub}</span></span><span class="muted" aria-hidden="true">›</span></button>`;
-    return `<h1>Mehr</h1>${warnZeile()}
+    return `<h1>Mehr</h1>
       <h3>Wer nutzt dieses Handy?</h3><div class="card">${rolleChips('s-ro')}</div>
-      <div class="wzl">${z('m-abgleich', 'heart', 'Abgleich mit dem zweiten Handy', SY && SY.code() ? 'Live verbunden' : 'Damit ihr beide dasselbe seht')}
+      <div class="wzl">${z('warn', 'phone', 'Wann soll ich anrufen?', 'Ärztin, Kreißsaal und Rettung')}
+      ${z('m-abgleich', 'heart', 'Abgleich mit dem zweiten Handy', SY && SY.code() ? 'Live verbunden' : 'Damit ihr beide dasselbe seht')}
       ${z('m-ssw', 'cal', 'Schwangerschaft und Geburt', s.geboren ? 'geboren am ' + fmt(s.geboren, 'jahr') : 'Termin ' + fmt(s.et, 'jahr'))}
       ${z('m-daten', 'lock', 'Daten und Kalender', 'PIN, Backup, Kalender, Löschen')}</div>
       <p class="small muted center">Babybauch ist kein Medizinprodukt und ersetzt keine Beratung durch Ärztin oder Hebamme. Größen sind Durchschnittswerte.</p>`;

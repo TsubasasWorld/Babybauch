@@ -52,10 +52,10 @@ Kein Medizinprodukt. Größen sind Durchschnittswerte. Eltern-Kind-Pass-Fenster 
 ## Aufbau und Design (26.12.2026)
 
 **Aufbau**
-- Heute: Zeichnung der Woche, „SSW 24+0“, Resttage, Linie mit drei Dritteln, Zeile „Warnzeichen und Notruf“, nächster Termin, eine Sache für heute (überfällige Aufgabe, dann Nährstoffe, dann nächste Aufgabe), zwei Knöpfe. Papa sieht statt „eine Sache“ die Karte „Heute für sie“ und was sie unter „Was dir gerade hilft“ geschrieben hat.
+- Heute: Zeichnung der Woche, „SSW 24+0“, Resttage, Linie mit drei Dritteln, nächster Termin, eine Sache für heute (überfällige Aufgabe, dann Nährstoffe, dann nächste Aufgabe), zwei Knöpfe. Papa sieht statt „eine Sache“ die Karte „Heute für sie“ und was sie unter „Was dir gerade hilft“ geschrieben hat.
 - „Ich brauch was“ (`wunschKarte`): Sie schickt einen Wunsch, beim Papa steht er ganz oben mit „Mach ich“, das sieht sie. Liegt in `planNotiz` (gn|wunsch, gn|wunschok), geht also über den normalen Abgleich. Benachrichtigung siehe unten.
 - Benachrichtigung aufs Papa-Handy (`push.js`, `sw.js`, `bote/worker.js`): Papa schaltet sie unter Mehr → Abgleich ein. Die Anmeldung seines Handys (gn|push) geht über den verschlüsselten Live-Abgleich zu ihr, nie in die Abgleich-Datei. Ihr Handy verschlüsselt den Wunsch und schickt ihn über den Boten (Cloudflare Worker, gratis, speichert nichts) an Apple/Google. Adresse des Boten steht in `BOTE` in `push.js`; leer = Funktion unsichtbar. Der Bote läuft bei Cloudflare zweimal mit demselben Code: Pages-Projekt `kleiner-bote` (öffentliche Adresse, `_worker.js`) und Worker `app-bote` (nur Minutentakt), beide mit der D1-Datenbank `app-bote` als `DB`. Bei Änderungen an `bote/worker.js` beide neu veröffentlichen. Ideal und Arbeitszeit nutzen ihn über `/plan` mit. Tests: `node test/push.test.js`, `node test/bote.test.js`.
-- Warnzeichen: eigene Seite (`vWarn`) mit Anrufknöpfen oben, erreichbar von Heute, Mehr, Tritte, Wehen-Timer und Arzttermin. Nach der Geburt zeigt sie die Wochenbett-Warnzeichen.
+- „Wann soll ich anrufen?“ (Warnzeichen): eigene Seite (`vWarn`) mit Anrufknöpfen oben. Bewusst nicht auf „Heute“ und ohne Rot im Link, weil ein dauernder Hinweis beunruhigt. Erreichbar von Mehr, Tritte, Wehen-Timer und Arzttermin. Nach der Geburt zeigt sie die Wochenbett-Warnzeichen.
 - Termine: „Jetzt dran“ zuerst, dann Kommendes, Früheres eingeklappt mit „Alle abhaken“ (fragt nach), Erledigtes ganz unten.
 - Wir: gemeinsame Aufgaben (wer, bis wann), „Vor dem Baby noch gemeinsam“, Momente. Läuft über den Abgleich (Schlüssel a, ad, mo, Liste zweisam).
 - Werkzeuge: Liste mit Stand. Oben die drei, die in dieser Phase zählen (`wichtig()`), jedes Werkzeug nur einmal. Neues Werkzeug in `TOOLS` und `GRUPPEN` eintragen.
@@ -64,7 +64,7 @@ Kein Medizinprodukt. Größen sind Durchschnittswerte. Eltern-Kind-Pass-Fenster 
 
 **Aussehen: Mama und Papa**
 - Zwei Farbsätze als Variablen oben in `style.css`: Mama Rosé und Beere, Papa Salbei und Petrol. `farben()` setzt `html[data-rolle]` und die Statusleiste, vor der Rollenwahl gilt Mama. Koralle (`--mar`) im Hellen nur als Fläche, Schrift darauf immer `--auf-mar`. Rot (`--period`) nur für Warnzeichen und Notruf. Schrift mindestens 4,5:1.
-- Papa hat auf „Heute“ einen kompakten Kopf und eine eigene Reihenfolge: Wunsch, Woche, Warnzeichen, (ab SSW 36 „Es geht los“), Heute für sie, Was ihr hilft, Aufgaben, Termin. Bei den Werkzeugen steht „Vorbereiten und Geburt“ vor „Alltag“.
+- Papa hat auf „Heute“ einen kompakten Kopf und eine eigene Reihenfolge: Wunsch, Woche, (ab SSW 36 „Es geht los“), Heute für sie, Was ihr hilft, Aufgaben, Termin. Bei den Werkzeugen steht „Vorbereiten und Geburt“ vor „Alltag“.
 - Kaum Karten: Text direkt auf dem Hintergrund, Trennung durch Abstand und Linien. Knöpfe rund, Zeichnung auf weicher Fläche.
 - Schriften lokal in `schrift/` (SIL OFL 1.1): Gabriela für Überschriften, nur Stärke 400, kein künstliches Fett (`OFL-Gabriela.txt`), Figtree für alles andere (`OFL.txt`).
 - `bilder.js`: eigene Zeichnungen (SVG) zum Größenvergleich, eine je `vgl` in `daten.js`; `test/bilder.test.js` prüft das. Weich und rund, keine Gitterlinien, erkennbar auf allen vier Hintergründen.
